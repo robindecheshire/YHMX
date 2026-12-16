@@ -29,6 +29,10 @@ for(const [lang,title] of [['ja','ホーム'],['en','Home'],['zh','首页']]){
   assert.equal(tr('{station}',{station:'ROBIN'}),'ROBIN')
 }
 const html=await readFile('public/index.html','utf8')
+const launch=html.match(/<a class="btn launch"[^>]*>[\s\S]*?<\/a>/)?.[0]??''
+assert.ok(launch.includes('href="#log" aria-keyshortcuts="J"'))
+assert.ok(launch.includes('class="launch-label"'))
+assert.ok(launch.includes('class="launch-short" lang="en" aria-hidden="true">LOG</span>'))
 const nav=html.match(/<header class="nav">([\s\S]*?)<\/header>/)?.[1]??''
 const settings=html.match(/<dialog[^>]* id="settings"[\s\S]*?<\/dialog>/)?.[0]??''
 assert.ok(nav.includes('id="language"'))

@@ -76,6 +76,18 @@
 }
 
 .credits a i{display:inline-flex;width:.85em;height:.85em;vertical-align:baseline}
+/* Keep the accessible Field log name; the English face reads as a terminal plate. */
+.launch-short{display:none}
+:root:lang(en) :is(.launch strong,#log-h){text-transform:uppercase}
+:root:lang(en) #log-h{letter-spacing:-.025em}
+:root:lang(en) .launch{letter-spacing:.035em}
+:root:lang(en) #home:not([data-shape=portrait]) .launch{
+ gap:clamp(5px,.58vw,11px);padding-inline:clamp(7px,.85vw,15px)
+}
+@media(max-width:760px){
+ :root:lang(en) .launch-label{display:none}
+ :root:lang(en) .launch-short{display:inline}
+}
 :root:lang(en) .pass-grip{white-space:nowrap;font-size:13px}
 :root:lang(en) .turn-pass{white-space:nowrap;gap:6px}
 :root:lang(en) .profile-links a{white-space:nowrap}
