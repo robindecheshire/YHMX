@@ -4,7 +4,6 @@ import {$,$$,animate,number,p,route} from './runtime.js'
 import {accelerate,glide,snap,settle,mix} from './kinetics.js'
 import {icon} from './icons.js'
 import {apertureGate,printGate,ridgeGate,receiptGate} from './gates.js'
-import logo from '../media/icons/wordmark.svg'
 
 const channels=['home','projects','ideas','gallery','log']
 const order=key=>channels.indexOf(key)
@@ -15,11 +14,9 @@ export function initChapters(){
   pass.className='travel-stamp';pass.hidden=true
   pass.setAttribute('aria-hidden','true');document.body.append(pass)
   const logotype=$('#home-h')
-  logotype.setAttribute('aria-label',site.name+' '+tr(site.tagline))
-  logotype.insertAdjacentHTML('afterbegin',logo)
-  const mark=$('svg',logotype)
-  mark.setAttribute('aria-hidden','true');mark.classList.add('word-art')
-  logotype.classList.add('lettered')
+  const label=site.name+' '+tr(site.tagline)
+  logotype.setAttribute('aria-label',label)
+  $('.sr',logotype).textContent=label
   for(const [i,el] of $$('.section-head i').entries()){
     el.innerHTML=icon(channels[i+1]||({profile:'user',projections:'drawing',negatives:'layers',capture:'aperture'})[el.closest('dialog')?.id]||'hub')
     el.dataset.section=number(el.closest('#log')?5:el.closest('#profile')?4:i+1)

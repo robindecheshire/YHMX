@@ -1,4 +1,4 @@
-import {verifyPublic,publish} from './pages.mjs'
+import {verifyPublic,publish,versionPage} from './pages.mjs'
 import {writeFile,mkdir} from 'node:fs/promises'
 import {zipSync} from 'fflate'
 import {assets,data,packageFrame,uriTable} from './pack.mjs'
@@ -14,6 +14,7 @@ await Promise.all(assets.map(async n=>{files[n]=await data(n)}))
 files['dist/app.js']=Buffer.from(reader.code)
 verifyPublic(files)
 if(pages){
+  files['index.html']=Buffer.from(versionPage(files['index.html'].toString('utf8'),files))
   await publish(files,'public')
 }else{
   await mkdir(dir,{recursive:true})

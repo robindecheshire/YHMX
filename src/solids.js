@@ -137,15 +137,9 @@ export function bars(g,x,y,z,w,h,color='#111416',ry=0){
 }
 export function logo(g,x,y,z,w,color='#16181c',ry=0){
   image(g,texture(240,182,c=>{
-    if(siteConfig.name!=='YHMX'){
-      c.translate(29,0);c.scale(1.82,1.82)
-      c.fillStyle=color
-      c.fill(new Path2D(initial(siteConfig.name)),'evenodd')
-      return
-    }
-    c.scale(4,4);c.fillStyle=color
-    c.fill(new Path2D('M1 0h12l17 28L47 0h12L36 37v8H24v-8ZM13 30l8 14H5zM47 30l8 14H39Z'))
-    c.fillStyle='#ffdf00';c.fill(new Path2D('M20 0h20L30 17Z'))
+    c.translate(29,0);c.scale(1.82,1.82)
+    c.fillStyle=color
+    c.fill(new Path2D(initial(siteConfig.name)),'evenodd')
   }),x,y,z,w,w*.758,ry)
 }
 // 同一件内相同材质的结构合并为一次绘制，保留各个零件的移动轴。

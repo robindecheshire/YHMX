@@ -1,5 +1,22 @@
 import {mkdir,readFile,writeFile,readdir,lstat} from 'node:fs/promises'
 import {dirname,resolve,sep} from 'node:path'
+import {createHash} from 'node:crypto'
+
+// Fingerprint each resource independently. A cached copy of an earlier app
+// cannot take over new HTML, and unchanged scenes remain reusable.
+// Only Pages has subresources; standalone exports keep embedded URLs.
+export function versionPage(html,files){
+  const revisions={}
+  for(const path of Object.keys(files).sort()){
+    if(!/^(?:src|dist|media)\/[\w/-]+\.(?:js|css|svg|webp)$/.test(path))continue
+    revisions['./'+path]=createHash('sha256').update(files[path]).digest('hex').slice(0,16)
+  }
+  const manifest=Object.fromEntries(Object.entries(revisions).filter(([path])=>
+    path.startsWith('./media/')||path==='./dist/studio.js'||path==='./dist/reflections.js'))
+  return html.replace(/(?:src|href)="(\.\/[^"]+)"/g,(attr,path)=>
+    revisions[path]?attr.slice(0,-1)+'?v='+revisions[path]+'"':attr)
+    .replace('<script defer src=', '<script type="application/json" id="asset-revisions">'+JSON.stringify(manifest)+'</script>\n  <script defer src=')
+}
 
 // Start with the visitor file set in memory. The developer directory and the
 // local journal export are never upload sources.

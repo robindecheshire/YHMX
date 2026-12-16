@@ -28,6 +28,7 @@ const shapes={
  Z:'M4 0H96V22L43 77H96V100H3V78L57 23H4Z'
 }
 shapes.Q='M49 0Q98 0 98 48Q98 71 87 82L100 100H74L70 94Q59 98 49 98Q0 98 0 49Q0 0 49 0ZM49 23Q28 23 28 49Q28 76 49 76L57 75L45 58H68L70 61L71 49Q71 23 49 23Z'
+export const monogram=name=>name==='ROBIN'?'RB':name.slice(0,2)
 export const initial=name=>shapes[name[0]]
 export const mark=name=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'+
   '<path fill="#ffed00" d="M0 36V0H36ZM92 128H128V92Z"/><path fill="#191a1b" fill-rule="evenodd" transform="translate(14 14)" d="'+initial(name)+'"/></svg>'

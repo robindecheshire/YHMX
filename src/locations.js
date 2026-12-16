@@ -1,3 +1,4 @@
+import {monogram} from './lettering.js'
 import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,$$,animate,number,p,route,popup,clean,cycle,beep} from './runtime.js'
@@ -18,7 +19,7 @@ export function initLocations(frames,thumb,choose){
   const cards=frames.map(([title],i)=>{
     const card=document.createElement('button')
     card.className='scene-ticket'
-    card.innerHTML='<small>'+siteConfig.name.slice(0,2)+' / '+number(i+1)+'</small>'+
+    card.innerHTML='<small>'+monogram(siteConfig.name)+' / '+number(i+1)+'</small>'+
       '<div class="ticket-frame"><img src="'+thumb(i)+'" alt="" draggable="false" width="368" height="207"></div>'+
       '<b>'+title+'</b><i aria-hidden="true"></i>'
     card.setAttribute('aria-label',title)

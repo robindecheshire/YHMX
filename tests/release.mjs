@@ -72,8 +72,8 @@ try{
     assert.equal(await page.locator('#home-h').getAttribute('aria-label'),config.name+' '+config.tagline)
     assert.equal(await page.locator('#home-h .word-art path').count(),config.name.length)
     assert.equal(await page.locator('#home-h .word-art').getAttribute('viewBox'),'0 0 496 100')
-    assert.deepEqual(await page.locator('#home-h img, .terminal-sig img, .pass-name img').evaluateAll(
-      images=>images.map(image=>image.alt)),Array(3).fill(config.name))
+    assert.deepEqual(await page.locator('.terminal-sig img, .pass-name img').evaluateAll(
+      images=>images.map(image=>image.alt)),Array(2).fill(config.name))
     await page.keyboard.press('c')
     await page.waitForSelector('.sliced .diorama.rendered')
     await page.keyboard.press('l')

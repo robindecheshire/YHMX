@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
-import {lettering,mark} from '../src/lettering.js'
+import {lettering,mark,monogram} from '../src/lettering.js'
 
 function check(ok,field,expected){
   if(!ok)throw Error('site.config.json · '+field+' 需要'+expected)
@@ -34,10 +34,11 @@ export function validate(site){
 }
 export function render(shell,site){
   validate(site)
-  const markup={name:site.name,short:site.name.slice(0,2),letters:String(site.name.length),
+  const markup={name:site.name,short:monogram(site.name),letters:String(site.name.length),
     first:site.interests[0],second:site.interests[1],third:site.interests[2],
     tagline:site.tagline,subtitle:site.subtitle,bio:site.bio,description:site.description}
   return shell.replace(/\{\{(\w+)\}\}/g,(_,key)=>{
+    if(key==='heroArt')return lettering(site.name).replace('<svg ','<svg class="word-art" aria-hidden="true" ')
     if(!Object.hasOwn(markup,key))throw Error('未知模板字段 '+key)
     return markup[key].replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
   })
@@ -45,8 +46,8 @@ export function render(shell,site){
 export async function prepare(){
   const site=JSON.parse(await readFile('site.config.json','utf8'))
   const page=render(await readFile('src/page.html','utf8'),site)
-  const logo=site.name==='YHMX'?await readFile('src/wordmark.svg','utf8'):lettering(site.name)
-  const symbol=site.name==='YHMX'?await readFile('src/mark.svg','utf8'):mark(site.name)
+  const logo=lettering(site.name)
+  const symbol=mark(site.name)
   await mkdir('media/icons',{recursive:true})
   await Promise.all([
     writeFile('index.html',page),

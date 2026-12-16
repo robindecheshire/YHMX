@@ -15,6 +15,7 @@
 .credits a{display:inline-block;padding-block:2px;font-weight:730;color:#171b20;text-decoration:underline;text-underline-offset:3px}
 .credits a:hover{background:var(--yellow)}
 .credits p{margin:2px 0}
+.credits .owner-line{font:700 10px/1.6 var(--zh);letter-spacing:.06em;color:#1f2428;margin-bottom:4px}
 @media(max-width:500px){
  #settings .setting-body label{font-size:15px}
  #language{font-size:13px}

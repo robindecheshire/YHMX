@@ -1,3 +1,4 @@
+import {monogram} from '../src/lettering.js'
 import site from '../site.config.json' with {type:'json'}
 import {checkBrowser} from './browser.mjs'
 import assert from 'node:assert/strict'
@@ -8,7 +9,7 @@ await checkBrowser(async({page,at,key,get,size,wait,path})=>{
   const edition=async n=>{
     assert.equal(await dialog.getAttribute('data-edition'),'0'+n)
     assert.equal(await get('.pass-id').textContent(),'0'+n)
-    assert.equal(await get('.pass-foot b').textContent(),site.name.slice(0,2)+' / 0'+n)
+    assert.equal(await get('.pass-foot b').textContent(),monogram(site.name)+' / 0'+n)
     assert.equal(await get('.pass-nameplate').textContent(),['雪线观测站','海岸环线','赤沙阵列'][n-1])
     for(const s of ['.pass-model','.pass-etch img'])assert.equal(await get(s).evaluate(async n=>{await n.decode();return n.naturalWidth>0}),true)
   }

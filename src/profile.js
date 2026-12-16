@@ -1,3 +1,4 @@
+import {monogram} from './lettering.js'
 import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,$$,animate,popup,p,beep,say,number,cycle} from './runtime.js'
@@ -99,7 +100,7 @@ export function initProfile(site){
     model.src=siteImage(id)
     $('img',texture).src=siteImage(id,true)
     serial.textContent=$('.pass-id').textContent=number(id+1)
-    $('.pass-foot b').textContent=siteConfig.name.slice(0,2)+' / '+number(id+1)
+    $('.pass-foot b').textContent=monogram(siteConfig.name)+' / '+number(id+1)
     $('.pass-local b').textContent=title
     $('.pass-local small').textContent='0'+(id+1)+' / '+code
     $('.pass-zone').textContent=code

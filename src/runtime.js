@@ -9,7 +9,8 @@ export const clamp = (value, a, b) => Math.min(b, Math.max(a, value))
 export const number = value => String(value).padStart(2,'0')
 export const cycle = (v,n) => (v%n+n)%n
 // 普通站点直接读取相对地址。单文件发行版从文档内嵌的资源表取值。
-export const fileUrl = path => window.fieldArchive?.[path] || path
+const revisions = JSON.parse(document.getElementById('asset-revisions')?.textContent || '{}')
+export const fileUrl = path => window.fieldArchive?.[path] || (revisions[path]?path+'?v='+revisions[path]:path)
 export const timeCurve = 'cubic-bezier(.17,.77,.17,1)'
 export const p = { reduce:matchMedia('(prefers-reduced-motion: reduce)').matches, ...site.preferences }
 const storage='field-terminal.v2'
