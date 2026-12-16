@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,route,popup,clean,p,beep,say,cycle,eye,animate} from './runtime.js'
 import {Spring,runner,limit,mix,nearestAngle,snap,smooth} from './kinetics.js'
 import {createRelief} from './relief.js'
@@ -21,13 +22,13 @@ export function initCartography(onProject,select,buildingCamera){
     const vertical=target>1.25
     if(cameraKey.getAttribute('aria-pressed')===String(vertical))return
     cameraKey.setAttribute('aria-pressed',String(vertical))
-    $('b',cameraKey).textContent=vertical?'斜视':'俯视'
-    cameraKey.title=vertical?'返回斜视 (O)':'切换航测俯视 (O)'
+    $('b',cameraKey).textContent=vertical?tr('斜视'):tr('俯视')
+    cameraKey.title=vertical?tr('返回斜视 (O)'):tr('切换航测俯视 (O)')
   }
   cameraKey.onclick=()=>{
     if(!expanded||!active)return
     incidence(slope.target>1.25?restPitch:overhead)
-    say(slope.target>1.25?'航测俯视':'地形斜视')
+    say(slope.target>1.25?tr('航测俯视'):tr('地形斜视'))
     wake()
   }
   const labels=stationLabels(signs,i=>{
@@ -110,7 +111,7 @@ export function initCartography(onProject,select,buildingCamera){
       lastHeading=head
       angleLabel.textContent=String(head).padStart(3,'0')+'°'
       grip.setAttribute('aria-valuenow',head)
-      grip.setAttribute('aria-valuetext',head+' 度')
+      grip.setAttribute('aria-valuetext',head+tr(' 度'))
     }
   }
   const tick=runner((dt,now)=>{
@@ -173,10 +174,10 @@ export function initCartography(onProject,select,buildingCamera){
     wake()
   }
   function caption(){
-    const label=expanded?'进入站点':'全线地形'
+    const label=expanded?tr('进入站点'):tr('全线地形')
     $('b',open).textContent=label
-    open.setAttribute('aria-label',expanded?'进入'+stations[n].name:label)
-    open.title=(expanded?'进入'+stations[n].name:'全线地形')+' (G)'
+    open.setAttribute('aria-label',expanded?tr('进入')+stations[n].name:label)
+    open.title=(expanded?tr('进入')+stations[n].name:tr('全线地形'))+' (G)'
   }
   function view(on,silent=false){
     if(on===expanded)return
@@ -209,7 +210,7 @@ export function initCartography(onProject,select,buildingCamera){
       train.snap();azimuth.snap(azimuth.value);slope.snap(slope.value)
     }
     if(silent)return
-    say(on?'全线地形，拖动旋转，点击站标选择，再次点击进入':stations[n].name+'建筑视图')
+    say(on?tr('全线地形，拖动旋转，点击站标选择，再次点击进入'):stations[n].name+tr('建筑视图'))
     window.dispatchEvent(new Event('fieldstate'))
     wake()
   }

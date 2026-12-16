@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import site from '../site.config.json' with {type:'json'}
 import {Spring,runner} from './kinetics.js'
 import {noteBuffer} from './harmonics.js'
@@ -22,7 +23,7 @@ export function syncSettings(save=false){
   if(!soundAvailable){
     p.sound=false
     $('#audio').disabled=true
-    $('#sound-label').textContent='界面音效不可用'
+    $('#sound-label').textContent=tr('界面音效不可用')
   }
   document.documentElement.dataset.motion=p.reduce?'off':'live'
   $('#audio').checked=p.sound
@@ -251,7 +252,7 @@ function loadProgram(name){
     const script=document.createElement('script')
     script.src=fileUrl('./dist/'+name+'.js')
     script.onload=()=>resolve()
-    script.onerror=()=>{programs.delete(name);reject(new Error('三维程序无法加载'))}
+    script.onerror=()=>{programs.delete(name);reject(new Error(tr('三维程序无法加载')))}
     document.head.append(script)
   }))
   return programs.get(name)

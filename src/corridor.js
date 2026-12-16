@@ -1,12 +1,13 @@
+import {tr} from './locale.js'
 // 全线模型的坐标。站点是轨道上的里程原点，建筑在站台后侧。
 // 图面横向、纵向等比，地面标高在相机内乘一次 gain。
 import {limit,mix} from './kinetics.js'
 import {harbor,harborPads} from './architecture/viaduct.js'
 
 export const stations=[
-  {name:'雪线观测站',short:'雪线',code:'01',en:'OBSERVATORY',x:-.528,z:-.09,level:.28},
-  {name:'海岸环线',short:'海岸',code:'02',en:'COASTLINE',x:0,z:.145,level:.065},
-  {name:'赤沙阵列',short:'赤沙',code:'03',en:'ARRAY',x:.528,z:-.134,level:.277}
+  {name:tr('雪线观测站'),short:tr('雪线'),code:'01',en:'OBSERVATORY',x:-.528,z:-.09,level:.28},
+  {name:tr('海岸环线'),short:tr('海岸'),code:'02',en:'COASTLINE',x:0,z:.145,level:.065},
+  {name:tr('赤沙阵列'),short:tr('赤沙'),code:'03',en:'ARRAY',x:.528,z:-.134,level:.277}
 ]
 export const lift=.379,ocean=stations[1].level
 export const strait={deck:.259,end:.13,piers:[-.091,-.039,.029,.089],scale:.01412,line:stations[1].z,gate:.069}

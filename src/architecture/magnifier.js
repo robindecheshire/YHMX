@@ -1,3 +1,4 @@
+import {tr} from '../locale.js'
 import {$,clean,say,beep} from '../runtime.js'
 import {detailFrame} from './camera.js'
 import {limit} from '../kinetics.js'
@@ -29,13 +30,13 @@ export function magnifier(view,read,display,drop){
     const {cut,still}=read(),inset=lens.power>1
     button.hidden=cut
     button.setAttribute('aria-pressed',String(inset))
-    $('.inspect-site b').textContent=inset?'全景':'近观'
-    button.title=inset?'返回全景 (0)':'放大查看建筑 (+)'
+    $('.inspect-site b').textContent=inset?tr('全景'):tr('近观')
+    button.title=inset?tr('返回全景 (0)'):tr('放大查看建筑 (+)')
     view.classList.toggle('inspecting',inset)
-    help.textContent=inset?'拖动平移':still?'静态预览':cut?'竖拖分层':'拖动旋转'
+    help.textContent=inset?tr('拖动平移'):still?tr('静态预览'):cut?tr('竖拖分层'):tr('拖动旋转')
     $('.reset-site').hidden=still&&!inset
-    view.setAttribute('aria-label',cut?'地形切片，横向拖动旋转，竖向拖动改变层间距。按 A、D 旋转，W、S 调节间距，Home 回正':
-      (still?'建筑静态预览':'立体建筑总图，按 W A S D 转向')+'。双指或加减键变焦，按住 Shift 滚轮缩放。放大后拖动平移，按 0 返回全景。')
+    view.setAttribute('aria-label',cut?tr('地形切片，横向拖动旋转，竖向拖动改变层间距。按 A、D 旋转，W、S 调节间距，Home 回正'):
+      (still?tr('建筑静态预览'):tr('立体建筑总图，按 W A S D 转向'))+tr('。双指或加减键变焦，按住 Shift 滚轮缩放。放大后拖动平移，按 0 返回全景。'))
   }
   function move(value,tracking=false,auto=false){
     preset=auto
@@ -62,7 +63,7 @@ export function magnifier(view,read,display,drop){
   button.onclick=()=>{
     if(lens.power>1)recenter()
     else fit()
-    say(lens.power>1?'近观，拖动平移，按零返回全景':'返回全景')
+    say(lens.power>1?tr('近观，拖动平移，按零返回全景'):tr('返回全景'))
   }
   view.addEventListener('wheel',e=>{
     const {cut,enabled}=read()

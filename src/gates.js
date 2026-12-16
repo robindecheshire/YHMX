@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$} from './runtime.js'
 import {glide} from './kinetics.js'
 import {altitude} from './altitude.js'
@@ -55,7 +56,7 @@ export function printGate(play,host,target,direction,duration){
     return 'polygon(0% '+edge+'%,100% '+edge+'%,100% '+v[2]+'%,66.6667% '+v[2]+'%,66.6667% '+v[1]+'%,33.3333% '+v[1]+'%,33.3333% '+v[0]+'%,0% '+v[0]+'%)'
   }
   const gate=bind(host,'printing-gate',['PAPER','INK','TYPE'].map((word,i)=>
-    '<div class="press-track"><div class="gate-proof"><i></i><strong>'+word+'</strong><span>'+['底纸','图形','字版'][i]+'</span></div></div>'
+    '<div class="press-track"><div class="gate-proof"><i></i><strong>'+word+'</strong><span>'+[tr('底纸'),tr('图形'),tr('字版')][i]+'</span></div></div>'
   ).join(''))
   $$('.press-track',gate).forEach((el,i)=>{
     play(el,[{transform:'translateY('+beg[i]+'%)'},{transform:'translateY('+end[i]+'%)'}],duration,0,press)

@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,p,animate,beep,popup,say} from './runtime.js'
 import {Spring,runner,limit,glide,snap} from './kinetics.js'
 import {perspective} from './negative-space.js'
@@ -16,7 +17,7 @@ export function setupNegatives(film,frames,site){
   const roll=new Spring(0,2.65,.775),vars=[turn,elevation,spread,focus,roll]
   let on=false,w=0,h=0,id=0,current=-1,gap=80,pantone='color',grip,bases,planes,epoch=0
   let facing=0,tilt=0,prior=0,stepGap=80,openSound=0
-  const titles=['远景','标绘','设施','近景']
+  const titles=[tr('远景'),tr('标绘'),tr('设施'),tr('近景')]
   function aim(snapNow=false){
     const active=current!==-1,single=active||!gap
     const pitch=gap/100
@@ -69,7 +70,7 @@ export function setupNegatives(film,frames,site){
     const value=single?0:Math.round(gap)
     percent.value=value+'%';range.value=value
     range.style.setProperty('--position',value+'%')
-    toggle.textContent=single?'返回':!gap?'拆片':'合片'
+    toggle.textContent=single?tr('返回'):!gap?tr('拆片'):tr('合片')
     dialog.classList.toggle('registered',!single&&!gap)
     select.forEach((button,i)=>button.setAttribute('aria-pressed',current===i))
     dialog.dataset.focus=single?String(current):'all'
@@ -109,8 +110,8 @@ export function setupNegatives(film,frames,site){
     if(n>=0){
       prior=n
       animate(select[n],[{translate:'0 7px'},{translate:'0 0'}],366,0,snap)
-      say('单独查看'+titles[n])
-    }else say('全部四层')
+      say(tr('单独查看')+titles[n])
+    }else say(tr('全部四层'))
     reflect();aim()
   }
   function adjust(v,hard=false){

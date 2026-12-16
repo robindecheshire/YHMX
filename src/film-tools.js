@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,clean,route,popup,animate,p,beep,say,clamp} from './runtime.js'
 import {Spring,runner,settle,snap} from './kinetics.js'
 
@@ -18,7 +19,7 @@ export function initFilmTools(view,film,setImage){
     track.style.setProperty('--grab',clamp(pixel,25,width-25)+'px')
     const number=Math.round((1-t)*100)
     handle.setAttribute('aria-valuenow',number)
-    handle.setAttribute('aria-valuetext','剪影 '+number+'%，彩色 '+(100-number)+'%')
+    handle.setAttribute('aria-valuetext',tr('剪影 ')+number+tr('%，彩色 ')+(100-number)+'%')
   }
   const tick=runner(dt=>{
     if(p.reduce)seam.snap();else seam.step(dt)
@@ -35,8 +36,8 @@ export function initFilmTools(view,film,setImage){
   function caption(active=illustration){
     illustration=active
     const label=$('#stock-name')
-    label.textContent={raw:active?'海岸原画':'虚构地景',depth:active?'原画景深':'多层景深',compare:active?'原画对照':'原片对照',press:'全幅剪影'}[mode]
-    label.title=active?'2.1 海岸环线原画':'AI 生成的虚构地景'
+    label.textContent={raw:active?tr('海岸原画'):tr('虚构地景'),depth:active?tr('原画景深'):tr('多层景深'),compare:active?tr('原画对照'):tr('原片对照'),press:tr('全幅剪影')}[mode]
+    label.title=active?tr('2.1 海岸环线原画'):tr('AI 生成的虚构地景')
   }
   function set(modeName,first=false){
     if(modeName===mode)return
@@ -53,12 +54,12 @@ export function initFilmTools(view,film,setImage){
       tick.stop()
       setImage.sensitise()
       position()
-      say('全幅剪影')
+      say(tr('全幅剪影'))
     }else if(mode==='compare'){
       setImage.sensitise()
       seam.snap(first?last:1);position()
       move(last)
-      if(!first)say('剪影对照，左右拖动分界线，双击切换全幅')
+      if(!first)say(tr('剪影对照，左右拖动分界线，双击切换全幅'))
     }else{
       tick.stop()
       setImage.sensitise()
@@ -66,7 +67,7 @@ export function initFilmTools(view,film,setImage){
         if(target.closest('.etch'))continue
         if(mode==='depth'||target.classList.contains('scene-art'))animate(target,[{opacity:.42},{opacity:1}],308,0,settle)
       }
-      say(mode==='depth'?'四层景深':illustration?'海岸原画':'虚构地景')
+      say(mode==='depth'?tr('四层景深'):illustration?tr('海岸原画'):tr('虚构地景'))
     }
     if(!first)reset()
   }

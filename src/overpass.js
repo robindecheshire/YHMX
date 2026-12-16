@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {print,point,fix,line,shape,cover,roman,radial,dot,ring,ticks,random,circle,axis,colophon} from './plate-type.js'
 import {altitude} from './altitude.js'
 import {passAngle} from './ephemeris.js'
@@ -71,7 +72,7 @@ export function overpass(site){
     '<path data-orbit-progress="" fill="none" stroke="'+lemon+'" stroke-width="6"/>'
   const stamp=roman(25,235,'LOW ORBIT',11,725)+roman(475,522,'FLIGHT 0'+(site+1),11,640,'text-anchor="end"')+
     roman(474,557,'AOS   —   LOS',10,670,'text-anchor="end"')+
-    colophon('卫星过境',site,'GROUND TRACK','TRACK',lemon)
+    colophon(tr('卫星过境'),site,'GROUND TRACK','TRACK',lemon)
   return [back,image,stamp]
 }
 export function sweepPass(node){

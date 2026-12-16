@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {tau,illuminated,terminator}from './ephemeris.js'
 import {fix,point,print,line,shape,radial,dot,ring,circle,spin,axis,ticks,random,roman,cover,colophon} from './plate-type.js'
 
@@ -68,7 +69,7 @@ export function lunation(site){
     roman(25,280,'NORTH',10,600)+roman(25,295,'UP',10,600)+
     roman(25,506,'LIGHT',10,640)+roman(24,523,'',12,720,'data-pct="" fill="'+saffron+'"')+
     line(axis(29,366)+axis(469,329)+axis(30,218),1.36,ice)+
-    colophon('月相推演',site,'SYNODIC ARC','PHASE',saffron)
+    colophon(tr('月相推演'),site,'SYNODIC ARC','PHASE',saffron)
   return [printHead,inking,letter]
 }
 function openMoon(n){

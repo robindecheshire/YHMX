@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,$$,animate,popup,p,beep,say,number,cycle} from './runtime.js'
 import {limit,runner,Spring,snap,settle} from './kinetics.js'
@@ -126,7 +127,7 @@ export function initProfile(site){
       animate(model,[{opacity:0,translate:'0 12%',scale:'.85'},{opacity:1,translate:'0 0',scale:'1'}],500,0,snap)
       animate($('.pass-globe'),[{opacity:.2,rotate:'-55deg'},{opacity:1,rotate:'0deg'}],642,0,settle)
       animate(serial,[{scale:'1.37',opacity:0},{scale:'1',opacity:1}],449,0,snap)
-      say(title+'，证件图样 '+(id+1))
+      say(title+tr('，证件图样 ')+(id+1))
     }
     rotation=.41
     world.paint(rotation,0);wake()
@@ -134,12 +135,12 @@ export function initProfile(site){
   function face(back,instant=false){
     reverse=back
     badge.setAttribute('aria-pressed',back)
-    badge.setAttribute('aria-label',siteConfig.name+' · '+(back?'背面':'正面')+'，点击翻面')
-    $('span',flipKey).textContent=reverse?'翻到正面':'翻到背面'
+    badge.setAttribute('aria-label',siteConfig.name+' · '+(back?tr('背面'):tr('正面'))+tr('，点击翻面'))
+    $('span',flipKey).textContent=reverse?tr('翻到正面'):tr('翻到背面')
     flip.target=back?1:0
     if(instant||p.reduce)flip.snap()
     else rig.bounce(back?.483:-.421)
-    if(!instant)say((back?'背面，等高线球体。':'正面，建筑白模。')+terrains[id])
+    if(!instant)say((back?tr('背面，等高线球体。'):tr('正面，建筑白模。'))+terrains[id])
     wake()
   }
   badge.addEventListener('pointerdown',e=>{

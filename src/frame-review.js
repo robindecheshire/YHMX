@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 // 只接收站内快门生成的那一帧。保留一张缩略图，不保留全幅像素，也不写入存储。
 import {icon} from './icons.js'
 import {stations} from './corridor.js'
@@ -71,12 +72,12 @@ export function flipReview(label,turn){
   const chip=document.createElement('button')
   chip.className='screen-turn';chip.type='button'
   chip.innerHTML='<span class="screen-frame"><canvas aria-hidden="true"></canvas></span>'+
-    '<span><small>最近取景</small><b></b></span><strong><i>'+icon('spin')+'</i><span></span></strong>'
+    '<span><small>'+tr('最近取景')+'</small><b></b></span><strong><i>'+icon('spin')+'</i><span></span></strong>'
   const canvas=chip.querySelector('canvas'),action=chip.querySelector('strong span')
   let saved,back=false
   const caption=()=>{
-    action.textContent=back?'转回正面':'查看背屏'
-    chip.setAttribute('aria-label',action.textContent+(back?'':'，最近取景 '+chip.querySelector('b').textContent))
+    action.textContent=back?tr('转回正面'):tr('查看背屏')
+    chip.setAttribute('aria-label',action.textContent+(back?'':tr('，最近取景 ')+chip.querySelector('b').textContent))
   }
   caption()
   chip.onclick=()=>turn(back?0:-Math.PI)

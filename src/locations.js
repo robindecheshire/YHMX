@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,$$,animate,number,p,route,popup,clean,cycle,beep} from './runtime.js'
 import {snap,bounce} from './kinetics.js'
@@ -78,8 +79,8 @@ export function initLocations(frames,thumb,choose){
     openers.forEach((button,i)=>{
       const name=frames[i][0],current=i===index
       button.setAttribute('aria-pressed',current)
-      button.title=current?'查看沿线底片':'前往'+name
-      button.setAttribute('aria-label',current?name+'，查看沿线底片':name)
+      button.title=current?tr('查看沿线底片'):tr('前往')+name
+      button.setAttribute('aria-label',current?name+tr('，查看沿线底片'):name)
       if(current)button.setAttribute('aria-expanded',opened)
       else button.removeAttribute('aria-expanded')
       if(current&&dir)animate($('span',button),[{scale:'.8',translate:-dir*17+'px 0'},{scale:'1',translate:'0 0'}],420,0,bounce)

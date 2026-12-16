@@ -1,3 +1,11 @@
+# [ROBIN · FIELD TERMINAL](https://endfield.loc.cc/)
+
+这是基于 [YHMX](https://github.com/Yhmx6) 的 [Field Terminal (2026)](https://github.com/Yhmx6/YHMX) 的非商业个人改编。替换了字标与个人标签，并为访客版加入中、英、日文切换和对应字形。源码按 MIT 保留版权及许可，原图和文案按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 使用，详见 [NOTICE](NOTICE.txt)。下方为上游原始说明及示例，不代表 ROBIN 的个人作品。
+
+访客版运行 `npm ci && npm run pages && npm run test:pages`，仅发布 `public/`。默认跟随浏览器语言优先级，在设置中可指定语言或恢复自动；`?lang=ja`、`?lang=en`、`?lang=zh` 可单次预览。翻译见 `src/languages.json`；改字后请核对本地日文字库及简体字库的字形覆盖。作者本机编辑版保留中文，不加载访客的语言偏好。
+
+---
+
 <a href="https://yhmx6.github.io/YHMX/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/cover.webp">

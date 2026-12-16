@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import site from '../site.config.json' with {type:'json'}
 import {lastReview,flipReview} from './frame-review.js'
 import {fNumber,signal,turn,phase} from './print-settings.js'
@@ -15,7 +16,7 @@ import {settle,snap} from './kinetics.js'
 
 const models=['frame','tape','node','rover','orbit'].map(key=>{
   const {title,summary,link}=site.projects[key]
-  return [key.toUpperCase(),title,summary,link]
+  return [key.toUpperCase(),tr(title),tr(summary),link]
 })
 // 每站保留第一件默认展品。巡视车在赤沙试车，地月仪收藏于雪线站。
 const locations=[0,1,2,2,0]
@@ -54,9 +55,9 @@ export function initExhibit(){
   const review=flipReview($('#model-description'),angle=>{
     auto=preferAuto=false;control()
     studio?.align(0,angle)
-    say(angle?'相机背屏，最近在'+stations[lastReview.site].name+'的取景':'相机正面')
+    say(angle?tr('相机背屏，最近在')+stations[lastReview.site].name+tr('的取景'):tr('相机正面'))
   })
-  const tagText=()=>failed?'点按或横滑翻图':loading?'正在准备三维视图':state.focus>=0?'再次点按标签返回':state.parts?'点按标签查看零件':'拖动旋转'
+  const tagText=()=>failed?tr('点按或横滑翻图'):loading?tr('正在准备三维视图'):state.focus>=0?tr('再次点按标签返回'):state.parts?tr('点按标签查看零件'):tr('拖动旋转')
   function describe(){
     const [name,title,desc,link]=models[active]
     const unit=components[active][state.focus]
@@ -66,7 +67,7 @@ export function initExhibit(){
       if(link){
         const anchor=document.createElement('a')
         anchor.href=link;anchor.rel='noopener noreferrer';anchor.target='_blank'
-        anchor.setAttribute('aria-label',title+'，在新标签页打开项目')
+        anchor.setAttribute('aria-label',title+tr('，在新标签页打开项目'))
         anchor.textContent=title
         anchor.insertAdjacentHTML('beforeend',icon('expand'))
         heading.replaceChildren(anchor)
@@ -74,10 +75,10 @@ export function initExhibit(){
     }
     $('#unit-code').textContent=unit?unit.code+(unit.code==='LENS'?' · ƒ/'+state.fNumber.toFixed(1):''):'MDL–'+number(active+1)
     const monitor=active===2&&state.signal&&(!unit||unit.code==='DISPLAY')
-    const band=monitor?stations[state.signal.station].name+'的合成信号，振幅 '+Math.round(state.signal.level*100)+'%。到手记的「信号采集」可以重新取样。':''
+    const band=monitor?stations[state.signal.station].name+tr('的合成信号，振幅 ')+Math.round(state.signal.level*100)+tr('%。到手记的「信号采集」可以重新取样。'):''
     const caption=monitor?band:unit?unit.text:desc
     review.show(failed?paperNote(active,face):caption,!failed&&!loading&&!active&&!state.parts&&!state.cloud)
-    $('.model-label>span:nth-child(2)').textContent=failed?paperName(face):unit?'检视 · '+unit.label:'演示模型'
+    $('.model-label>span:nth-child(2)').textContent=failed?paperName(face):unit?tr('检视 · ')+unit.label:tr('演示模型')
     $('#projects').dataset.showing=name.toLowerCase()
     $('#projects').classList.toggle('scan-on',state.cloud&&!failed)
     $('#projects').classList.toggle('inspect-on',!!unit)
@@ -92,16 +93,16 @@ export function initExhibit(){
     state.travel=1
     describe();control()
     const unit=components[active][n]
-    say(unit?unit.label+'。'+unit.text:'返回部件总览')
+    say(unit?unit.label+tr('。')+unit.text:tr('返回部件总览'))
     animate($('#model-description'),[{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],382,0,settle)
     animate($('.model-label'),[{scale:'.89',opacity:0},{scale:'1',opacity:1}],525,0,snap)
   }
   function control(){
     for (const key of ['cloud','parts'])buttons[key].setAttribute('aria-pressed',state[key])
-    $('span',buttons.parts).textContent=state.parts?'合拢零件':'分解零件'
-    buttons.parts.title=(state.parts?'合拢':'分解')+'零件 (C)'
+    $('span',buttons.parts).textContent=state.parts?tr('合拢零件'):tr('分解零件')
+    buttons.parts.title=(state.parts?tr('合拢'):tr('分解'))+tr('零件 (C)')
     buttons.auto.setAttribute('aria-pressed',auto)
-    buttons.auto.innerHTML='<i>'+icon(auto?'pause':'play')+'</i><span>'+(auto?'暂停自转':'开启自转')+'</span>'
+    buttons.auto.innerHTML='<i>'+icon(auto?'pause':'play')+'</i><span>'+(auto?tr('暂停自转'):tr('开启自转'))+'</span>'
     studio?.setState({...state,auto,reduced:p.reduce})
   }
   function show(enter=false){
@@ -111,7 +112,7 @@ export function initExhibit(){
     describe()
     if(failed||(loading&&!still.hidden)){
       still.src=fileUrl('./media/models/'+name.toLowerCase()+'.webp')
-      still.alt=title+'的静态预览'
+      still.alt=title+tr('的静态预览')
     }
     $$('#model-dots button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
     if(!enter){
@@ -140,7 +141,7 @@ export function initExhibit(){
     view.classList.add('fallback');view.tabIndex=0
     view.setAttribute('role','button')
     $('.drag-note i').innerHTML=icon('drawing')
-    view.setAttribute('aria-label','模型静态预览')
+    view.setAttribute('aria-label',tr('模型静态预览'))
     view.dataset.renderer='still';view.removeAttribute('aria-busy')
     directions.hide();$('.orthographic').hidden=false;scale.hidden=true;$('.model-stage').classList.remove('zoomed')
     buttons.cloud.hidden=buttons.parts.hidden=buttons.auto.hidden=buttons.reset.hidden=true
@@ -160,7 +161,7 @@ export function initExhibit(){
   function init(){
     loading=true
     still.hidden=false
-    tag.textContent='正在准备三维视图'
+    tag.textContent=tr('正在准备三维视图')
     view.setAttribute('aria-busy','true')
     loadStudio(true).then(()=>{
       try{
@@ -203,8 +204,8 @@ export function initExhibit(){
       else if(k==='parts'){
         studio?.restore();state.parts=!state.parts;state.focus=-1
         auto=!state.parts&&preferAuto&&!p.reduce
-        if(state.parts)say('模型分解。可点按图签或按数字 1、2、3 选择零件。')
-        else say('模型合拢')
+        if(state.parts)say(tr('模型分解。可点按图签或按数字 1、2、3 选择零件。'))
+        else say(tr('模型合拢'))
       }else state[k]=!state[k]
       describe();control()
       if(k==='reset')studio?.reset()

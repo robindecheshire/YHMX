@@ -1,3 +1,4 @@
+import {tr} from '../locale.js'
 import {$,$$,p,route,clean,popup,eye,beep,animate,fileUrl,loadStudio,say,number,cycle} from '../runtime.js'
 import {prepareRelief} from '../relief.js'
 import {initCartography} from '../cartography.js'
@@ -62,7 +63,7 @@ export function initAtlas(frames,select){
     bearing(base.yaw)
   }
   function stillFrame(){
-    const label=frames[site][0]+(sliced?'分层':'')+(ink?'线稿':'白模')
+    const label=[frames[site][0],sliced?tr('分层'):'',ink?tr('线稿'):tr('白模')].filter(Boolean).join(' · ')
     preprint.alt=label
     const key=site+'/'+ink+'/'+sliced
     if(preprint.dataset.plate!==key){
@@ -268,7 +269,7 @@ export function initAtlas(frames,select){
     if(isMap)chart.view(false)
     updateMode();send('setState',state())
     if(!ready||failed)stillFrame()
-    say((ink?'线稿':'白模')+'视图')
+    say((ink?tr('线稿'):tr('白模'))+tr('视图'))
   }
   function layers(){
     if(chart.expanded){chart.view(false);if(sliced)return}
@@ -279,7 +280,7 @@ export function initAtlas(frames,select){
     send('show',site,sliced?-1:1,false,Date.now())
     setGap(spread)
     reveal(sliced?1:-1)
-    say(sliced?(failed?'地形分层静态预览':'地形分层，横拖旋转，竖拖调整层间距'):'返回完整建筑')
+    say(sliced?(failed?tr('地形分层静态预览'):tr('地形分层，横拖旋转，竖拖调整层间距')):tr('返回完整建筑'))
   }
   modes[3].onclick=layers
   modes[0].onclick=()=>mode(false)

@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {print,point,fix,line,shape,radial,dot,ring,ticks,random,circle,axis,colophon,roman,cover} from './plate-type.js'
 import {altitude} from './altitude.js'
 
@@ -56,7 +57,7 @@ export function twilight(site){
   return [background,imposition,
     roman(25,562,'AM  /  RIDGE',10,700,'fill="'+red+'"')+
     roman(475,562,'PM  /  MIRROR',10,700,'text-anchor="end" fill="'+blue+'"')+
-    colophon('晨昏分界',site,'DUAL EXPOSURE','HORIZON',blue)]
+    colophon(tr('晨昏分界'),site,'DUAL EXPOSURE','HORIZON',blue)]
 }
 export function daybreak(node){
   const find=s=>node.querySelector(s)

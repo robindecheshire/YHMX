@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,route,clean,popup,animate,beep,say,fileUrl,number,cycle} from './runtime.js'
 import {album} from './album.js'
 import {nearestAngle,snap,settle} from './kinetics.js'
@@ -5,8 +6,8 @@ import {nearestAngle,snap,settle} from './kinetics.js'
 const h=Math.PI/2
 // 六个视图的取向也用于离线图纸。横向展开 4×3，窄屏把背面移到底部。
 const directions=[
-  ['前',0,0,1,1],['右',0,-h,2,1],['后',0,-2*h,3,1],
-  ['左',0,h,0,1],['顶',h,0,1,0],['底',-h,0,1,2]
+  [tr('前'),0,0,1,1],[tr('右'),0,-h,2,1],[tr('后'),0,-2*h,3,1],
+  [tr('左'),0,h,0,1],[tr('顶'),h,0,1,0],[tr('底'),-h,0,1,2]
 ]
 const spin=(x,y,z)=>'rotateZ('+(-z)+'rad) rotateX('+(-x)+'rad) rotateY('+y+'rad)'
 const surface=(x,y)=>'rotateY('+(-y)+'rad) rotateX('+x+'rad)'
@@ -25,16 +26,16 @@ export function initOrientation(point,read){
     cube.append(face)
     const option=document.createElement('button')
     option.dataset.direction=n
-    option.setAttribute('aria-label',label+'视图')
+    option.setAttribute('aria-label',label+tr('视图'))
     option.style.setProperty('--col',u+1);option.style.setProperty('--row',v+1)
     option.innerHTML='<span class="ortho-plate" aria-hidden="true"></span>'+
-      '<b>'+label+'视图</b><small aria-hidden="true">'+number(n+1)+'</small>'
+      '<b>'+label+tr('视图')+'</b><small aria-hidden="true">'+number(n+1)+'</small>'
     $('.ortho-plate',option).style.backgroundPosition=position(n)
     option.addEventListener('focus',()=>{selected=n})
     option.onclick=()=>{
       close.click()
       if(flat)showPrint(n);else point(x,y,n)
-      say(label+'视图')
+      say(label+tr('视图'))
       animate(cube,[{scale:'.54'},{scale:'1'}],522,0,snap)
     }
     net.append(option)
@@ -68,7 +69,7 @@ export function initOrientation(point,read){
     const image='url("'+(file.startsWith('data:')?file:new URL(file,document.baseURI).href)+'")'
     for(const target of [sheet,proof,$('.spec-paper')])target.style.setProperty('--drawing',image)
     $('header div span',sheet).textContent=title
-    $('p span',sheet).textContent=flat?'选择方向查看线稿':'点按图纸切换视角'
+    $('p span',sheet).textContent=flat?tr('选择方向查看线稿'):tr('点按图纸切换视角')
   }
   original.onclick=()=>{showPrint(-1);trigger.focus({preventScroll:true})}
   function cancel(){pending.forEach(a=>a.cancel());pending=[]}

@@ -2,17 +2,19 @@
 <html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="block" data-motion="live">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.dataset.localizing="";setTimeout(()=>document.documentElement.removeAttribute("data-localizing"),3500)</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f5f3">
   <meta name="page-type" content="software">
   <meta name="author" content="{{name}}">
   <title>{{name}} · 个人终端</title>
   <meta name="description" content="{{name}} {{tagline}}。{{description}}">
-  <meta property="og:title" content="{{name}} · 个人终端">
+  <meta property="og:title" content="{{name}} · FIELD TERMINAL">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:description" content="{{description}}">
-  <meta property="og:image" content="./media/models/site-01.webp">
+  <meta property="og:description" content="Interactive exhibition · 互动展厅 · 体験型の展示室">
+  <meta property="og:image" content="https://endfield.loc.cc/media/models/site-01.webp">
+  <meta property="og:url" content="https://endfield.loc.cc/">
   <link rel="icon" type="image/svg+xml" href="./media/icons/mark.svg">
   <link rel="preload" as="image" href="./media/models/site-01.webp" fetchpriority="high">
   <link rel="stylesheet" href="./dist/paper.css">
@@ -39,6 +41,7 @@
   <link rel="stylesheet" href="./src/workshop.css">
   <link rel="stylesheet" href="./src/log.css">
   <link rel="stylesheet" href="./src/flight-deck.css">
+  <link rel="stylesheet" href="./src/localisation.css">
   <script id="public-records" type="application/json">[]</script>
   <script defer src="./dist/app.js"></script>
 </head>
@@ -593,6 +596,14 @@
       <button class="to-settings" type="button"><i data-icon="prev"></i>返回设置</button>
     </section>
     <div class="setting-body">
+      <label class="locale-control" for="language"><span>语言</span>
+        <select id="language">
+          <option value="auto">跟随浏览器</option>
+          <option value="zh" lang="zh-CN" data-local-skip>简体中文</option>
+          <option value="en" lang="en" data-local-skip>English</option>
+          <option value="ja" lang="ja" data-local-skip>日本語</option>
+        </select>
+      </label>
       <label><span id="sound-label">界面音效</span><input class="switch" id="audio" type="checkbox"></label>
       <label>减少动态效果<input class="switch" id="reduce" type="checkbox"></label>
       <label>鼠标视差<input class="switch" id="parallax" type="checkbox"></label>
@@ -602,6 +613,12 @@
         <small><i></i> {{name}} <span>/</span> V3.0</small>
         <span class="show-help"><kbd>?</kbd> 开关指南</span>
       </div>
+      <aside class="credits" aria-label="出处与许可">
+        <div><span>源项目</span> <a href="https://github.com/Yhmx6" target="_blank" rel="noopener noreferrer">© 2026 YHMX <i data-icon="expand" aria-hidden="true"></i></a> · <a href="https://github.com/Yhmx6/YHMX" target="_blank" rel="noopener noreferrer">Field Terminal <i data-icon="expand" aria-hidden="true"></i></a></div>
+        <div><span>代码</span> <a href="https://github.com/Yhmx6/YHMX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> · <span>视觉素材及文案</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></div>
+        <p>非商业改编：字标、翻译与排版。</p>
+        <p>沿线虚构地景含 AI 辅助图像。</p>
+      </aside>
       <button class="action" data-close>完成<i data-icon="check"></i></button>
     </div>
   </dialog>
@@ -618,6 +635,6 @@
     <button class="close" data-close aria-label="关闭大图"><i data-icon="cross"></i></button>
     <div class="round-set"><button data-cycle="-1" aria-label="上一幅"><i data-icon="prev"></i></button><button data-cycle="1" aria-label="下一幅"><i data-icon="next"></i></button></div>
   </dialog>
-  <noscript>请开启 JavaScript 以使用交互终端。</noscript>
+  <noscript>请开启 JavaScript 以使用交互终端。 <span lang="en">Enable JavaScript to use this site.</span> <span lang="ja">JavaScript を有効にしてください。</span></noscript>
 </body>
 </html>

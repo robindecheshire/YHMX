@@ -1,3 +1,5 @@
+import {tr} from './locale.js'
+import './localisation.js'
 import site from '../site.config.json' with {type:'json'}
 import {fillIcons,icon} from './icons.js'
 import {$,$$,p,animate,say,route,popup,clean,cycle,beep,enableAudio,syncSettings,trackTilt,soundAvailable} from './runtime.js'
@@ -19,7 +21,7 @@ import {destination,leaveOverlay} from './bookmark.js'
 // 普通翻页只经过作品。随记需要显式打开，避免浏览影像时误翻出私人文字。
 const exhibits=['home','projects','ideas','gallery']
 const pages=[...exhibits,'log']
-const names=['首页','项目档案','灵感手记','影像记录','信息终端']
+const names=[tr('首页'),tr('项目档案'),tr('灵感手记'),tr('影像记录'),tr('信息终端')]
 fillIcons()
 wayfinding()
 syncSettings()
@@ -120,7 +122,7 @@ const fullscreenButton=$('[data-action=fullscreen]')
 if(!document.fullscreenEnabled) fullscreenButton.hidden=true
 document.addEventListener('fullscreenchange',()=>{
   $('i',fullscreenButton).innerHTML=icon(document.fullscreenElement?'exitfull':'full')
-  const label=document.fullscreenElement?'退出全屏':'进入全屏'
+  const label=document.fullscreenElement?tr('退出全屏'):tr('进入全屏')
   fullscreenButton.title=label+' (F)'
   $('span',fullscreenButton).textContent=label
 })
@@ -128,7 +130,7 @@ async function fullscreen(){
   try{
     if(document.fullscreenElement)await document.exitFullscreen()
     else if(document.fullscreenEnabled)await document.documentElement.requestFullscreen()
-  }catch{say('浏览器没有允许全屏显示')}
+  }catch{say(tr('浏览器没有允许全屏显示'))}
 }
 function selectPage(id,immediate=false,source){
   if(!pages.includes(id))id='home'
@@ -140,7 +142,7 @@ function selectPage(id,immediate=false,source){
   const serial=++transitionId,dir=pages.indexOf(id)<pages.indexOf(prev)?-1:1
   chapters.stop()
   document.body.dataset.page=id
-  document.title=names[pages.indexOf(id)]+' · '+site.name+' 个人终端'
+  document.title=names[pages.indexOf(id)]+' · '+site.name+tr(' 个人终端')
   for(const s of $$('.screen')){
     s.inert=s!==target;s.hidden=s!==existing&&s!==target;s.classList.toggle('current',s===target)
   }

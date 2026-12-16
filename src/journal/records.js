@@ -1,6 +1,7 @@
+import {tr} from '../locale.js'
 // 页面、备份和读者文件各有固定字段，读者版不会包含本地标识或精确时间。
 export const limit=4000
-export const kinds={idea:'想法',rant:'吐槽'}
+export const kinds={idea:tr('想法'),rant:tr('吐槽')}
 export const format='YHMX-LOCAL-NOTES/1'
 const invalid=message=>{throw new Error(message)}
 const two=n=>String(n).padStart(2,'0')

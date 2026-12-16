@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,animate,number} from './runtime.js'
 import {limit,snap,settle} from './kinetics.js'
 import {components} from './components.js'
@@ -61,7 +62,7 @@ export function initAssembly(inspect){
     keys.forEach((key,i)=>{
       const {label}=components[id][i]
       key.setAttribute('aria-pressed',i===selected)
-      key.title=(i===selected?'退出':'')+'检视'+label+' ('+(i+1)+')'
+      key.title=(i===selected?tr('退出'):'')+tr('检视')+label+' ('+(i+1)+')'
       if(changed||!$('span',key).textContent||$('span',key).textContent!==label)$('span',key).textContent=label
       if(appear)animate(key,[{opacity:0,scale:'.46'},{opacity:1,scale:'1'}],529,173+i*58,snap)
     })

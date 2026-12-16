@@ -4,7 +4,7 @@ import {assets,publicPaths} from '../src/public-assets.js'
 export {assets}
 const root=new URL('../',import.meta.url)
 export const data=path=>readFile(new URL(path,root))
-const licenseNames=['NOTICE.txt','LICENSE','LICENSES/CC-BY-NC-4.0.txt','dist/three-LICENSE.txt','dist/fflate-LICENSE.txt',...['anybody','martian-mono','noto-sans-sc'].map(k=>'media/fonts/'+k+'-LICENSE.txt')]
+const licenseNames=['NOTICE.txt','LICENSE','LICENSES/CC-BY-NC-4.0.txt','dist/three-LICENSE.txt','dist/fflate-LICENSE.txt',...['anybody','martian-mono','noto-sans-sc','noto-sans-sc-extra','noto-sans-jp'].map(k=>'media/fonts/'+k+'-LICENSE.txt')]
 const mimetypes={'.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.js':'text/javascript'}
 export function uriTable(files){
   return Object.fromEntries(assets.map(n=>['./'+n,'data:'+mimetypes[extname(n)]+';base64,'+files[n].toString('base64')]))

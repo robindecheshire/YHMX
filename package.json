@@ -13,7 +13,7 @@
     "test:ui": "node tests/run.mjs ui",
     "test:layout": "node tests/run.mjs layout",
     "test:release": "node tests/release.mjs",
-    "test:pages": "node tests/pages.mjs",
+    "test:pages": "node tests/pages.mjs && node tests/localisation.mjs",
     "test:published": "node tests/published.mjs",
     "photo": "node tools/photo.mjs"
   },
@@ -28,10 +28,10 @@
   },
   "license": "MIT",
   "description": "An interactive portfolio along a railway, with three WebGL landscapes, eight kinetic prints and a local journal.",
-  "homepage": "https://yhmx6.github.io/YHMX/",
+  "homepage": "https://endfield.loc.cc/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Yhmx6/YHMX.git"
+    "url": "git+https://github.com/robindecheshire/YHMX.git"
   },
   "engines": {
     "node": ">=22.14.0"

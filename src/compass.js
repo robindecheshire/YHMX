@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,route,clean,popup,animate,beep,p} from './runtime.js'
 import {limit,Spring,runner,snap,settle} from './kinetics.js'
 
@@ -26,7 +27,7 @@ export function initCompass(openDial){
   const nav=$('.rail'),btn=$('.nav-trigger'),list=$('.rail-items'),items=$$('a,button',list)
   const arm=$('.arm'),face=$('.wings'),label=$('.hub-readout')
   const angle=new Spring(-68,4.44,.595,.018)
-  const names=['首页','项目档案','灵感手记','影像记录','信息终端']
+  const names=[tr('首页'),tr('项目档案'),tr('灵感手记'),tr('影像记录'),tr('信息终端')]
   const width=()=>face.offsetWidth
   const current=()=>Math.max(0,items.findIndex(el=>el.dataset.link===route()))
   const upward=()=>getComputedStyle(nav).getPropertyValue('--direction').trim()==='-1'
@@ -70,7 +71,7 @@ export function initCompass(openDial){
     cancel()
     expanded=true
     nav.dataset.opened='true'
-    btn.setAttribute('aria-expanded',true);btn.title='收起导航'
+    btn.setAttribute('aria-expanded',true);btn.title=tr('收起导航')
     if(!ring.firstElementChild)ring.innerHTML=disc()
     const {size:r,dir}=layout()
     focus(current())
@@ -91,7 +92,7 @@ export function initCompass(openDial){
     clearTimeout(defer);grip=null
     if(!expanded)return
     cancel();expanded=false
-    btn.setAttribute('aria-expanded',false);btn.title='栏目转盘 (T) · 拖动快速选择 (N)'
+    btn.setAttribute('aria-expanded',false);btn.title=tr('栏目转盘 (T) · 拖动快速选择 (N)')
     nav.dataset.opened='false'
     const needsReturn=back&&(!popup()||popup().contains(btn))
     if(needsReturn)btn.focus({preventScroll:true})

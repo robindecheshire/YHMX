@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,p,number,animate,beep,popup,say} from './runtime.js'
 import {studies} from './printworks.js'
@@ -60,7 +61,7 @@ export function lightTable(detail,change){
     geometry()
     if(event)locate(event)
     animate(lens,[{scale:'.48',opacity:0},{scale:'1',opacity:1}],399,0,snap)
-    say('三倍校样镜。可拖动或按 W、A、S、D 调整。')
+    say(tr('三倍校样镜。可拖动或按 W、A、S、D 调整。'))
   }
   key.onclick=()=>toggle()
   detail.addEventListener('pointerdown',e=>{
@@ -125,9 +126,9 @@ export function lightTable(detail,change){
     try{
       const blob=await rasterize($('svg',detail))
       download(blob,name)
-      if(serial===id)message('已生成 2000 × 2800 PNG')
+      if(serial===id)message(tr('已生成 2000 × 2800 PNG'))
     }catch{
-      if(serial===id)message('生成图片失败，请重试')
+      if(serial===id)message(tr('生成图片失败，请重试'))
     }finally{save.removeAttribute('aria-busy')}
   }
   function load(i,v,site){

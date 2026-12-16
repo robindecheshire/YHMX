@@ -1,3 +1,9 @@
+# [ROBIN · FIELD TERMINAL](https://endfield.loc.cc/)
+
+Non-commercial adaptation of [Field Terminal (2026)](https://github.com/Yhmx6/YHMX) by [YHMX](https://github.com/Yhmx6). Custom wordmark and profile text; English and Japanese visitor UI with language selection and local type. Code: MIT. Original art and editorial content: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). See [notices](NOTICE.txt). Upstream documentation and samples follow.
+
+---
+
 <a href="https://yhmx6.github.io/YHMX/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/cover.webp">

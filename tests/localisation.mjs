@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {preferred,activate,tr} from '../src/locale.js'
+import messages from '../src/languages.json' with {type:'json'}
+import site from '../site.config.json' with {type:'json'}
+
+for(const [languages,manual,want] of [
+  [['ja-JP','zh-CN'],'auto','ja'], [['fr-FR','en-GB','ja'],'auto','en'],
+  [['zh-Hant-TW'],'auto','zh'], [['JA_jp'],'xx','ja'], [['de-DE'],null,'en'],
+  [[],undefined,'en'], [['ja-JP'],'en','en'], [['en-GB'],'zh','zh']
+])assert.equal(preferred(languages,manual),want)
+
+const tokens=value=>[...value.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort()
+for(const [source,pair] of Object.entries(messages)){
+  assert.equal(pair.length,2,source)
+  for(const value of pair){
+    assert.equal(typeof value,'string',source)
+    assert.deepEqual(tokens(value),tokens(source),source)
+    assert.doesNotMatch(value,/[<>]/,source)
+  }
+  assert.doesNotMatch(pair[0],/\p{Script=Han}/u,source)
+}
+for(const value of [site.bio,site.description,site.tagline,...site.interests,...site.gallery,...Object.values(site.projects).flatMap(p=>[p.title,p.summary])])
+  if(/\p{Script=Han}/u.test(value))assert.ok(messages[value],value)
+for(const [lang,title] of [['ja','ホーム'],['en','Home'],['zh','首页']]){
+  activate(messages,lang)
+  assert.equal(tr('首页'),title)
+  assert.equal(tr('ROBIN'),'ROBIN')
+  assert.equal(tr('{station}',{station:'ROBIN'}),'ROBIN')
+}
+const html=await readFile('public/index.html','utf8')
+assert.ok(html.includes('id="language"'))
+assert.ok(html.includes('href="https://github.com/Yhmx6"'))
+assert.ok(html.includes('href="https://github.com/Yhmx6/YHMX"'))
+assert.ok(html.includes('href="https://creativecommons.org/licenses/by-nc/4.0/"'))
+assert.ok(html.includes('content="'+site.name+'"'))
+assert.ok(html.includes('data-letters="'+site.name.length+'"'))
+for(const font of ['field-jp','field-sc','field-sc-extra']){
+  const file=await readFile('public/media/fonts/'+font+'.woff2')
+  assert.equal(file.toString('ascii',0,4),'wOF2')
+}
+console.log('PASS language preferences, '+Object.keys(messages).length+' two-language entries, content, identity, credits and local fonts')

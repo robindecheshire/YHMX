@@ -1,3 +1,4 @@
+import site from '../site.config.json' with {type:'json'}
 import {checkBrowser} from './browser.mjs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -83,7 +84,7 @@ await checkBrowser(async({page,name,at,key,size,get,drag,wait,settle,path})=>{
     assert.equal(await get('.loupe').isVisible(),false)
     const preview=await poster.screenshot()
     const [download]=await Promise.all([page.waitForEvent('download'),get('.print-save').click()])
-    assert.match(download.suggestedFilename(),/^YHMX-.*-72\.png$/)
+    assert.match(download.suggestedFilename(),new RegExp('^'+site.name+'-.*-72\\.png$'))
     const result=await download.createReadStream(),parts=[]
     for await(const part of result)parts.push(part)
     await compare(preview,Buffer.concat(parts),i,name)

@@ -1,3 +1,4 @@
+import {tr} from '../locale.js'
 import {$,route,say,animate} from '../runtime.js'
 import {icon} from '../icons.js'
 import {seal,stations} from '../region.js'
@@ -13,7 +14,7 @@ export function noteRow(note,{item='li',local=false,link=true}={}){
   row.className='note-row'
   const el=link?'a':'span'
   row.innerHTML='<div class="note-meta"><strong class="note-kind">'+icon(note.kind==='idea'?'ideas':'rant')+kinds[note.kind]+'</strong>'+
-    '<time></time><'+el+' class="note-station"'+(link?' href="#home" data-atlas="'+note.station+'" title="在地图上查看'+station.name+'"':'')+'>'+
+    '<time></time><'+el+' class="note-station"'+(link?' href="#home" data-atlas="'+note.station+'" title="'+tr('在地图上查看')+station.name+'"':'')+'>'+
     seal(note.station)+station.short+'</'+el+'></div><p dir="auto"></p>'
   const time=$('time',row)
   time.textContent=note.day.replaceAll('-','.')+(local?'  '+localTime(note.created):'')
@@ -54,8 +55,8 @@ export function initJournal(openPanel,closePanel){
     next(n)
     count.textContent=pending?'':String(matched.length).padStart(2,'0')
     zero.hidden=matched.length>0
-    zero.textContent=error||(pending?'正在读取随记…':records.length?'没有找到匹配的随记。':
-      local?'还没有随记。写下第一条想法或吐槽吧。':'还没有公开的随记。')
+    zero.textContent=error||(pending?tr('正在读取随记…'):records.length?tr('没有找到匹配的随记。'):
+      local?tr('还没有随记。写下第一条想法或吐槽吧。'):tr('还没有公开的随记。'))
   }
   function toggleSearch(open){
     search.setAttribute('aria-expanded',open)
@@ -81,7 +82,7 @@ export function initJournal(openPanel,closePanel){
     const li=list.children[last]
     $('.note-station',li)?.focus({preventScroll:true})
     li.scrollIntoView({block:'nearest'})
-    say('已显示 '+drawn+' 条')
+    say(tr('已显示 ')+drawn+tr(' 条'))
   }
   function show(rows,{recent,problem=''}={}){
     pending=false;error=problem
@@ -97,14 +98,14 @@ export function initJournal(openPanel,closePanel){
   }
   if(!__VISITOR__&&local){
     book.classList.add('author')
-    $('#feed-title').textContent='我的随记'
+    $('#feed-title').textContent=tr('我的随记')
     controls=initDesk({show,openPanel,closePanel,scroller,recorder,noteRow})
     if(pending)render()
   }else{
     $('.log-desk').remove()
     book.classList.add('reader')
     let notes
-    try{notes=readerNotes()}catch{show([],{problem:'公开记录读取失败。'})}
+    try{notes=readerNotes()}catch{show([],{problem:tr('公开记录读取失败。')})}
     if(notes){
       // 从公开页链接直达时先落在首条记录的站点。站内切换、刷新仍沿用原来的位置。
       if(location.hash==='#log'&&notes.length&&!Number.isInteger(history.state?.station))arrive(notes[0].station,0)

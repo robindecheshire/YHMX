@@ -1,3 +1,4 @@
+import {tr} from '../locale.js'
 import {$,p,route,popup,loadStudio,fileUrl,say,beep} from '../runtime.js'
 import {onStation,here} from '../journey.js'
 import {layPaper} from '../stationery.js'
@@ -15,8 +16,8 @@ export function initRecorder(){
   const pending=[]
   function enabled(){
     view.disabled=stopped||!primed||p.reduce
-    view.title=view.disabled?'纸带记录仪':'试打纸带，不写入随记'
-    view.setAttribute('aria-label',view.disabled?'纸带记录仪':'记录仪试打，不写入随记')
+    view.title=view.disabled?tr('纸带记录仪'):tr('试打纸带，不写入随记')
+    view.setAttribute('aria-label',view.disabled?tr('纸带记录仪'):tr('记录仪试打，不写入随记'))
   }
   function strike(kind,steps=1){
     if(!active||stopped||p.reduce||document.hidden)return
@@ -47,7 +48,7 @@ export function initRecorder(){
   view.addEventListener('click',()=>{
     if(busy||view.disabled||!active)return
     strike('proof')
-    say('正在试打，不会写入随记')
+    say(tr('正在试打，不会写入随记'))
   })
   function resize(){
     if(!view.clientWidth||!view.clientHeight)return

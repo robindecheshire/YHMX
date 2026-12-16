@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import site from '../site.config.json' with {type:'json'}
 import {$,$$,animate,number,p,route} from './runtime.js'
 import {accelerate,glide,snap,settle,mix} from './kinetics.js'
@@ -14,7 +15,7 @@ export function initChapters(){
   pass.className='travel-stamp';pass.hidden=true
   pass.setAttribute('aria-hidden','true');document.body.append(pass)
   const logotype=$('#home-h')
-  logotype.setAttribute('aria-label',site.name+' '+site.tagline)
+  logotype.setAttribute('aria-label',site.name+' '+tr(site.tagline))
   logotype.insertAdjacentHTML('afterbegin',logo)
   const mark=$('svg',logotype)
   mark.setAttribute('aria-hidden','true');mark.classList.add('word-art')

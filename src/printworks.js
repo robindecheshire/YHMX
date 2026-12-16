@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {preparedPlate,composePlate,steps} from './atlas-plate.js'
 import {ridgePlate,lightRidge,preparedRidge} from './ridge-plate.js'
@@ -13,14 +14,14 @@ import {twilight,daybreak} from './twilight.js'
 
 // 纸张、图形、字版共用一个 500 × 700 坐标系。预览分三次印，整张导出时直接叠到同一 SVG。
 export const studies=[
-  {en:'ATLAS',zh:'地形拓印',note:'平看是等高线。把纸面倾斜，山谷会从一叠细线中升起来。',paper:'#f3f2e9',ink:'#14181a',swatch:'#fff000',series:'RELIEF MAP',control:'倾角',start:66,format:v=>Math.round(v*.76)+'°',draw:atlas},
-  {en:'SIGNAL',zh:'信号采集',note:'把一个周期折成圆环。调节振幅，看线圈随波形起伏。',paper:'#ffeb00',ink:'#111214',swatch:'#111214',series:'WAVEFORM',control:'振幅',start:44,format:v=>Math.round(v)+'%',draw:signal},
-  {en:'RIDGE',zh:'山脊剖面',note:'从远到近排开九十四道山脊。日轮下沉时，山影沿着纸边移动。',paper:'#181a1d',ink:'#f3f1e9',swatch:'#ff5337',series:'ELEVATION',control:'日高',start:69,format:v=>Math.round(v*.9)+'°',draw:ridge},
-  {en:'IRIS',zh:'光圈叶片',note:'九片叶片各自绕固定支点转动。光圈越小，留在孔内的风景越少。',paper:'#eaeef0',ink:'#1444d9',swatch:'#1444d9',series:'APERTURE',control:'光圈',start:25,format:v=>'ƒ/'+stops(v/100).toFixed(1),draw:iris},
-  {en:'LUNA',zh:'月相推演',note:'拖动相位，看日照边界划过月面。再把角度带到月球臂上。',paper:'#10202b',ink:'#d9eeed',swatch:'#ffc337',series:'LUNATION',control:'相位',start:36,format:v=>Math.round(v*3.6)+'°',draw:lunation,bind:phasePlate},
-  {en:'TRAIL',zh:'月面车辙',note:'内轮比外轮走得短。调节转角，对照两道车辙和前轮朝向。',paper:'#f4f2e6',ink:'#15181d',swatch:'#ff542a',series:'TRACTION',control:'转角',start:78,format:v=>Math.round((v-50)*.48)+'°',draw:traction,bind:treadPlate},
-  {en:'PASS',zh:'卫星过境',note:'把站点的高程变成球面网点。沿弧线移动卫星，看太阳翼迎光的一面。',paper:'#174fc4',ink:'#eef1e9',swatch:'#efff40',series:'OVERPASS',control:'过境',start:67,format:v=>Math.round(v)+'%',draw:overpass,bind:sweepPass},
-  {en:'DAWN',zh:'晨昏分界',note:'同一座山印两次。将冷色山脊倒过来，在晨光和夜色之间移动分界线。',paper:'#f8f0da',ink:'#151b2b',swatch:'#fc4d27',series:'TWILIGHT',control:'分界',start:47,format:v=>Math.round(v)+'%',draw:twilight,bind:daybreak}
+  {en:'ATLAS',zh:tr('地形拓印'),note:tr('平看是等高线。把纸面倾斜，山谷会从一叠细线中升起来。'),paper:'#f3f2e9',ink:'#14181a',swatch:'#fff000',series:'RELIEF MAP',control:tr('倾角'),start:66,format:v=>Math.round(v*.76)+'°',draw:atlas},
+  {en:'SIGNAL',zh:tr('信号采集'),note:tr('把一个周期折成圆环。调节振幅，看线圈随波形起伏。'),paper:'#ffeb00',ink:'#111214',swatch:'#111214',series:'WAVEFORM',control:tr('振幅'),start:44,format:v=>Math.round(v)+'%',draw:signal},
+  {en:'RIDGE',zh:tr('山脊剖面'),note:tr('从远到近排开九十四道山脊。日轮下沉时，山影沿着纸边移动。'),paper:'#181a1d',ink:'#f3f1e9',swatch:'#ff5337',series:'ELEVATION',control:tr('日高'),start:69,format:v=>Math.round(v*.9)+'°',draw:ridge},
+  {en:'IRIS',zh:tr('光圈叶片'),note:tr('九片叶片各自绕固定支点转动。光圈越小，留在孔内的风景越少。'),paper:'#eaeef0',ink:'#1444d9',swatch:'#1444d9',series:'APERTURE',control:tr('光圈'),start:25,format:v=>'ƒ/'+stops(v/100).toFixed(1),draw:iris},
+  {en:'LUNA',zh:tr('月相推演'),note:tr('拖动相位，看日照边界划过月面。再把角度带到月球臂上。'),paper:'#10202b',ink:'#d9eeed',swatch:'#ffc337',series:'LUNATION',control:tr('相位'),start:36,format:v=>Math.round(v*3.6)+'°',draw:lunation,bind:phasePlate},
+  {en:'TRAIL',zh:tr('月面车辙'),note:tr('内轮比外轮走得短。调节转角，对照两道车辙和前轮朝向。'),paper:'#f4f2e6',ink:'#15181d',swatch:'#ff542a',series:'TRACTION',control:tr('转角'),start:78,format:v=>Math.round((v-50)*.48)+'°',draw:traction,bind:treadPlate},
+  {en:'PASS',zh:tr('卫星过境'),note:tr('把站点的高程变成球面网点。沿弧线移动卫星，看太阳翼迎光的一面。'),paper:'#174fc4',ink:'#eef1e9',swatch:'#efff40',series:'OVERPASS',control:tr('过境'),start:67,format:v=>Math.round(v)+'%',draw:overpass,bind:sweepPass},
+  {en:'DAWN',zh:tr('晨昏分界'),note:tr('同一座山印两次。将冷色山脊倒过来，在晨光和夜色之间移动分界线。'),paper:'#f8f0da',ink:'#151b2b',swatch:'#fc4d27',series:'TWILIGHT',control:tr('分界'),start:47,format:v=>Math.round(v)+'%',draw:twilight,bind:daybreak}
 ]
 import {stations} from './region.js'
 export const terrains=stations.map(s=>s.name)
@@ -54,7 +55,7 @@ function atlas(site){
     line(cross(31,253,7)+cross(469,253,7)+cross(31,509,7)+cross(469,509,7),2.25)+
     text(25,557,'T–'+number(site+1)+'  /  '+['SNOWLINE','COAST','RED SAND'][site],11,680)+
     text(475,557,steps+' LEVELS',10,650,'text-anchor="end"')+
-    text(24,617,'地形拓印',36,900,'class="print-zh"')+
+    text(24,617,tr('地形拓印'),36,900,'class="print-zh"')+
     text(475,594,'0'+(site+1)+'  /  '+terrains[site],14,670,'text-anchor="end" class="print-zh"')+
     text(476,618,'',17,750,'data-reading="" text-anchor="end"')+
     line('M242 606h96',1.1)+line('M242 606h48',4)+line('M242 600v12m24-12v12m24-12v12m24-12v12m24-12v12',1.45)
@@ -75,7 +76,7 @@ function signal(site){
     text(91,618,notes[site]+' / '+pitch(site).toFixed(1)+' Hz',10,680)+
     '<rect x="205" y="606" height="7" width="56" opacity=".21"/><rect x="205" y="606" height="7" data-meter=""/>'+
     text(313,614,'',15,700,'text-anchor="end" data-reading=""')+
-    text(475,618,'信号采集',32,900,'text-anchor="end" class="print-zh"')+
+    text(475,618,tr('信号采集'),32,900,'text-anchor="end" class="print-zh"')+
     text(250,38,phases+' SAMPLES',10,600,'text-anchor="middle"')
   ]
 }
@@ -89,7 +90,7 @@ function ridge(site,cut){
     text(250,507,'94 SECTIONS',10,640,'text-anchor="middle"'):''
   return [
     sky,marks,
-    text(24,97,cut?terrains[site]:'山脊剖面',33,900,'class="print-zh"')+
+    text(24,97,cut?terrains[site]:tr('山脊剖面'),33,900,'class="print-zh"')+
     text(25,121,(cut?'A—A′':'94 SECTIONS')+'  /  '+number(site+1),11,680)+
     (cut?'':text(174,96,terrains[site],16,760,'class="print-zh"'))+
     line(seq(19,i=>'M'+(280+i*7.5)+' 100v-'+(i%9?i%3?5:9:14)),1.38)+
@@ -104,7 +105,7 @@ function iris(site){
     fat(16,185,'IRIS',453,173,'data-underprint=""')+
     line(cross(30,216)+cross(470,216)+cross(30,523)+cross(470,523),1.94),
     diaphragm(site),
-    text(24,619,'光圈叶片',32,900,'class="print-zh"')+
+    text(24,619,tr('光圈叶片'),32,900,'class="print-zh"')+
     text(186,601,'0'+(site+1)+'  /  '+terrains[site],14,770,'class="print-zh"')+
     text(186,619,'35 mm  /  9 BLADES',10,620)+
     text(475,619,'',26,750,'text-anchor="end" data-reading=""')
@@ -129,7 +130,7 @@ export function printSvg(n,body){
     const prefix='ink-'+(++serial)+'-'
     body=body.replace(/(moon-pass|head-cut|base-cut)/g,id=>prefix+id)
   }
-  return '<svg xmlns="http://www.w3.org/2000/svg" class="print" viewBox="0 0 500 700" role="img" aria-label="'+study.zh+'海报" style="color:'+study.ink+'" fill="currentColor">'+body+'</svg>'
+  return '<svg xmlns="http://www.w3.org/2000/svg" class="print" viewBox="0 0 500 700" role="img" aria-label="'+study.zh+tr('海报')+'" style="color:'+study.ink+'" fill="currentColor">'+body+'</svg>'
 }
 export function press(root,n){
   const one=selector=>root.querySelector(selector)

@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {sighting} from './sighting.js'
 import {stations} from './region.js'
 import {positionSigns} from './region-view.js'
@@ -22,7 +23,7 @@ export function stationLabels(host,pick){
     marks.light(n)
     flags.forEach((el,i)=>{
       el.setAttribute('aria-pressed',i===n)
-      el.setAttribute('aria-label',(i===n?'进入':'选择')+stations[i].name)
+      el.setAttribute('aria-label',(i===n?tr('进入'):tr('选择'))+stations[i].name)
       el.title=el.getAttribute('aria-label')
     })
   }

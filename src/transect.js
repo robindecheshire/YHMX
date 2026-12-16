@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,animate,p,popup,say} from './runtime.js'
 import {arrive} from './journey.js'
 import {footprint,positions} from './section-plane.js'
@@ -124,7 +125,7 @@ export function initTransect(source,imprint){
   function slider(row){
     sliders.value=row
     sliders.style.setProperty('--at',(row-1)/(count-2)*100+'%')
-    sliders.setAttribute('aria-valuetext','第 '+row+' 行')
+    sliders.setAttribute('aria-valuetext',tr('第 ')+row+tr(' 行'))
   }
   const tick=runner((dt,now)=>{
     if(!active||p.reduce)return false
@@ -201,7 +202,7 @@ export function initTransect(source,imprint){
   $('#imprint').onclick=e=>{
     e.preventDefault()
     imprint(site,positions[site])
-    say('剖面已印入山脊海报')
+    say(tr('剖面已印入山脊海报'))
   }
   function onBlade(e){
     if(!context||!hits)return false

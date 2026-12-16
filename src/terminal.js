@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,animate,beep,route,cycle,p,popup,number,syncSettings,say} from './runtime.js'
 import {Spring,runner,nearestAngle,settle,snap} from './kinetics.js'
 import {stations,stationPoint,seal} from './region.js'
@@ -89,7 +90,7 @@ export function initTerminal(){
   const dialog=$('#terminal'),world=$('.terminal-world'),dial=$('.dial')
   const targets=$$('.orbit [data-place]'),ink=$('.dial-chart'),peak=$('.dial-peak')
   const label=$('.dial-label'),course=$('.dial-course span'),arm=$('.bearing'),axis=$('.dial-axis')
-  const names=['项目档案','灵感手记','影像记录','个人档案','信息终端','首页']
+  const names=[tr('项目档案'),tr('灵感手记'),tr('影像记录'),tr('个人档案'),tr('信息终端'),tr('首页')]
   const titles=['PROJECTS','IDEAS','GALLERY','PROFILE','LOG','HOME']
   const position=new Spring(-52,3.79,.726,.033),lag=new Spring(-53,3.14,.655,.037)
   const gear=encoder(world),light=$('.dial-light',dialog)
@@ -97,12 +98,12 @@ export function initTerminal(){
     const day=p.dialDay
     dialog.dataset.light=day?'day':'night'
     light.setAttribute('aria-checked',String(day))
-    light.title=day?'切换到深色导航':'切换到浅色导航'
+    light.title=day?tr('切换到深色导航'):tr('切换到浅色导航')
   }
   light.onclick=()=>{
     p.dialDay=!p.dialDay
     lightControl();syncSettings(true)
-    say(p.dialDay?'浅色导航':'深色导航')
+    say(p.dialDay?tr('浅色导航'):tr('深色导航'))
   }
   const desktop=[-53,-90,-127,53,90,127],portrait=[-32,0,32,-148,180,148]
   let bearings=desktop,chosen=-1,grip=null,block=false,engine,size=0,site=-1,angle=0
@@ -211,7 +212,7 @@ export function initTerminal(){
       targets.forEach((el,n)=>el.classList.toggle('is-focus',n===chosen))
       $('strong',label).textContent=names[chosen]
       $('small',label).textContent=titles[chosen]
-      dial.setAttribute('aria-label','进入'+names[chosen]+'，当前站点 '+stations[site].name)
+      dial.setAttribute('aria-label',tr('进入')+names[chosen]+tr('，当前站点 ')+stations[site].name)
       labelMotion?.cancel()
       labelMotion=animate(label,[{opacity:.48,translate:'0 4px'},{opacity:1,translate:'0 0'}],227,0,settle)
     }
@@ -311,7 +312,7 @@ export function initTerminal(){
     site=here()
     for(const [i,node] of pins.entries())node.classList.toggle('here',i===site)
     $('.dial-location').textContent=stations[site].code+'  /  '+stations[site].name
-    if(chosen>=0)dial.setAttribute('aria-label','进入'+names[chosen]+'，当前站点 '+stations[site].name)
+    if(chosen>=0)dial.setAttribute('aria-label',tr('进入')+names[chosen]+tr('，当前站点 ')+stations[site].name)
   }
   function sync(){
     active=dialog.open&&popup()===dialog&&!document.hidden

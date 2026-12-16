@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {$,$$,number,animate,popup,beep} from './runtime.js'
 import {glide} from './kinetics.js'
@@ -120,7 +121,7 @@ export function setupCapture(view,film,frames,site){
   button.addEventListener('click',()=>{
     latent={frame:expose(view,film),mag:film.dataset.optical,fNumber}
   })
-  const output=canvas=>new Promise((ok,fail)=>canvas.toBlob(file=>file?ok(file):fail(Error('未生成图片')),'image/png'))
+  const output=canvas=>new Promise((ok,fail)=>canvas.toBlob(file=>file?ok(file):fail(Error(tr('未生成图片'))),'image/png'))
   async function print(){
     const ticket=++serial
     const n=site(),title=frames[n][0]
@@ -130,7 +131,7 @@ export function setupCapture(view,film,frames,site){
     name=siteConfig.name+'-'+number(n+1)+'-'+style.toLowerCase()
     mount.close();meta.textContent='';downloads={}
     buttons.forEach(btn=>btn.disabled=true)
-    status.hidden=false;status.textContent='正在显影'
+    status.hidden=false;status.textContent=tr('正在显影')
     try{
       const waiting=latent?.frame;latent=null
       const frame=await (waiting||expose(view,film))
@@ -138,7 +139,7 @@ export function setupCapture(view,film,frames,site){
       if(serial!==ticket)return
       const trim=emboss(paper,frame,n,title,mag,style)
       meta.textContent=title+'  /  '+frame.width+' × '+frame.height
-      paper.setAttribute('aria-label',title+'，取景倍率 '+mag)
+      paper.setAttribute('aria-label',title+tr('，取景倍率 ')+mag)
       mount.show(n,trim);status.hidden=true
       animate($('.capture-foot'),[{opacity:0,translate:'0 28%'},{opacity:1,translate:'0 0'}],393,139,glide)
       const [plain,mounted]=await Promise.all([output(frame),output(paper)])
@@ -150,7 +151,7 @@ export function setupCapture(view,film,frames,site){
       buttons.forEach(btn=>btn.disabled=false)
     }catch{
       if(serial!==ticket)return
-      status.textContent='此窗口无法导出图片，请用离线单页或本地预览打开。'
+      status.textContent=tr('此窗口无法导出图片，请用离线单页或本地预览打开。')
       status.hidden=false
     }
   }

@@ -49,3 +49,16 @@ in standalone editions.
   Anybody         SIL OFL 1.1   media/fonts/anybody-LICENSE.txt
   Martian Mono    SIL OFL 1.1   media/fonts/martian-mono-LICENSE.txt
   Noto Sans SC    SIL OFL 1.1   media/fonts/noto-sans-sc-LICENSE.txt
+
+ROBIN — non-commercial adaptation of YHMX · Field Terminal (2026).
+Changes: custom wordmark, English and Japanese localisation, visitor
+language selection, re-rendered model previews, fonts and layout.
+Original art and editorial
+content remain attributed to YHMX under the terms above. No endorsement.
+Author: https://github.com/Yhmx6
+Noto Sans JP, subset for the Japanese interface · SIL OFL 1.1
+https://github.com/google/fonts/tree/main/ofl/notosansjp
+media/fonts/noto-sans-jp-LICENSE.txt
+Noto Sans SC, supplemental glyphs for the new controls · SIL OFL 1.1
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+media/fonts/noto-sans-sc-extra-LICENSE.txt

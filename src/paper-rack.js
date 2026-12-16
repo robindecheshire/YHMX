@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {$,$$,animate,beep,p,say,route,popup} from './runtime.js'
 import {registerPlates} from './screenprint.js'
 import {runner,Spring,limit,resist,settle,snap} from './kinetics.js'
@@ -27,7 +28,7 @@ export function paperRack(deck,change){
     deck.dataset.plate=solo
     wires(split&&solo<0,720)
     keys.forEach((b,n)=>b.setAttribute('aria-pressed',n===solo))
-    if(solo>=0)say(keys[solo].textContent+'单独显示')
+    if(solo>=0)say(keys[solo].textContent+tr('单独显示'))
   }
   function toggle(next=!split){
     const entering=next&&!split
@@ -36,12 +37,12 @@ export function paperRack(deck,change){
     group.hidden=!split
     page.classList.toggle('opened-press',split)
     splitKey.setAttribute('aria-pressed',split)
-    splitKey.title=(split?'合拢印版':'拆分印版')+' (C)'
-    $('span',splitKey).textContent=split?'合拢印版':'拆分印版'
+    splitKey.title=(split?tr('合拢印版'):tr('拆分印版'))+' (C)'
+    $('span',splitKey).textContent=split?tr('合拢印版'):tr('拆分印版')
     spread.target=Number(split);update();focus()
     if(entering){
       keys.forEach((b,i)=>animate(b,[{opacity:0,translate:'0 25px'},{opacity:1,translate:'0 0'}],516,135+i*45,snap))
-      say('已拆版。选择底纸、图形或字版可单独查看。')
+      say(tr('已拆版。选择底纸、图形或字版可单独查看。'))
     }
   }
   keys.forEach((b,i)=>b.onclick=()=>focus(i))

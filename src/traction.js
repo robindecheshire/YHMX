@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import {print,line,shape,point,fix,polar,radial,axis,dot,ring,random,roman,cover,colophon,ticks,circle} from './plate-type.js'
 import {tau,tracks,steering,frontYaw} from './ephemeris.js'
 const {sin,cos,PI}=Math
@@ -50,7 +51,7 @@ function layout(n){
   const label=roman(25,261,'R0'+(n+1)+'   /  HUB',11,740)+
     roman(476,232,'FRONT AXLE',10,730,'text-anchor="end"')+
     roman(476,408,'RIM',10,650,'text-anchor="end"')+
-    colophon('月面车辙',n,'SURVEY ROVER','STEERING',ink)
+    colophon(tr('月面车辙'),n,'SURVEY ROVER','STEERING',ink)
   return [back,metal,label]
 }
 export const traction=layout

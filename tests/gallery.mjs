@@ -1,3 +1,4 @@
+import site from '../site.config.json' with {type:'json'}
 import {checkBrowser} from './browser.mjs'
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
@@ -69,7 +70,7 @@ await checkBrowser(async({page,name,at,key,size,get,drag,wait,path})=>{
     const btn=get('[data-save="'+kind+'"]:enabled')
     await btn.waitFor()
     const [file]=await Promise.all([page.waitForEvent('download'),btn.click()])
-    assert.match(file.suggestedFilename(),/^YHMX-0[123]-[a-z-]+\.png$/)
+    assert.match(file.suggestedFilename(),new RegExp('^'+site.name+'-0[123]-[a-z-]+\\.png$'))
     return readFile(await file.path())
   }
   const capture=async (label,mount=false)=>{

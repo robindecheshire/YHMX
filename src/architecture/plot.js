@@ -1,3 +1,4 @@
+import {tr} from '../locale.js'
 import {$,p,eye,route,clean,popup,animate} from '../runtime.js'
 import {Spring,runner,limit,settle} from '../kinetics.js'
 import {altitude,isolines,printMap,resolution} from '../altitude.js'
@@ -67,9 +68,9 @@ function sectionCut(){
   const cut=document.createElement('button')
   cut.className='cross-section'
   cut.dataset.open='transect'
-  cut.title='剖面制图 (V)'
+  cut.title=tr('剖面制图 (V)')
   cut.setAttribute('aria-label',cut.title)
-  cut.innerHTML='<div><span>A</span><canvas width="730" height="146"></canvas><span>A′</span></div><b>剖面制图　↗</b>'
+  cut.innerHTML='<div><span>A</span><canvas width="730" height="146"></canvas><span>A′</span></div><b>'+tr('剖面制图')+'　↗</b>'
   $('.home-hud').prepend(cut)
   const source=$('canvas',cut),ctx=source.getContext('2d')
   let n=0

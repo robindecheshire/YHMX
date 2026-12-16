@@ -1,3 +1,4 @@
+import {tr} from './locale.js'
 import site from '../site.config.json' with {type:'json'}
 import {$,$$,p,animate,route,clean,beep,cycle,number,clamp,say,fileUrl} from './runtime.js'
 import {initAtlas,siteImage} from './architecture/atlas.js'
@@ -13,9 +14,9 @@ import {setupNegatives} from './negatives.js'
 
 // 同一组底片在窄屏上对齐穹顶、黄车和主天线的俯仰支架。
 const frames=[
-  [stations[0].name,site.gallery[0],.703,.459],
-  [stations[1].name,site.gallery[1],.776,.491],
-  [stations[2].name,site.gallery[2],.729,.466]
+  [stations[0].name,tr(site.gallery[0]),.703,.459],
+  [stations[1].name,tr(site.gallery[1]),.776,.491],
+  [stations[2].name,tr(site.gallery[2]),.729,.466]
 ]
 const full = n => fileUrl('./media/visual/scene-'+number(n+1)+'.webp')
 const thumb = n => fileUrl('./media/visual/thumb-'+number(n+1)+'.webp')
@@ -77,18 +78,18 @@ export function initScenes(){
     const illustration=photo===1&&painted
     original.hidden=photo!==1
     original.setAttribute('aria-pressed',String(illustration))
-    original.title=illustration?'返回摄影稿 (B)':'查看 2.1 原画 (B)'
-    original.setAttribute('aria-label',illustration?'返回海岸摄影稿':'查看海岸原画')
+    original.title=illustration?tr('返回摄影稿 (B)'):tr('查看 2.1 原画 (B)')
+    original.setAttribute('aria-label',illustration?tr('返回海岸摄影稿'):tr('查看海岸原画'))
     const url=illustration?fileUrl('./media/visual/coast-art.webp'):full(photo)
     const description=frames[photo][1]
-    setImage(photo,url,(illustration?'海岸原画。':'')+description,direction,illustration)
+    setImage(photo,url,(illustration?tr('海岸原画。'):'')+description,direction,illustration)
     tools.caption(illustration)
   }
   original.onclick=()=>{
     if(photo!==1)return
     painted=!painted
     expose(painted?1:-1)
-    say(painted?'海岸环线，2.1 原画':'海岸环线，摄影稿')
+    say(painted?tr('海岸环线，2.1 原画'):tr('海岸环线，摄影稿'))
   }
   function show(n,direction=1){
     contacts.clear();drag=pinch=null;view.classList.remove("dragging")
