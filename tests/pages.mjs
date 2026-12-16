@@ -6,7 +6,8 @@ import {resolve,join,relative} from 'node:path'
 import {publicPaths} from '../src/public-assets.js'
 import {render,validate} from '../tools/site.mjs'
 import {lettering,mark,monogram} from '../src/lettering.js'
-import {verifyPublic,publish,versionPage} from '../tools/pages.mjs'
+import {verifyPublic,publish,versionPage,englishMetadata} from '../tools/pages.mjs'
+import messages from '../src/languages.json' with {type:'json'}
 
 const config=JSON.parse(await readFile('site.config.json','utf8'))
 validate(config)
@@ -39,7 +40,7 @@ assert.equal(files['media/icons/wordmark.svg'].toString(),lettering(config.name)
 assert.equal(files['media/icons/mark.svg'].toString(),mark(config.name))
 assert.equal([...index.matchAll(/(?:src|href)="\.\/media\/icons\/mark\.svg\?v=[a-f0-9]{16}"/g)].length,5)
 assert.equal([...index.matchAll(/src="\.\/media\/icons\/wordmark\.svg\?v=[a-f0-9]{16}"/g)].length,2)
-const original=render(template,config)
+const original=englishMetadata(render(template,config),config.name,messages[config.description][0])
 assert.equal(index,versionPage(original,files))
 assert.match(index,/src="\.\/dist\/app\.js\?v=[a-f0-9]{16}"/)
 assert.match(index,/href="\.\/src\/localisation\.css\?v=[a-f0-9]{16}"/)

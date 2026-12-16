@@ -1,8 +1,10 @@
-import {verifyPublic,publish,versionPage} from './pages.mjs'
+import {verifyPublic,publish,versionPage,englishMetadata} from './pages.mjs'
 import {writeFile,mkdir} from 'node:fs/promises'
 import {zipSync} from 'fflate'
 import {assets,data,packageFrame,uriTable} from './pack.mjs'
 import {typeset} from '../src/journal/edition.js'
+import site from '../site.config.json' with {type:'json'}
+import messages from '../src/languages.json' with {type:'json'}
 
 const dir=new URL('../release/',import.meta.url)
 const pages=process.argv.includes('--pages')
@@ -14,7 +16,8 @@ await Promise.all(assets.map(async n=>{files[n]=await data(n)}))
 files['dist/app.js']=Buffer.from(reader.code)
 verifyPublic(files)
 if(pages){
-  files['index.html']=Buffer.from(versionPage(files['index.html'].toString('utf8'),files))
+  const html=englishMetadata(files['index.html'].toString('utf8'),site.name,messages[site.description]?.[0]??site.description)
+  files['index.html']=Buffer.from(versionPage(html,files))
   await publish(files,'public')
 }else{
   await mkdir(dir,{recursive:true})

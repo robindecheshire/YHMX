@@ -3,7 +3,8 @@
 @font-face{font-family:FieldJP;src:url(../media/fonts/field-jp.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FF00-FFEF}
 :root[data-localizing] body{visibility:hidden}
 :root:lang(ja){--zh:Anybody,FieldJP,"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif;--body:var(--zh);line-break:strict}
-:root:lang(en){--zh:Anybody,Arial,sans-serif;--body:var(--zh)}
+:root{--latin-ui:"Segoe UI",system-ui,Arial,sans-serif}
+:root:lang(en){--zh:var(--latin-ui);--body:var(--latin-ui)}
 :root:not(:lang(zh)) .logbook{--type:var(--zh)}
 #settings .setting-body label{height:clamp(41px,6dvh,53px)}
 #settings .binding{min-height:44px}
@@ -42,7 +43,7 @@
 .locale-code{color:#313739;border:1px solid #17181933;text-align:center;padding:2px 0}
 .locale-option [lang=ja]{font-family:FieldJP,"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif}
 .locale-option [lang=zh-CN]{font-family:FieldSC,"PingFang SC","Microsoft YaHei",sans-serif}
-.locale-option [lang=en]{font-family:var(--display)}
+.locale-option [lang=en]{font-family:var(--latin-ui)}
 .locale-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:1px;box-shadow:0 0 0 4px #fdfefc}
 .locale-option:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 @media(max-width:1030px){.locale-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
@@ -78,7 +79,26 @@
 .credits a i{display:inline-flex;width:.85em;height:.85em;vertical-align:baseline}
 /* Keep the accessible Field log name; the English face reads as a terminal plate. */
 .launch-short{display:none}
-:root:lang(en) :is(.launch strong,#log-h){text-transform:uppercase}
+:root:lang(en) :is(.launch strong,#log-h){font-family:var(--display);text-transform:uppercase}
+
+/* English interface type, not an imitation of the lettering on a prop. */
+:root:lang(en) :is(.nav .mark b,.nav-trigger span,.rail-items a b){letter-spacing:0}
+:root:lang(en) #model-description{text-align:start;text-wrap:pretty;line-height:1.6;letter-spacing:normal;font-weight:450;max-inline-size:65ch}
+:root:lang(en) #model-cn{letter-spacing:.012em;font-weight:700}
+:root:lang(en) #model-num b{font-family:var(--latin-ui);font-weight:650;line-height:1.3;letter-spacing:0}
+:root:lang(en) .stop-names button{font-weight:630;letter-spacing:.005em}
+:root:lang(en) .stop-names button:is([aria-pressed=true],:hover,:focus-visible){font-weight:750}
+:root:lang(en) :is(.pass-label,.locale-heading,.credits a){font-family:var(--latin-ui);letter-spacing:.012em}
+:root:lang(en) .credits a{font-weight:650}
+:root:lang(en) .credits{line-height:1.6}
+:root:lang(en) #dial-instruction{
+ inline-size:max-content;max-inline-size:calc(100% - 2 * var(--edge));white-space:normal;
+ text-align:center;gap:clamp(5px,1.05vw,10px);letter-spacing:.02em
+}
+:root:lang(en) #dial-instruction i{flex:none}
+:root:lang(en) .section-head:not(#log-h){letter-spacing:-.025em}
+:root:lang(en) .pass-caption{font-weight:650;letter-spacing:.025em}
+:root:lang(en) :is(.locale-trigger,.locale-option){font-weight:650}
 :root:lang(en) #log-h{letter-spacing:-.025em}
 :root:lang(en) .launch{letter-spacing:.035em}
 :root:lang(en) #home:not([data-shape=portrait]) .launch{

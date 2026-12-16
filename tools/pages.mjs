@@ -18,6 +18,17 @@ export function versionPage(html,files){
     .replace('<script defer src=', '<script type="application/json" id="asset-revisions">'+JSON.stringify(manifest)+'</script>\n  <script defer src=')
 }
 
+// A share crawler does not run the browser-language chooser. Use the English
+// public profile in the initial title and metadata without changing the editable source.
+export function englishMetadata(html,siteName,description){
+  const escape=value=>value.replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c]))
+  const title=escape(siteName+" \u00b7 Field Terminal"),summary=escape(description)
+  return html.replace(/<title>[^<]*<\/title>/,()=>"<title>"+title+"</title>")
+    .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g,(_,start,end)=>start+summary+end)
+    .replace(/(<meta property="og:title" content=")[^"]*(">)/,(_,start,end)=>start+title+end)
+    .replace(/(<meta property="og:type" content="website">)/,'$1\n  <meta property="og:locale" content="en_US">')
+}
+
 // Start with the visitor file set in memory. The developer directory and the
 // local journal export are never upload sources.
 export function verifyPublic(files){

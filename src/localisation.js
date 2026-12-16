@@ -18,6 +18,8 @@ const locales=navigator.languages?.length?navigator.languages:[navigator.languag
 const browserLanguage=preferred(locales,'auto')
 const current=__VISITOR__ ? preferred(locales,manual) : 'zh'
 activate(messages,current)
+const socialLocale=document.querySelector('meta[property="og:locale"]')
+if(socialLocale)socialLocale.content={en:"en_US",ja:"ja_JP",zh:"zh_CN"}[current]
 root.lang=current==='zh'?'zh-CN':current
 
 if(__VISITOR__&&picker){
