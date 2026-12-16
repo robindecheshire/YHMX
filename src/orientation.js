@@ -5,9 +5,10 @@ import {nearestAngle,snap,settle} from './kinetics.js'
 
 const h=Math.PI/2
 // 六个视图的取向也用于离线图纸。横向展开 4×3，窄屏把背面移到底部。
+// 单字母只画在小立方体上；按钮、图纸和播报仍使用本地化全称。
 const directions=[
-  [tr('前'),0,0,1,1],[tr('右'),0,-h,2,1],[tr('后'),0,-2*h,3,1],
-  [tr('左'),0,h,0,1],[tr('顶'),h,0,1,0],[tr('底'),-h,0,1,2]
+  [tr('前'),0,0,1,1,'F'],[tr('右'),0,-h,2,1,'R'],[tr('后'),0,-2*h,3,1,'B'],
+  [tr('左'),0,h,0,1,'L'],[tr('顶'),h,0,1,0,'T'],[tr('底'),-h,0,1,2,'D']
 ]
 const spin=(x,y,z)=>'rotateZ('+(-z)+'rad) rotateX('+(-x)+'rad) rotateY('+y+'rad)'
 const surface=(x,y)=>'rotateY('+(-y)+'rad) rotateX('+x+'rad)'
@@ -19,10 +20,10 @@ export function initOrientation(point,read){
   const sheet=$('#projections'),net=$('#six-views'),close=$('.close',sheet)
   const proof=$('.model-print'),original=$('.proof-return'),view=$('#model-view')
   let rx=.3,ry=.51,rz=-.07,opened=false,selected=0,last=-2,pending=[],model=-1,title='',flat=false
-  const faces=directions.map(([label,x,y,u,v],n)=>{
+  const faces=directions.map(([label,x,y,u,v,letter],n)=>{
     const face=document.createElement('i')
     face.style.transform=surface(x,y)+' translateZ(calc(var(--cube)*.5))'
-    face.textContent=label
+    face.textContent=letter
     cube.append(face)
     const option=document.createElement('button')
     option.dataset.direction=n
