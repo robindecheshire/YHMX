@@ -29,7 +29,15 @@ for(const [lang,title] of [['ja','ホーム'],['en','Home'],['zh','首页']]){
   assert.equal(tr('{station}',{station:'ROBIN'}),'ROBIN')
 }
 const html=await readFile('public/index.html','utf8')
-assert.ok(html.includes('id="language"'))
+const nav=html.match(/<header class="nav">([\s\S]*?)<\/header>/)?.[1]??''
+const settings=html.match(/<dialog[^>]* id="settings"[\s\S]*?<\/dialog>/)?.[0]??''
+assert.ok(nav.includes('id="language"'))
+assert.ok(nav.includes('class="locale-switch" hidden'))
+assert.ok(nav.includes('aria-controls="language-options" aria-expanded="false"'))
+assert.ok(nav.includes('role="group" aria-labelledby="language-heading" hidden'))
+assert.deepEqual([...nav.matchAll(/data-locale="(\w+)"/g)].map(m=>m[1]),['auto','zh','en','ja'])
+assert.match(nav,/<span lang="ja" data-local-skip>\u65e5\u672c\u8a9e<\/span>/)
+assert.ok(settings.length&&!settings.includes('id="language"')&&!settings.includes('locale-control'))
 assert.ok(html.includes('href="https://github.com/Yhmx6"'))
 assert.ok(html.includes('href="https://github.com/Yhmx6/YHMX"'))
 assert.ok(html.includes('href="https://creativecommons.org/licenses/by-nc/4.0/"'))

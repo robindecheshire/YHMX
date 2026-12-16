@@ -5,7 +5,7 @@ import {preferred,choices,activate,tr} from './locale.js'
 
 const root=document.documentElement
 const key='field-terminal.language'
-const selector=document.querySelector('#language')
+const picker=document.querySelector('.locale-switch')
 const url=new URL(location.href)
 const supported=value=>choices.includes(value)||value==='auto'
 let manual=url.searchParams.get('lang')
@@ -14,26 +14,68 @@ if(!supported(manual)){
 }
 if(!supported(manual))manual='auto'
 // Private authoring screens and unsaved drafts must never reload on a locale change.
-const current=__VISITOR__ ? preferred(navigator.languages?.length?navigator.languages:[navigator.language],manual) : 'zh'
+const locales=navigator.languages?.length?navigator.languages:[navigator.language]
+const browserLanguage=preferred(locales,'auto')
+const current=__VISITOR__ ? preferred(locales,manual) : 'zh'
 activate(messages,current)
 root.lang=current==='zh'?'zh-CN':current
 
-if(__VISITOR__){
-  selector.value=manual
-  selector.onchange=()=>{
-    const target=selector.value
+if(__VISITOR__&&picker){
+  const trigger=picker.querySelector('#language')
+  const panel=picker.querySelector('#language-options')
+  const options=[...panel.querySelectorAll('[data-locale]')]
+  const active=options.find(option=>option.dataset.locale===current).querySelector('span')
+  const state=picker.querySelector('[data-locale-current]')
+  state.textContent=active.textContent
+  state.lang=active.lang
+  if(manual==='auto')picker.querySelector('[data-locale-mode]').textContent=' ('+tr('跟随浏览器')+')'
+  picker.querySelector('[data-locale-code]').textContent=current.toUpperCase()
+  panel.querySelector('[data-locale-browser]').textContent=browserLanguage.toUpperCase()
+  for(const option of options)option.setAttribute('aria-pressed',String(option.dataset.locale===manual))
+  const show=open=>{
+    panel.hidden=!open
+    trigger.setAttribute('aria-expanded',String(open))
+  }
+  trigger.addEventListener('click',()=>show(panel.hidden))
+  panel.addEventListener('click',event=>{
+    const target=event.target.closest('[data-locale]')?.dataset.locale
     if(!supported(target))return
     const next=new URL(location.href)
+    if(target===manual&&!next.searchParams.has('lang')){show(false);trigger.focus();return}
+    // Preserve the current route, without adding a Back-button stop.
     try{
       if(target==='auto')localStorage.removeItem(key)
       else localStorage.setItem(key,target)
       next.searchParams.delete('lang')
     }catch{next.searchParams.set('lang',target)}
-    // Retain the current route without adding a Back-button stop.
     if(next.href===location.href)location.reload()
     else location.replace(next.href)
-  }
-}else selector.closest('label').hidden=true
+  })
+  picker.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing)return
+    const {key}=event
+    if(key==='Escape'&&!panel.hidden){
+      event.preventDefault();event.stopPropagation();show(false);trigger.focus();return
+    }
+    if(!['ArrowUp','ArrowDown','Home','End'].includes(key)||panel.hidden&&!key.startsWith('Arrow'))return
+    event.preventDefault();event.stopPropagation()
+    const at=options.indexOf(document.activeElement)
+    if(panel.hidden){show(true);options[key==='ArrowUp'?options.length-1:0].focus();return}
+    const next=key==='Home'?0:key==='End'?options.length-1:at<0?(key==='ArrowUp'?options.length-1:0):
+      (at+(key==='ArrowUp'?-1:1)+options.length)%options.length
+    options[next].focus()
+  })
+  document.addEventListener('pointerdown',event=>{
+    if(!panel.hidden&&!picker.contains(event.target))show(false)
+  },{capture:true,passive:true})
+  picker.addEventListener('focusout',event=>{
+    if(event.relatedTarget&&!picker.contains(event.relatedTarget))show(false)
+  })
+  window.addEventListener('fieldstate',()=>{
+    if(document.body.dataset.page!=='home'||document.body.classList.contains('clean')||document.querySelector('dialog[open]'))show(false)
+  })
+  picker.hidden=false
+}
 
 // One pass over the static shell. Never rewrite journal entries, user input,
 // scripts or URLs. Dynamic views call tr() at their own rendering boundaries.

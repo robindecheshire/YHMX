@@ -261,7 +261,7 @@ document.addEventListener('keydown',e=>{
 })
 let wheelSum=0,lastWheel=0,lastNav=-Infinity
 window.addEventListener('wheel',e=>{
-  if(e.defaultPrevented||clean()||popup()||e.ctrlKey||e.metaKey||e.buttons||route()==='log'||e.target.closest('#model-view,input,.compass,.map-touch,[data-tray-panel]')||Math.abs(e.deltaY)<Math.abs(e.deltaX))return
+  if(e.defaultPrevented||clean()||popup()||e.ctrlKey||e.metaKey||e.buttons||route()==='log'||e.target.closest('#model-view,input,.compass,.map-touch,[data-tray-panel],.locale-switch')||Math.abs(e.deltaY)<Math.abs(e.deltaX))return
   const now=performance.now()
   if(now-lastWheel>190||Math.sign(e.deltaY)!==Math.sign(wheelSum))wheelSum=0
   lastWheel=now

@@ -1,6 +1,7 @@
 // 单色几何图标。图形和文字共用当前操作的前景色。
 import {irisMark,keyPlate} from './iris-symbol.js'
 const shapes = {
+ globe:'M29 16a13 13 0 1 1-26 0 13 13 0 0 1 26 0ZM3 16h26M22 16c0 7.2-2.7 13-6 13s-6-5.8-6-13 2.7-13 6-13 6 5.8 6 13Z',
  overflight:'<g fill="none" stroke="currentColor" stroke-width="2.25"><path d="M3 10V3h7M22 3h7v7M3 22v7h7m19-7v7h-7"/><ellipse rx="12" ry="4.5" cx="16" cy="16" transform="rotate(-36 16 16)"/><circle cx="16" cy="16" r="5.5"/></g><circle fill="currentColor" cx="26" cy="10" r="2.7"/>',
  lock:'M8 13V9a8 8 0 0 1 16 0v4M5 13h22v16H5zm11 5v6',
  search:'M23 13a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM20 20l9 9',

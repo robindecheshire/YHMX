@@ -75,6 +75,19 @@
     </nav>
     <div class="utilities" role="group" aria-label="界面工具">
       <span class="local-time"><span class="running" aria-hidden="true"></span><time id="time"></time></span>
+      <div class="locale-switch" hidden>
+        <button id="language" class="locale-trigger" type="button" aria-controls="language-options" aria-expanded="false" aria-describedby="language-status">
+          <i data-icon="globe" aria-hidden="true"></i><span class="locale-label">语言</span><b data-locale-code aria-hidden="true">ZH</b><i data-icon="down" aria-hidden="true"></i>
+        </button>
+        <span id="language-status" class="sr" data-local-skip><span data-locale-current></span><span data-locale-mode></span></span>
+        <div id="language-options" class="locale-panel" role="group" aria-labelledby="language-heading" hidden>
+          <div class="locale-heading"><span id="language-heading">语言</span><i class="signal" aria-hidden="true"></i></div>
+          <button class="locale-option" type="button" data-locale="auto" aria-pressed="false"><b class="locale-code" aria-hidden="true">AUTO</b><span>跟随浏览器</span><small data-locale-browser></small><i data-icon="check" aria-hidden="true"></i></button>
+          <button class="locale-option" type="button" data-locale="zh" aria-pressed="false"><b class="locale-code" aria-hidden="true">ZH</b><span lang="zh-CN" data-local-skip>简体中文</span><i data-icon="check" aria-hidden="true"></i></button>
+          <button class="locale-option" type="button" data-locale="en" aria-pressed="false"><b class="locale-code" aria-hidden="true">EN</b><span lang="en" data-local-skip>English</span><i data-icon="check" aria-hidden="true"></i></button>
+          <button class="locale-option" type="button" data-locale="ja" aria-pressed="false"><b class="locale-code" aria-hidden="true">JA</b><span lang="ja" data-local-skip>日本語</span><i data-icon="check" aria-hidden="true"></i></button>
+        </div>
+      </div>
       <button class="icon-button cleaner" data-action="clean" aria-label="隐藏界面" title="隐藏界面 (X)"><i data-icon="hide"></i></button>
       <button class="icon-button" data-open="settings" aria-label="终端设置" title="终端设置与操作指南 (?)"><i data-icon="settings"></i></button>
     </div>
@@ -596,14 +609,6 @@
       <button class="to-settings" type="button"><i data-icon="prev"></i>返回设置</button>
     </section>
     <div class="setting-body">
-      <label class="locale-control" for="language"><span>语言</span>
-        <select id="language">
-          <option value="auto">跟随浏览器</option>
-          <option value="zh" lang="zh-CN" data-local-skip>简体中文</option>
-          <option value="en" lang="en" data-local-skip>English</option>
-          <option value="ja" lang="ja" data-local-skip>日本語</option>
-        </select>
-      </label>
       <label><span id="sound-label">界面音效</span><input class="switch" id="audio" type="checkbox"></label>
       <label>减少动态效果<input class="switch" id="reduce" type="checkbox"></label>
       <label>鼠标视差<input class="switch" id="parallax" type="checkbox"></label>
