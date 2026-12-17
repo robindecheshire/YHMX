@@ -1,5 +1,7 @@
 import {tr} from './locale.js'
 import './localisation.js'
+import {initVoice} from './voice.js'
+import {lastReview} from './frame-review.js'
 import site from '../site.config.json' with {type:'json'}
 import {fillIcons,icon} from './icons.js'
 import {$,$$,p,animate,say,route,popup,clean,cycle,beep,enableAudio,syncSettings,trackTilt,soundAvailable} from './runtime.js'
@@ -21,7 +23,7 @@ import {destination,leaveOverlay} from './bookmark.js'
 // 普通翻页只经过作品。随记需要显式打开，避免浏览影像时误翻出私人文字。
 const exhibits=['home','projects','ideas','gallery']
 const pages=[...exhibits,'log']
-const names=[tr('首页'),tr('器材图鉴'),tr('波谱工房'),tr('采样图集'),tr('档案索引')]
+const names=[tr('首页'),tr('器材图鉴'),tr('活动历程'),tr('作品展览'),tr('旅行纪念票')]
 fillIcons()
 wayfinding()
 syncSettings()
@@ -135,6 +137,7 @@ async function fullscreen(){
 function selectPage(id,immediate=false,source){
   if(!pages.includes(id))id='home'
   const prev=route(),existing=$('#'+prev),target=$('#'+id)
+  if(prev==='gallery'&&id==='projects'&&location.hash==='#projects'&&lastReview?.site===here())exhibit.present(0)
   const from=!immediate&&!p.reduce?chapters.origin(id,source):null
   if(clean())setClean(false)
   closePanel(true,true)
@@ -142,7 +145,7 @@ function selectPage(id,immediate=false,source){
   const serial=++transitionId,dir=pages.indexOf(id)<pages.indexOf(prev)?-1:1
   chapters.stop()
   document.body.dataset.page=id
-  document.title=names[pages.indexOf(id)]+' · '+site.name+tr(' 声音档案')
+  document.title=names[pages.indexOf(id)]+' · '+'柚木つばめ · TSUBAME'
   for(const s of $$('.screen')){
     s.inert=s!==target;s.hidden=s!==existing&&s!==target;s.classList.toggle('current',s===target)
   }
@@ -194,6 +197,7 @@ document.addEventListener('click',e=>{
   if(target.matches('a[href^="#"]')){
     if(e.metaKey||e.ctrlKey||e.shiftKey)return
     const page=target.hash.slice(1)
+    if(page==='projects'&&target.dataset.link==='projects'&&route()==='home')exhibit.present(4)
     if(page==='projects'&&target.hasAttribute('data-item')){
       ideas.take()
       exhibit.present(+target.dataset.item)
@@ -245,6 +249,7 @@ document.addEventListener('keydown',e=>{
   }
   if(popup()&&popup().id!=='poster')return
   if(!popup()&&!clean()&&!e.repeat&&key==='j'){navigate('log',e.target);return}
+  if(!popup()&&!clean()&&!e.repeat&&route()==='home'&&key==='e'){$('.launch').click();return}
   if(!popup()&&key==='v'&&route()==='home'&&!clean()&&!e.repeat){openPanel('transect');return}
   if(!popup()&&key==='f'&&document.fullscreenEnabled)fullscreen()
   if(!popup()&&key==='x')setClean(!clean())
@@ -272,5 +277,6 @@ window.addEventListener('wheel',e=>{
   navigate(exhibits[cycle(exhibits.indexOf(route())+Math.sign(wheelSum),exhibits.length)])
   wheelSum=0;lastNav=now
 },{passive:true})
+initVoice()
 followAddress(true)
 chapters.initial()

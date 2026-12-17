@@ -43,7 +43,7 @@ await checkBrowser(async({page,at,get,key,size,wait,drag})=>{
   await get('[data-tray=camera-palette]').tap()
   await get('.stack-key:enabled').tap()
   await plates()
-  assert.equal(await get('.neg-note b').textContent(),'赤沙阵列')
+  assert.equal(await get('.neg-note b').textContent(),'初次登台')
   await get('[data-stock-art=ink]').tap()
   await get('.neg-glass .map-face').waitFor()
   await key('v');await dialog.waitFor({state:'hidden'})

@@ -35,7 +35,7 @@ const guide=[
     ['G R',tr('构图网格与重置取景')],
     ['S',tr('拍下画面，另存相纸')]
   ],[
-    ['J',tr('打开档案索引')],
+    ['J',tr('打开旅行纪念票')],
     [tr('站名'),tr('定位到记录所在的站点')],
     [tr('搜索'),tr('按日期或正文查找')],
     [tr('筛选'),tr('查看想法或吐槽')],
@@ -46,7 +46,7 @@ const guide=[
     ['N',tr('展开导览，选中后回车')],
     ['↑ ↓',tr('在首页和作品间切换')],
     ['M',tr('开启或关闭界面音效')],
-    ['J',tr('打开档案索引')],
+    ['J',tr('打开旅行纪念票')],
     ['Esc',tr('退出当前视图或返回首页')]
   ]
 ]
@@ -95,6 +95,15 @@ const gestures=[
     [tr('设置'),tr('调整音效和动效')]
   ]
 ]
+if(__VISITOR__){
+  const ticket=[
+    ['J',tr('打开旅行纪念票')],[tr('试打'),tr('打印纪念票')],
+    ['PNG',tr('下载纪念票')],[tr('站点'),tr('观看过的站点')],
+    [tr('设备'),tr('看过的展品')],[tr('进度'),tr('仅保存在本机')]
+  ]
+  guide[4]=ticket
+  gestures[4]=ticket.slice(1).concat([[tr('导航'),tr('切换其他栏目')]])
+}
 export function initManual(){
   const dialog=$('#settings')
   const sheet=$('.manual'),body=$('.setting-body'),content=$('.shortcuts'),digits=$('.chapter-no')

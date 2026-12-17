@@ -40,8 +40,8 @@
     "音の工房"
   ],
   "灵感": [
-    "Ideas",
-    "着想"
+    "Milestones",
+    "あゆみ"
   ],
   "影像记录": [
     "Field Plates",
@@ -56,8 +56,8 @@
     "資料目録"
   ],
   "终端": [
-    "Log",
-    "ログ"
+    "Ticket",
+    "記念券"
   ],
   "界面工具": [
     "Display controls",
@@ -496,16 +496,16 @@
     "撮影 (S)"
   ],
   "记录仪试打，不写入随记": [
-    "Test print. Nothing is saved to the log.",
-    "記録計の試し打ち。ログには保存されません。"
+    "Print ticket",
+    "記念券を発行"
   ],
   "试打纸带，不写入随记": [
-    "Test the paper tape without saving a note",
-    "テープに試し打ち（ログには保存されません）"
+    "Print ticket",
+    "記念券を発行"
   ],
   "试打": [
-    "Test",
-    "試し打ち"
+    "Print",
+    "発券"
   ],
   "公开随记": [
     "Public notes",
@@ -1552,8 +1552,8 @@
     "紙テープ記録計"
   ],
   "正在试打，不会写入随记": [
-    "Test printing. No note will be saved.",
-    "試し打ち中。ログには保存されません。"
+    "Printing ticket",
+    "記念券を発行しています"
   ],
   "正在读取随记…": [
     "Loading…",
@@ -2348,56 +2348,56 @@
     "音の資料室"
   ],
   "声音档案": [
-    "Sound Archive",
-    "音のアーカイブ"
+    "Yuzuki Tsubame · Voice Journey",
+    "柚木つばめ ・ 声の旅"
   ],
   "器材图鉴": [
-    "Instruments",
-    "機材図鑑"
+    "Recording gear",
+    "収録機材"
   ],
-  "波谱工房": [
-    "Listening Lab",
-    "音の工房"
+  "活动历程": [
+    "Milestones",
+    "活動のあゆみ"
   ],
-  "采样图集": [
-    "Field Plates",
-    "採録図譜"
+  "作品展览": [
+    "Selected works",
+    "作品展示"
   ],
-  "档案索引": [
-    "Archive Index",
-    "資料目録"
+  "旅行纪念票": [
+    "Travel ticket",
+    "旅の記念券"
   ],
   "档案证": [
-    "Archive Pass",
-    "資料室パス"
+    "Profile",
+    "プロフィール"
   ],
   "关闭档案证": [
     "Close archive pass",
     "資料室パスを閉じる"
   ],
-  "静音录音室": [
-    "Quiet Studio",
-    "静音スタジオ"
+  "声音的起点": [
+    "First voice",
+    "声の始まり"
   ],
   "录音室": [
-    "Studio",
-    "スタジオ"
+    "Voice",
+    "声"
   ],
-  "海侧采样站": [
-    "Coast Session",
-    "海辺の採録所"
+  "声音的交叠": [
+    "Layered voices",
+    "音の重なり"
   ],
   "海侧": [
-    "Coast",
-    "海辺"
+    "Music",
+    "音楽"
   ],
-  "星光舞台": [
-    "Starlight Stage",
-    "星明かりの舞台"
+  "初次登台": [
+    "First Flight",
+    "初めての舞台"
   ],
   "舞台": [
-    "Starlight Stage",
-    "星明かりの舞台"
+    "Live",
+    "舞台"
   ],
   "上游美术与文案": [
     "Upstream artwork and prose",
@@ -2428,8 +2428,8 @@
     "オープンリールデッキ"
   ],
   "立体声话筒": [
-    "Stereo Microphone",
-    "ステレオマイク"
+    "Binaural mic",
+    "白耳マイク"
   ],
   "声音、物件与沿线图谱": [
     "Sound, objects, and field plates",
@@ -2484,7 +2484,7 @@
     "採録"
   ],
   "器材": [
-    "Instruments",
+    "Gear",
     "機材"
   ],
   "录音": [
@@ -2540,28 +2540,28 @@
     "このデッキは資料室の架空の展示物です。"
   ],
   "防护网": [
-    "Grilles",
-    "グリル"
+    "Ear replicas",
+    "耳介"
   ],
   "护网保护下方的两个拾音头。": [
-    "The grilles protect the two capsules.",
-    "グリルが二つのカプセルを保護します。"
+    "The folds of each ear shape the incoming sound.",
+    "耳のひだによって、音の届き方が変わります。"
   ],
   "独立拾音头": [
     "Capsules",
     "カプセル"
   ],
   "左右拾音头各自固定在横架上。": [
-    "The left and right capsules mount independently.",
-    "左右のカプセルは別々に取り付けられています。"
+    "Two capsules capture the left and right channels.",
+    "左右のマイクで、それぞれの耳に届く音を拾います。"
   ],
   "底部接口": [
-    "Connector",
-    "端子"
+    "Mount",
+    "マウント"
   ],
   "接头的三枚金属触点从底部露出。": [
-    "Three metal contacts are visible from underneath.",
-    "下から三つの金属端子が見えます。"
+    "A mounting thread secures the body to a stand.",
+    "底面のねじ穴でスタンドに固定します。"
   ],
   "器材线稿对应六个方向，是结构示意。": [
     "Six schematic views of the instrument.",
@@ -2595,9 +2595,9 @@
     "Adjust level",
     "振幅を調整"
   ],
-  "打开档案索引": [
-    "Open archive index",
-    "資料目録を開く"
+  "打开旅行纪念票": [
+    "Open ticket",
+    "記念券を開く"
   ],
   "光影相机预览": [
     "Archive Camera preview",
@@ -2608,7 +2608,115 @@
     "工房"
   ],
   "图集": [
-    "Plates",
-    "図譜"
+    "Works",
+    "作品"
+  ],
+  "柚木つばめ": [
+    "Yuzuki Tsubame",
+    "柚木つばめ"
+  ],
+  "声优、歌手。2017 年起活动。": [
+    "Voice and song since 2017",
+    "声優・歌手。2017年より活動。"
+  ],
+  "柚木つばめ非官方粉丝展。循着声音，回顾她的作品与舞台。": [
+    "An unofficial fan exhibition tracing the voice, music and live appearances of Yuzuki Tsubame.",
+    "柚木つばめさんの声の仕事、音楽、ステージをたどる非公式ファンサイトです。"
+  ],
+  "非官方粉丝展": [
+    "Unofficial fan exhibition",
+    "非公式ファンサイト"
+  ],
+  "本人官网": [
+    "Official website",
+    "公式サイト"
+  ],
+  "活动档案": [
+    "Tsubame Record",
+    "つばめレコード"
+  ],
+  "白耳麦克风": [
+    "Binaural microphone",
+    "白耳マイク"
+  ],
+  "她提到家中有一副 3Dio 白耳。这里展示的是双耳收音原理示意模型。": [
+    "She mentioned owning a white-eared 3Dio. This model illustrates binaural recording.",
+    "ご自宅にあるという3Dioの「白耳」。左右の耳で音を拾う仕組みを模型で紹介します。"
+  ],
+  "首张专辑 Original，2022 年 10 月 21 日发行。": [
+    "First album, Original, released October 21, 2022.",
+    "2022年10月21日発売の1stアルバム『Original』。"
+  ],
+  "第二张专辑 Exceed，2025 年 10 月 21 日发行。": [
+    "Second album, Exceed, released October 21, 2025.",
+    "2025年10月21日発売の2ndアルバム『Exceed』。"
+  ],
+  "首次个人活动 FIRST FLIGHT，2026 年 10 月 24 日举办。": [
+    "First solo event, FIRST FLIGHT, October 24, 2026.",
+    "2026年10月24日開催の初ソロイベント『FIRST FLIGHT』。"
+  ],
+  "开启旅程": [
+    "Begin journey",
+    "旅を始める"
+  ],
+  " 声音档案": [
+    " Voice Journey",
+    " 声の旅"
+  ],
+  "打印纪念票": [
+    "Print ticket",
+    "記念券を発行"
+  ],
+  "正在打印纪念票": [
+    "Printing ticket",
+    "記念券を発行しています"
+  ],
+  "场景为艺术创作。设备为示意模型，非本人所有物的复刻。": [
+    "The scenery and models are artistic interpretations.",
+    "風景は創作です。機材は仕組みを紹介する展示模型で、ご本人の所有物を再現したものではありません。"
+  ],
+  "观看过的站点": [
+    "Stations visited",
+    "訪れた駅"
+  ],
+  "看过的展品": [
+    "Exhibits viewed",
+    "見た展示品"
+  ],
+  "仅保存在本机": [
+    "Saved on this device",
+    "この端末だけに保存"
+  ],
+  "下载纪念票": [
+    "Save ticket",
+    "記念券を保存"
+  ],
+  "旅程": [
+    "Journey",
+    "旅の記録"
+  ],
+  "进度": [
+    "Progress",
+    "進み具合"
+  ],
+  "站点": [
+    "Stations",
+    "駅"
+  ],
+  "设备": [
+    "Gear",
+    "機材"
+  ],
+  "历程": [
+    "Milestones",
+    "あゆみ"
+  ],
+  "作品": [
+    "Works",
+    "作品"
+  ],
+  "纪念票": [
+    "Ticket",
+    "記念券"
   ]
 }

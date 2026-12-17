@@ -256,6 +256,14 @@ function buildings(d){
   d.box(2.534,y+1.836,-1.189,.509,.291,.465,C.silver)
   slats(d,2.534,y+1.84,-.956,.419,.186,7,C.graphite)
   for(const x of [1.242,1.343])d.box(x,y+1.796,-1.26,.093,.203,.418,C.white)
+  // A lit control room with a level meter and the date of the first record.
+  d.box(2.12,y+.91,.254,2.31,.78,.09,C.ink)
+  for(let n=0;n<28;n++){
+    const h=.13+.49*Math.abs(Math.cos(n*.58)*Math.sin(.25*n))
+    d.box(1.055+n*.079,y+.59+h/2,.31,.055,h,.032,n<22?C.lemon:C.coral)
+  }
+  d.box(2.13,y+1.94,.169,2.54,.52,.087,C.yellow)
+  stencil(d,'20170105',2.13,y+1.94,.22,.36)
   return cupola(d,s.dome,y,s.depth)
 }
 

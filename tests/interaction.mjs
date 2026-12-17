@@ -74,16 +74,16 @@ async function run(browser,kind,{file=false,offline=false,compact=false,webgl=fa
     await click('.stop-names [data-locations="1"]')
     assert.equal(await name('#scene-n'),'02')
     await click('.stop-names [data-locations="0"]')
-    await page.waitForFunction(()=>document.querySelector('#home').dataset.climate==='01'&&document.querySelector('#scene-name').textContent.includes('雪线'))
-    await click('.launch');await at('log')
+    await page.waitForFunction(()=>document.querySelector('#home').dataset.climate==='01'&&document.querySelector('#scene-name').textContent.includes('声音的起点'))
+    await click('.launch');await at('projects')
     await press('Escape');await at('home')
     await click('.nav-trigger')
     await loc('#terminal[open]').waitFor()
     if(!compact){
       await page.waitForTimeout(630)
-      assert.equal(await name('.dial-label strong'),'项目档案')
+      assert.equal(await name('.dial-label strong'),'器材图鉴')
       await loc('#terminal [data-place="2"]').hover()
-      await page.waitForFunction(()=>document.querySelector('.dial-label strong').textContent==='影像记录')
+      await page.waitForFunction(()=>document.querySelector('.dial-label strong').textContent==='作品展览')
       await press('Enter');await at('gallery')
       await press('Escape');await at('home')
       await press('t');await loc('#terminal[open]').waitFor()
@@ -119,7 +119,7 @@ async function run(browser,kind,{file=false,offline=false,compact=false,webgl=fa
     await press('ArrowRight')
     assert.equal(await name('.idea-count b'),'04')
     assert.equal(await loc('#poster svg.print').getAttribute('aria-label'),'光圈叶片海报')
-    for(const [n,title] of ['月相推演','月面车辙','卫星过境','晨昏分界'].entries()){
+    for(const [n,title] of ['残响衰减','左右声道','室内采样','晨昏分界'].entries()){
       await press('ArrowRight')
       assert.equal(await name('.idea-count b'),'0'+(n+5))
       assert.equal(await loc('#poster svg.print').getAttribute('aria-label'),title+'海报')
@@ -137,11 +137,11 @@ async function run(browser,kind,{file=false,offline=false,compact=false,webgl=fa
     await loc('#poster[open]').waitFor()
     await click('#poster [data-close]')
     await via('gallery');await at('gallery')
-    await page.waitForFunction(()=>document.querySelectorAll('.plate').length===1&&document.querySelector('.scene-art').naturalWidth>1000&&document.querySelector('.scene-art').alt.includes('雪峰'))
+    await page.waitForFunction(()=>document.querySelectorAll('.plate').length===1&&document.querySelector('.scene-art').naturalWidth>1000&&document.querySelector('.scene-art').alt.includes('Original'))
     await tools('camera-palette')
     await click('[data-film=depth]')
     await click('.filmstrip button:nth-child(3)')
-    assert.equal(await name('#photo-name'),'赤沙阵列')
+    assert.equal(await name('#photo-name'),'初次登台')
     await tools('camera-palette')
     await click('[data-action=grid]')
     assert.ok(await loc('.grid-lines').isVisible())
@@ -160,6 +160,7 @@ async function run(browser,kind,{file=false,offline=false,compact=false,webgl=fa
     await click('.restore')
     assert.ok(await loc('.rail').isVisible())
     await via('projects');await at('projects')
+    await click('#model-dots button:nth-child(3)')
     if(webgl){
       const canvas=loc('#model-view canvas')
       await canvas.waitFor()
@@ -208,12 +209,12 @@ async function run(browser,kind,{file=false,offline=false,compact=false,webgl=fa
       await press('Escape')
       await loc('#projections').waitFor({state:'hidden'})
     }
-    assert.equal(await name('#model-title'),'NODE')
+    assert.equal(await name('#model-title'),'MONITOR')
     await press('ArrowLeft')
     assert.equal(await name('#model-title'),'TAPE')
     await click('#model-dots button:nth-child(3)')
-    assert.equal(await name('#model-title'),'NODE')
-    if(!webgl)await page.waitForFunction(()=>{const e=document.querySelector('#model-still');return e.alt.includes('便携终端')&&e.naturalWidth>0})
+    assert.equal(await name('#model-title'),'MONITOR')
+    if(!webgl)await page.waitForFunction(()=>{const e=document.querySelector('#model-still');return e.alt.includes('信号监视器')&&e.naturalWidth>0})
     if(webgl){
       const lost=await loc('#model-view canvas').evaluate(c=>{
         if(c.parentElement.dataset.renderer==='worker')return false

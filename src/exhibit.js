@@ -18,9 +18,9 @@ const models=['frame','tape','node','rover','orbit'].map(key=>{
   const {title,summary,link}=site.projects[key]
   return [key.toUpperCase(),tr(title),tr(summary),link]
 })
-// 每站保留第一件默认展品。巡视车在赤沙试车，地月仪收藏于雪线站。
+// Preserve the station mapping for existing deep links and camera reviews.
 const locations=[0,1,2,2,0]
-const exhibitNames=['CAMERA','TAPE','MONITOR','DECK','STEREO']
+const exhibitNames=['CAMERA','TAPE','MONITOR','DECK','3Dio']
 export function initExhibit(){
   let active=here(),studio,loading=false,failed=false,auto=!p.reduce,preferAuto=true
   const view=$('#model-view'),still=$('#model-still'),dots=$('#model-dots'),tag=$('.drag-note span')
@@ -109,6 +109,7 @@ export function initExhibit(){
   function show(enter=false){
     const [name,title]=models[active]
     $('#model-title').textContent=exhibitNames[active]
+    $('#listen').hidden=active!==4
     directions.update(active,title,failed)
     describe()
     if(failed||(loading&&!still.hidden)){

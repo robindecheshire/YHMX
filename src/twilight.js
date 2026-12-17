@@ -31,7 +31,7 @@ export function twilight(site){
   const dice=random(337+site)
   const stars=print(123,()=>circle(29+dice()*442,226+dice()*332,.34+dice()**3))
   const step='M24 63H476M24 550H476'
-  const background=cover(22,215,'DAWN',451,164,blue)+cover(18,211,'DAWN',451,164,red)+
+  const background=cover(22,215,'FLIGHT',451,164,blue)+cover(18,211,'FLIGHT',451,164,red)+
     shape(stars,blue,'opacity=".54"')+
     line(step,.91)+line(print(8,i=>'M'+(42+i*60)+' 176V542'),.81,red,'stroke-dasharray="1 5"')+
     line('M251 60V545',.81,ink,'stroke-dasharray="9 5 1 5"')+

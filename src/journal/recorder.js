@@ -16,8 +16,8 @@ export function initRecorder(){
   const pending=[]
   function enabled(){
     view.disabled=stopped||!primed||p.reduce
-    view.title=view.disabled?tr('纸带记录仪'):tr('试打纸带，不写入随记')
-    view.setAttribute('aria-label',view.disabled?tr('纸带记录仪'):tr('记录仪试打，不写入随记'))
+    view.title=view.disabled?tr('纸带记录仪'):tr('打印纪念票')
+    view.setAttribute('aria-label',view.disabled?tr('纸带记录仪'):tr('打印纪念票'))
   }
   function strike(kind,steps=1){
     if(!active||stopped||p.reduce||document.hidden)return
@@ -48,7 +48,7 @@ export function initRecorder(){
   view.addEventListener('click',()=>{
     if(busy||view.disabled||!active)return
     strike('proof')
-    say(tr('正在试打，不会写入随记'))
+    say(tr('正在打印纪念票'))
   })
   function resize(){
     if(!view.clientWidth||!view.clientHeight)return

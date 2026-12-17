@@ -4,13 +4,13 @@ import {air,aerialUniforms,sunPath,sight} from './air.js'
 import {contourSite} from './strata.js'
 import {observatory} from './station.js'
 import {coast} from './coast.js'
-import {array} from './array.js'
+import {concert} from './concert.js'
 import {settings,sliceView,spread,still,framingOffset} from './camera.js'
 import {chassis} from './plinth.js'
 import {storeSamples} from './samples.js'
 import {ambient} from './ambient.js'
 
-const designs=[observatory,coast,array]
+const designs=[observatory,coast,concert]
 
 // 从深度纹理提取剖切边。相邻平面的纵深差比纸面笔触大时才分色。
 // 色版偏移只落在建筑和等距线的边缘，页面标题、可读数字和按钮不进入着色器。

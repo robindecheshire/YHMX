@@ -28,8 +28,8 @@ export const components=[
     {label:tr("操作面板"),code:'CTRL',groups:[4],tip:[1.34, -0.75, 0.96],pose:[.25,.52],text:tr("纸带与磁带设备只作为档案的虚构展件。")}
   ],
   [
-    {label:tr("防护网"),code:'MESH',groups:[3],tip:[-0.4, 1, 0.38],pose:[.25,.52],text:tr("护网保护下方的两个拾音头。")},
-    {label:tr("独立拾音头"),code:'PAIR',groups:[1, 2],tip:[0.43, 0.93, 0.27],pose:[.25,.52],text:tr("左右拾音头各自固定在横架上。")},
-    {label:tr("底部接口"),code:'XLR',groups:[4],tip:[0.08, -1.72, 0.09],pose:[.25,.52],text:tr("接头的三枚金属触点从底部露出。")}
+    {label:tr("防护网"),code:'EAR',groups:[3],tip:[-1.93,.28,.28],pose:[.25,.52],text:tr("护网保护下方的两个拾音头。")},
+    {label:tr("独立拾音头"),code:'PAIR',groups:[1, 2],tip:[1.68,.08,0],pose:[.25,.52],text:tr("左右拾音头各自固定在横架上。")},
+    {label:tr("底部接口"),code:'MOUNT',groups:[4],tip:[0,-1.1,.09],pose:[.25,.52],text:tr("接头的三枚金属触点从底部露出。")}
   ],
 ]

@@ -65,26 +65,47 @@ export function reelDeck(){
   }
   return root
 }
+// Interpretive white-ear binaural exhibit. Dimensions are illustrative.
 export function stereo(){
-  const root=new T.Group(),body=makePart(root,0,-.45,-.39),caps=makePart(root,-.42,.37,.25),bridge=makePart(root,.46,.09,.38),meshPart=makePart(root,0,.7,.54),connector=makePart(root,0,-.73,-.42);
-  drum(body,indigo,0,-.58,0,.49,1.87,0,64,.39);drum(body,ivory,0,-.69,0,.5,.22,0)
-  for(let i=0;i<34;i++){const a=TAU*i/34;const bar=box(body,m.charcoal,.454*Math.sin(a),-.98,.454*Math.cos(a),.046,.54,.039,.01);bar.rotation.y=a}
-  label(body,'TS / 05', '#e6dabf',0,-.44,.493,.59,.13)
-  ring(bridge,brass,0,.372,0,.533,.409,.19,.022,0);box(bridge,m.steel,0,.61,0,1.39,.2,.47,.066)
+  const root=new T.Group()
+  const body=makePart(root),plates=makePart(root,0,0,.62)
+  const capsules=makePart(root,0,.2,0),ears=makePart(root),shoe=makePart(root,0,-.58,0)
+  const silicone=surface(0xfffdf2,.015,.66),fold=surface(0xd4cfc2,.025,.73)
+  box(body,m.charcoal,0,0,0,2.68,1.32,1.31,.115)
+  box(plates,m.dark,0,0,.67,2.49,1.15,.06,.05)
+  label(plates,'3Dio','#f6f5ed',0,.12,.706,1.18,.46)
+  label(plates,'B I N A U R A L','#c2c7cc',0,-.245,.707,.86,.095)
   for(const side of [-1,1]){
-    const x=side*.43;
-    sphere(caps,m.charcoal,x,.94,0,.42,.48,.36);drum(caps,brass,x,.94,.13,.34,.22)
-    drum(caps,indigo,x,.94,.27,.29,.043);ring(caps,vermilion,x,.94,.302,.321,.299,.042)
-    shift(meshPart,side*.17,.2,0)
-    sphere(meshPart,m.steel,x,.95,.039,.439,.522,.381)
-    for(let row=0;row<13;row++)for(let col=0;col<15;col++){
-      const fx=(col-7)/8,fy=(row-6)/7,k=fx*fx+fy*fy;if(k>.82)continue
-      drum(meshPart,m.black,x+fx*.423,.956+fy*.504,.039+.382*Math.sqrt(1-k),.011,.032,HALF,8)
+    for(const y of [-.46,.46])screw(plates,1.12*side,y,.701,.042)
+    label(plates,side<0?'R':'L','#eeeef1',side*.93,.03,.71,.14,.17)
+    for(const [x,r,h,mat] of [[1.32,.65,.09,m.steel],[1.41,.68,.14,m.rubber],[1.49,.64,.035,m.alum]]){
+      drum(body,mat,x*side,0,0,r,h,0).rotation.z=HALF
     }
-    shift(meshPart)
+    shift(capsules,.48*side,0,0)
+    drum(capsules,brass,1.57*side,0,0,.16,.27,0).rotation.z=HALF
+    drum(capsules,m.black,1.71*side,0,0,.123,.018,0).rotation.z=HALF
+    shift(ears,1.14*side,0,0)
+    drum(ears,silicone,side*1.61,0,0,.65,.21,0).rotation.z=HALF
+    sphere(ears,silicone,side*1.75,.045,0,.175,.611,.38)
+    sphere(ears,fold,side*1.88,.103,-.04,.065,.42,.239)
+    // Helix, antihelix, tragus and concha, viewed along the microphone axis.
+    const curve=(points,r)=>cord(ears,silicone,points.map(([y,z,x])=>[side*x,y,z]),r)
+    curve([[-.43,.02,1.9],[-.31,-.18,1.98],[.01,-.32,2.03],[.36,-.31,2.04],[.54,-.15,2.02],[.57,.11,2],[.39,.29,1.96],[.19,.25,1.94],[.11,.09,1.98]],.087)
+    curve([[-.22,.01,1.96],[-.04,-.15,1.99],[.12,-.14,1.99],[.34,.015,1.98]],.057)
+    curve([[.09,-.135,1.98],[.23,-.18,1.99],[.31,-.15,1.98]],.043)
+    sphere(ears,silicone,side*1.91,-.407,.056,.154,.197,.161)
+    sphere(ears,m.charcoal,side*1.948,-.047,.077,.024,.08,.071)
+    sphere(ears,silicone,side*1.99,-.078,.193,.083,.128,.079)
+    shift(ears)
+    drum(body,m.steel,side*.77,.7,0,.098,.09,0)
+    drum(body,m.black,side*.77,.79,0,.057,.16,0)
   }
-  ring(connector,m.steel,0,-1.67,0,.36,.26,.28,.021,0)
-  for(const [x,z] of [[.105,.089],[-.105,.089],[0,-.132]])drum(connector,brass,x,-1.75,z,.047,.19,0,22)
+  box(shoe,m.charcoal,0,-.713,0,.93,.12,.87,.05)
+  drum(shoe,m.titanium,0,-.85,0,.38,.18,0)
+  for(let j=0;j<40;j++){
+    const a=j*TAU/40
+    drum(shoe,m.rubber,.386*Math.cos(a),-.85,.386*Math.sin(a),.018,.176,0,8)
+  }
+  ring(shoe,m.steel,0,-1,0,.265,.104,.143,.012,0)
   return assemble(root)
 }
-

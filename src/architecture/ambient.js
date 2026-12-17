@@ -85,7 +85,7 @@ export function ambient(root,id,parts){
   const exclude=new Set(id===0?
     [parts.roof.ring,parts.high,parts.west,parts.coach.group,parts.elevator]:
     id===1?[parts.train.group,...parts.floats.map(f=>f.unit),...parts.town.pods.map(p=>p.rig)]:
-      parts.units.map(u=>u.pan))
+      parts.lights ?? parts.units.map(u=>u.pan))
   const sky=raster(root,exclude,base)
   const used=new Set()
   root.traverse(object=>{

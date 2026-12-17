@@ -1,3 +1,4 @@
+import {memory,year,eventLabel} from './voice.js'
 import {tr} from './locale.js'
 import {$,$$,number,cycle,route,popup,animate,say,p,soundSignal} from './runtime.js'
 import {notes} from './harmonics.js'
@@ -147,29 +148,14 @@ export function initIdeas(site){
     $('.idea-count b').textContent=number(current+1)
     head.textContent=study.zh
     label.textContent=study.control
-    $('.compact-note').textContent=current?study.note:tr('从{site}的高程中取三十一层等高线。倾斜纸面，看{feature}从山脊后方升起。',{site:terrains[prior],feature:[tr('穹顶'),tr('白塔'),tr('天线')][prior]})
-    if(current===1)$('.compact-note').textContent=tr('{site}的合成音 {pitch}。把一个周期折成环，打开音效后调节振幅可试听。',{site:terrains[prior],pitch:notes[prior]})
-    if(current===2)$('.compact-note').textContent=tr('把{site}的地形从远到近切成九十四道剖面。调节日高，看光线越过山脊。',{site:terrains[prior]})
-    if(current===7)$('.compact-note').textContent=tr('把{site}的山脊用冷暖两色各印一次。移动分界线，看它们在纸上交错。',{site:terrains[prior]})
-    if(current===3)$('.compact-note').textContent=tr('九片叶片收拢，{site}渐渐隐去。手动调节的光圈值会同步到三维相机。',{site:terrains[prior]})
-    // 新印样可直接打开配套器材。选站与切换展品仍走原有导航。
-    if(current===4||current===5){
-      const a=document.createElement('a')
-      a.href='#projects'
-      a.className='study-link'
-      a.dataset.item=String(current===4?4:3)
-      a.textContent=current===4?tr('立体声话筒'):tr('开盘录音机')
-      a.innerHTML+=icon('expand')
-      const note=$('.compact-note'),copy=document.createElement('span')
-      copy.textContent=note.textContent
-      note.replaceChildren(copy,' ',a)
-    }
     original.hidden=current!==2||!cut
     code.hidden=original.hidden
     if(!original.hidden){
       code.textContent='A—A′ / '+String(cut.row).padStart(3,'0')
       $('.compact-note').textContent=tr('{site}的第 {row} 条剖线印成亮黄。调节日高，观察后方的九十三道山脊。',{site:terrains[cut.site],row:cut.row})
     }
+    $('.memory-date').hidden=!original.hidden
+    if(original.hidden)memory(current)
     $('#ideas').dataset.study=current
     $('#ideas').style.setProperty('--spot',study.swatch)
     if(by){
@@ -191,14 +177,14 @@ export function initIdeas(site){
     if(current===prev)return
     continueAt('ideas',current)
     render(Math.abs(by)>studies.length*.5?-Math.sign(by):by)
-    say(studies[current].zh)
+    say(eventLabel(current))
   }
   studies.forEach(({zh,paper,ink,swatch},n)=>{
     const button=document.createElement('button')
     button.style.cssText='--chip:'+paper+';--block:'+ink+';--key:'+swatch
-    button.innerHTML='<i aria-hidden="true"><span></span></i><small>'+number(n+1)+'</small><b>'+zh+'</b>'
-    button.title=zh
-    button.setAttribute('aria-label',number(n+1)+' · '+zh)
+    button.innerHTML='<i aria-hidden="true"><span></span></i><small>'+number(n+1)+'</small><b>'+year(n)+'</b>'
+    button.title=eventLabel(n)
+    button.setAttribute('aria-label',number(n+1)+' · '+eventLabel(n))
     button.setAttribute('aria-pressed',n===0)
     button.onclick=()=>change(n-current)
     list.append(button)

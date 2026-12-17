@@ -14,6 +14,8 @@
     "test:layout": "node tests/run.mjs layout",
     "test:release": "node tests/release.mjs",
     "test:pages": "node tests/pages.mjs && node tests/localisation.mjs",
+    "test:voice": "node tests/voice.mjs",
+    "preview:voice": "node tools/serve.mjs --visitor",
     "test:published": "node tests/published.mjs",
     "photo": "node tools/photo.mjs"
   },
@@ -27,7 +29,7 @@
     "sharp": "0.35.6"
   },
   "license": "MIT",
-  "description": "An independent fictional listening archive inspired by Yuzuki Tsubame.",
+  "description": "An unofficial interactive exhibition about Yuzuki Tsubame.",
   "homepage": "https://tsubame.eu.cc/",
   "repository": {
     "type": "git",

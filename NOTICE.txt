@@ -68,3 +68,7 @@ https://tsubame.eu.cc/. New visual identity, fictional sound-archive copy,
 original procedural field plates, and archive instrument geometry. Existing
 YHMX code, device concepts, and retained portions keep the notices above.
 This is not an official site and is not affiliated with the performer or any agency.
+
+Voice Journey · BIZ UDPGothic Regular (Japanese reading subset)
+https://github.com/google/fonts/tree/main/ofl/bizudpgothic
+media/fonts/biz-udpgothic-LICENSE.txt · SIL OFL 1.1

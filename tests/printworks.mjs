@@ -122,7 +122,7 @@ await checkBrowser(async({page,name,at,key,size,get,drag,wait,settle,path})=>{
   await get('[data-climate="02"]').waitFor({state:'attached'})
   await get('[data-link="ideas"]').click()
   await path('ideas')
-  assert((await get('.compact-note').textContent()).includes('海岸环线'))
+  assert((await get('.compact-stop b').textContent()).includes('声音的交叠'))
   assert((await get('.sheet[data-index="0"]').textContent()).includes('COAST'))
   console.log('真实高度联动、分版、方向键、触摸检视和八张 PNG 均通过')
 })

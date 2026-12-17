@@ -14,7 +14,7 @@ await checkBrowser(async({page,at,get,key,path,surface})=>{
     await get('#projects[data-showing="'+destinations.projects[n]+'"]').waitFor()
     assert.equal(await get('#model-dots button').nth(n).getAttribute('aria-pressed'),'true')
     assert.equal(await get('body').getAttribute('data-station'),['01','02','03','03','01'][n])
-    assert.equal(await get('#model-title').textContent(),destinations.projects[n].toUpperCase())
+    assert.equal(await get('#model-title').textContent(),['CAMERA','TAPE','MONITOR','DECK','3Dio'][n])
   }
   await at('projects/rover');await model(3)
   await get('#model-view:is([data-renderer=worker],[data-renderer=main],[data-renderer=still])').waitFor()

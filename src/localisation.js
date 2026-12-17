@@ -12,7 +12,7 @@ let manual=url.searchParams.get('lang')
 if(!supported(manual)){
   try{manual=localStorage.getItem(key)}catch{}
 }
-if(!supported(manual))manual='auto'
+if(!supported(manual))manual='ja'
 // Private authoring screens and unsaved drafts must never reload on a locale change.
 const locales=navigator.languages?.length?navigator.languages:[navigator.language]
 const browserLanguage=preferred(locales,'auto')

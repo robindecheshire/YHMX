@@ -60,7 +60,7 @@ vec3 skyLight(vec3 rgb,float eyeRange,float km,float site,vec3 p,float time){
 const skyKits=[
   [0xeff4ff,0x79818f,1.198,0xfff7e9,3.194,[-16.1,11.012,5.35],0xe7efff,.405],
   [0xeaf2ff,0x788393,1.229,0xfff9ef,3.369,[-2.926,12.47,16.46],0xf0f4ff,.512],
-  [0xedf2ff,0x868896,1.287,0xfff5e6,3.215,[15.2,10.6,-4.961],0xe4edff,.584],
+  [0xc8d0ff,0x756091,1.13,0xffbd83,2.83,[15.2,8.6,-4.961],0xffe0c8,.84],
   [0xeaf4ff,0x929da8,1.335,0xfff2df,2.366,[-12.7,13.4,6.2],0xdcecff,.581]
 ]
 export function sunPath(sky,light,bounce,site,cut){

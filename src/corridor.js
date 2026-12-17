@@ -5,9 +5,9 @@ import {limit,mix} from './kinetics.js'
 import {harbor,harborPads} from './architecture/viaduct.js'
 
 export const stations=[
-  {name:tr('静音录音室'),short:tr('录音室'),code:'01',en:'STUDIO',x:-.528,z:-.09,level:.28},
-  {name:tr('海侧采样站'),short:tr('海侧'),code:'02',en:'COAST',x:0,z:.145,level:.065},
-  {name:tr('星光舞台'),short:tr('舞台'),code:'03',en:'STAGE',x:.528,z:-.134,level:.277}
+  {name:tr('声音的起点'),short:tr('录音室'),code:'01',en:'STUDIO',x:-.528,z:-.09,level:.28},
+  {name:tr('声音的交叠'),short:tr('海侧'),code:'02',en:'COAST',x:0,z:.145,level:.065},
+  {name:tr('初次登台'),short:tr('舞台'),code:'03',en:'STAGE',x:.528,z:-.134,level:.277}
 ]
 export const lift=.379,ocean=stations[1].level
 export const strait={deck:.259,end:.13,piers:[-.091,-.039,.029,.089],scale:.01412,line:stations[1].z,gate:.069}

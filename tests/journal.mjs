@@ -104,7 +104,7 @@ await checkBrowser(async({page,at,get,key,path,size,wait,surface})=>{
   await get('.launch').click()
   await path('log')
   await state(page,0)
-  assert.match(await get('#note-location').textContent(),/海岸环线/)
+  assert.match(await get('#note-location').textContent(),/声音的交叠/)
   if(surface==='still')await get('.log-device[data-renderer=still] img').waitFor()
   else await get('.log-device canvas').waitFor({state:'visible'})
   assert.equal(await get('.note-save').isDisabled(),true)

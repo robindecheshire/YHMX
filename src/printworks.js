@@ -1,3 +1,4 @@
+import {eventDate} from './voice.js'
 import {tr} from './locale.js'
 import siteConfig from '../site.config.json' with {type:'json'}
 import {preparedPlate,composePlate,steps} from './atlas-plate.js'
@@ -47,9 +48,9 @@ function atlas(site){
       return 'M'+pt(r*sin(t),-r*cos(t))+'L'+pt(211*sin(t),-211*cos(t))
     }),1.19)+'</g>'+
     line('M250 214V552M18 358H482',.85,ink,'stroke-dasharray="11 4 2 3"')+
-    fat(21,225,'ATLAS',456,188,'data-underprint="" fill="#ff4b27" aria-hidden="true"')+
-    fat(14,219,'ATLAS',456,188,'data-underprint="" fill="#00b8c4" aria-hidden="true"')+
-    fat(18,223,'ATLAS',456,188,'data-underprint=""')
+    fat(21,225,'2017',456,188,'data-underprint="" fill="#ff4b27" aria-hidden="true"')+
+    fat(14,219,'2017',456,188,'data-underprint="" fill="#00b8c4" aria-hidden="true"')+
+    fat(18,223,'2017',456,188,'data-underprint=""')
   const marks='<g data-atlas-site="'+site+'">'+plate.svg+'</g>'
   const label=line('M24 569H476',2)+
     line(cross(31,253,7)+cross(469,253,7)+cross(31,509,7)+cross(469,509,7),2.25)+
@@ -65,7 +66,7 @@ function signal(site){
   const coords=seq(53,i=>'M'+fix(25+450*i/52)+' 568v'+(i%13===0?10:i%4===0?6:3))
   return [
     line('M25 330H475M250 180V507',.83,'#6e681f','stroke-dasharray="3 6"')+
-    fat(15,191,'SIGNAL',454,171,'data-underprint=""')+
+    fat(15,191,'ORIGINAL',454,171,'data-underprint=""')+
     line(cross(30,216)+cross(470,216)+cross(30,490)+cross(470,490),1.8),
     '<path data-wave="'+site+'" fill="#ffeb00" stroke="currentColor" stroke-width="1.55"/>'+
     line('M25 538H475',.8,'currentColor','stroke-dasharray="1 4"')+
@@ -84,7 +85,7 @@ function ridge(site,cut){
   const index=cut&&String(cut.row).padStart(3,'0')
   const sky='<g fill="#ff5035" data-star="">'+dot(0,0,111)+'</g>'+
     '<g opacity=".57">'+line(seq(19,i=>'M'+(25+i*25)+' 64V531')+seq(17,i=>'M24 '+(65+i*25)+'H476'),.8,'#fff1dc','stroke-dasharray="2 5"')+'</g>'+
-    (cut?'':fat(15,619,'RIDGE',454,147,'data-underprint=""'))
+    (cut?'':fat(15,619,'3D MV',454,147,'data-underprint=""'))
   const marks=cut?ridgePlate(site,cut.row):preparedRidge(site).svg
   const bar=cut?'<g fill="#ffec06">'+text(24,507,'A   /   '+index,12,760)+text(476,507,'A′',12,750,'text-anchor="end"')+'</g>'+
     text(250,507,'94 SECTIONS',10,640,'text-anchor="middle"'):''
@@ -97,12 +98,12 @@ function ridge(site,cut){
     '<g data-altimeter=""><path d="M275 78l5 7 5-7Z"/>'+line('M280 85V106',2)+'</g>'+
     text(476,99,'',20,720,'text-anchor="end" data-reading=""')+
     line(cross(30,145,4)+cross(470,145,4),1.61)+bar+
-    (cut?fat(16,615,'RIDGE',454,117):'')
+    (cut?fat(16,615,'3D MV',454,117):'')
   ]
 }
 function iris(site){
   return [
-    fat(16,185,'IRIS',453,173,'data-underprint=""')+
+    fat(16,185,'EXCEED',453,173,'data-underprint=""')+
     line(cross(30,216)+cross(470,216)+cross(30,523)+cross(470,523),1.94),
     diaphragm(site),
     text(24,619,tr('光圈叶片'),32,900,'class="print-zh"')+
@@ -116,10 +117,11 @@ export function paperParts(n,site=0,cut){
   const bars=seq(41,i=>'M'+(25+i*2.9).toFixed(1)+' 650v'+(i%3?19:24))
   parts[0]='<path fill="'+study.paper+'" d="M0 0H500V700H0Z"/>'+parts[0]
   parts[2]=line(bracket(10,10),.75)+
-    text(25,38,siteConfig.name+'  /  VISUAL STUDIES',10,650)+text(475,38,number(n+1)+'  /  '+study.series,10,650,'text-anchor="end"')+
+    text(25,38,'YUZUKI TSUBAME   /   '+eventDate(n),10,650)+text(475,38,number(n+1)+'  /  '+study.series,10,650,'text-anchor="end"')+
     line('M24 50H476')+parts[2]+line('M24 637H476',1.5)+line(bars,1)+line('M39 650V669M60 650V669M82 650V669M89 650V669M115 650V669M134 650V669',3)+
-    text(166,657,'FORM EXERCISE   /   '+number(n+1),9,550)+text(166,673,'GRAPHIC DESIGN',9,550)+
+    text(166,657,'VOICE JOURNEY   /   '+number(n+1),9,550)+text(166,673,eventDate(n),9,550)+
     '<path d="M420 649h9l13 23h-9zm18 0h9l13 23h-9zm18 0h9l13 23h-9z"/>'
+  if(n>=4&&n<=6)parts[2]+=fat(19,137,['EXCEED','10.21','FLIGHT'][n-4],456,86,'data-underprint=""')
   return parts.map((body,i)=>'<g data-pass-ink="'+i+'">'+body+'</g>')
 }
 let serial=0

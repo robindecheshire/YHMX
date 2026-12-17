@@ -1,14 +1,14 @@
 {
   "name": "TSUBAME",
-  "tagline": "音像档案",
-  "subtitle": "LISTENING ARCHIVE",
-  "bio": "声音、物件与沿线图谱",
+  "tagline": "柚木つばめ",
+  "subtitle": "YUZUKI TSUBAME",
+  "bio": "声优、歌手。2017 年起活动。",
   "interests": [
-    "LISTENING",
-    "采样",
-    "器材"
+    "VOICE",
+    "MUSIC",
+    "LIVE"
   ],
-  "description": "非官方声音档案。路线、器材和录音场景均为虚构。",
+  "description": "柚木つばめ非官方粉丝展。循着声音，回顾她的作品与舞台。",
   "projects": {
     "frame": {
       "title": "光影相机",
@@ -31,15 +31,15 @@
       "link": ""
     },
     "orbit": {
-      "title": "立体声话筒",
-      "summary": "双拾音头、主体和底部触点可分开检视。",
-      "link": ""
+      "title": "白耳麦克风",
+      "summary": "她提到家中有一副 3Dio 白耳。这里展示的是双耳收音原理示意模型。",
+      "link": "https://x.com/re_re_tsubame/status/2108549248937820466"
     }
   },
   "gallery": [
-    "圆形轨迹标记弱到强的合成信号。",
-    "平行波像海面一样叠加。建筑和地形只是版画里的想象。",
-    "疏密不同的轮廓模拟声音在室内消退。"
+    "首张专辑 Original，2022 年 10 月 21 日发行。",
+    "第二张专辑 Exceed，2025 年 10 月 21 日发行。",
+    "首次个人活动 FIRST FLIGHT，2026 年 10 月 24 日举办。"
   ],
   "preferences": {
     "parallax": true,

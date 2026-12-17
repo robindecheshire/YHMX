@@ -1,6 +1,6 @@
 // 在线挑选、离线作者版和构建工具共用。清单之外的本机文件不参与导出。
 const names=['01','02','03']
-const fonts=['anybody','martian-mono','field-sc','field-sc-extra','field-jp']
+const fonts=['anybody','martian-mono','field-sc','field-sc-extra','field-jp','biz-udpgothic']
 const models=['frame','tape','node','rover','orbit','proof-04','proof-05',...names.flatMap(id=>['proof-'+id,'recorder-'+id,'site-'+id,'ink-'+id,'slice-'+id,'scan-'+id])]
 const visual=[...names.flatMap(id=>['distance-'+id,'scene-'+id,'thumb-'+id]),'coast-art','coast-art-back']
 const graphics=['icons/mark','icons/wordmark']

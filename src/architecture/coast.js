@@ -220,6 +220,15 @@ export function journey(time,cut){
 export function coast(height,cut=false){
   const group=new T.Group(),d=new Drawing()
   superstructure(d,cut)
+  // A staff of five copper rails carrying the amplitude of a chord.
+  for(let j=0;j<5;j++)for(let i=0;i<44;i++){
+    const point=n=>at(-5+n*.15,-.62-j*.082,.89)
+    d.beam(point(i),point(i+1),.017,C.ochre)
+  }
+  for(let i=0;i<44;i++){
+    const h=.07+.24*Math.abs(Math.sin(.44*i)*Math.cos(.19*i))
+    d.beam(at(-5+i*.15,-.82-h,.93),at(-5+i*.15,-.82+h,.93),.061,i%5?C.yellow:C.blue)
+  }
   for(const q of supportLocations(cut))support(d,q,height)
   const train=pair(h.size,at)
   const lining=new Drawing()

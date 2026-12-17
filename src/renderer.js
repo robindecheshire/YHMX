@@ -17,7 +17,7 @@ const formats=[
   {build:tape,extent:5.95,unfolded:7.86,x:.22,y:-.48,z:-.135,open:[.474,-.763]},
   {build:monitor,extent:4.5,unfolded:6.3,x:.17,y:.51,z:-.18,open:[.272,.822]},
   {build:reelDeck,extent:4.9,unfolded:6.9,x:.37,y:.593,z:-.037,open:[.448,.621]},
-  {build:stereo,extent:3.8,unfolded:5.8,x:.402,y:-.34,z:-.052,open:[.513,-.625]}
+  {build:stereo,extent:5.35,unfolded:8.2,x:.28,y:-.59,z:-.05,open:[.36,-.55]}
 ]
 const tau=2*Math.PI
 function analyse(model,id){

@@ -30,9 +30,9 @@ for(const [lang,title] of [['ja','ホーム'],['en','Home'],['zh','首页']]){
 }
 const html=await readFile('public/index.html','utf8')
 const launch=html.match(/<a class="btn launch"[^>]*>[\s\S]*?<\/a>/)?.[0]??''
-assert.ok(launch.includes('href="#log" aria-keyshortcuts="J"'))
+assert.ok(launch.includes('href="#projects" data-item="4" aria-keyshortcuts="E"'))
 assert.ok(launch.includes('class="launch-label"'))
-assert.ok(launch.includes('class="launch-short" lang="en" aria-hidden="true">INDEX</span>'))
+assert.ok(launch.includes('class="launch-short" lang="en" aria-hidden="true">START</span>'))
 const nav=html.match(/<header class="nav">([\s\S]*?)<\/header>/)?.[1]??''
 const settings=html.match(/<dialog[^>]* id="settings"[\s\S]*?<\/dialog>/)?.[0]??''
 assert.ok(nav.includes('id="language"'))
@@ -46,11 +46,11 @@ assert.ok(html.includes('href="https://github.com/Yhmx6"'))
 assert.ok(html.includes('href="https://github.com/Yhmx6/YHMX"'))
 assert.ok(html.includes('href="https://creativecommons.org/licenses/by-nc/4.0/"'))
 assert.ok(html.includes('content="'+site.name+'"'))
-assert.ok(html.includes('<title>'+site.name+' \u00b7 Listening Archive</title>'))
+assert.ok(html.includes('<title>'+site.name+' \u00b7 Yuzuki Tsubame · Voice Journey</title>'))
 assert.ok(html.includes('property="og:locale" content="en_US"'))
 assert.ok(html.includes(messages[site.description][0].replaceAll('&','&amp;')))
 assert.ok(html.includes('data-letters="'+site.name.length+'"'))
-for(const font of ['field-jp','field-sc','field-sc-extra']){
+for(const font of ['field-jp','field-sc','field-sc-extra','biz-udpgothic']){
   const file=await readFile('public/media/fonts/'+font+'.woff2')
   assert.equal(file.toString('ascii',0,4),'wOF2')
 }

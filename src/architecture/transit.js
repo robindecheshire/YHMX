@@ -1,33 +1,18 @@
 import {runner,smooth,limit} from '../kinetics.js'
 import {passAngle} from '../ephemeris.js'
 
-// 一只二维图幅里按三维姿态投影的小型测绘卫星。投影在图层之间，
-// 海岸复用长椭圆的坐标系；另两站在日轮旁压印一段缩短的轨迹。
 const NS='http://www.w3.org/2000/svg'
 const {PI,sin,cos}=Math
 const f=x=>+x.toFixed(3)
 const axis=(a,b,c,d,x,y)=>'matrix('+[a,b,c,d,x,y].map(f).join(' ')+')'
 
-const panel=Array.from({length:4},(_,k)=>{
-  const x=15+k*9
-  return '<path d="M'+x+' -8H'+(x+8.4)+'V8H'+x+'Z" fill="#202e41" stroke="#fff" stroke-width=".54"/>'+
-    '<path d="M'+(x+4.1)+' -8v16m-4.1 -12h8.4m-8.4 4h8.4m-8.4 4h8.4" fill="none" stroke="#99b4ca" stroke-width=".53"/>'
-}).join('')
-const plates='<g stroke-linejoin="round" stroke-linecap="round">'+[-1,1].map(s=>
-  '<g transform="scale('+s+' 1)"><path d="M5 0H32" stroke="#171a1e" stroke-width="3.8"/>'+
-  '<path d="M14 -9H52V9H14Z" fill="#151b22" stroke="#fff" stroke-width="1.16"/>'+panel+
-  '<path d="M14 -9.4h38v1.1H14Z" fill="#ffde00"/><path d="M13 -10h2v20h-2Z" fill="#cddae2"/></g>').join('')+'</g>'
-const probe='<g data-wing="">'+plates+'</g>'+
-  '<g data-hull="">'+
-    '<path d="M-6 -8V-22M-11 -20H-1M5 11v7m-3-1h6" stroke="#161f28" stroke-width="1.79"/>'+
-    '<ellipse cx="-6" cy="-21" rx="6.4" ry="2.65" fill="#feffff" stroke="#151f29" stroke-width="1"/>'+
-    '<path d="M-12 -21L-6 -29L0 -21M-6 -28v7" stroke="#353e46" fill="none" stroke-width=".93"/>'+
-    '<rect x="-7.5" y="-12" width="15" height="24" rx=".72" fill="#ffd700" stroke="#232829" stroke-width="1.25"/>'+
-    '<path d="M-6 -7H6V-4H-6ZM-6 -2H6V5H-6Z" fill="#171d21"/>'+
-    '<path d="M-6 7H6V10H-6Z" fill="#fff"/><circle cx="1" cy="1" r="2.47" fill="#203c5d" stroke="#c4e4fc" stroke-width="1.13"/>'+
-  '</g>'+
-  '<path data-wall="" fill="#151c20" stroke="#21282a" stroke-width=".7"/>'+
-  '<path data-floor="" fill="#e3782a" stroke="#1a2226" stroke-width=".72"/>'
+// Two wing planes rotate around the keel. The original orbit still controls
+// the route and keeps the silhouette clear of navigation and text.
+const feather='M-5 0Q-1 -25 -31 -47C-8 -40 11 -21 10 0Z'
+const probe='<g data-wing="" fill="#14283c"><path d="'+feather+'"/></g>'+
+  '<g fill="#2c465b"><path d="'+feather+'"/></g>'+
+  '<path fill="#14283c" d="M-33 -14L-9 -4Q7 -10 15 -6Q20 -5 22 -2L30 0L22 2Q15 10 -9 4L-34 15L-17 0Z"/>'+
+  '<path fill="#ffdb0a" d="M7 -5L15 -4 20 0 15 4 7 5 12 0Z"/>'
 const sweep='<g fill="none" stroke="currentColor">'+
   '<ellipse rx="208" ry="39" pathLength="1000" stroke-dasharray="2 3" stroke-width=".66" opacity=".69"/>'+
   '<ellipse rx="208" ry="39" pathLength="1000" stroke-width="1.1" stroke-dasharray="0 94 187 59 52 19 63 506" opacity=".64"/>'+
@@ -46,7 +31,7 @@ export function surveyProbe(root){
   const track=sheet.firstElementChild
   const ship=document.createElementNS(NS,'g')
   ship.innerHTML=probe;ship.setAttribute('class','relay')
-  const [wing,hull,wall,floor]=ship.children
+  const [left,right]=ship.children
 
   const controls=[...document.querySelectorAll('.nav .utilities,.nav .mark,.nav-trigger,.rail-items,.home-info h1,.home-info .launch,.home-info .byline')]
   let live=false,moving=false,coast=false,portrait=false,t=.368,projection=null,blocked=[]
@@ -61,7 +46,7 @@ export function surveyProbe(root){
     const rx=coast?477:208,ry=coast?94:39,angle=passAngle(t)
     const c=cos(angle),s=sin(angle),x=rx*c,y=ry*s
     const size=(coast?.806:.545)*(.96+.192*s)*(portrait?1.156:1)
-    ship.setAttribute('transform','translate('+f(x)+' '+f(y)+') rotate('+f(17*c+6)+') scale('+f(size)+')')
+    ship.setAttribute('transform','translate('+f(x)+' '+f(y)+') rotate('+f(Math.atan2(ry*c,-rx*s)*180/PI)+') scale('+f(size)+')')
     if(projection&&blocked.length){
       const {a,b,c,d,e,f:py}=projection,X=x*a+y*c+e,Y=x*b+y*d+py
       const margin=52*size*Math.hypot(a,b)
@@ -71,16 +56,11 @@ export function surveyProbe(root){
       }
       ship.setAttribute('opacity',f(smooth((dist-margin-2)/13)))
     }else ship.removeAttribute('opacity')
-    const u=-.451-.137*c,p=.437+.184*s
-    // 面向观察者的一组侧板，翼面绕两根同轴铰链跟踪光源。
-    const X=cos(u),Y=sin(p)*sin(u),Z=cos(p),L=sin(u),M=-sin(p)*cos(u)
-    const plane=(x,y,z)=>[x*X+z*L,x*Y+y*Z+z*M].map(f).join(' ')
-    const side=(a,b)=>'M'+plane(...a,-7)+'L'+plane(...a,7)+' '+plane(...b,7)+' '+plane(...b,-7)+'Z'
-    const alpha=.495*sin(angle+.3)
-    wing.setAttribute('transform',axis(X,Y,L*sin(alpha),Z*cos(alpha)+M*sin(alpha),0,0))
-    hull.setAttribute('transform',axis(X,Y,0,Z,7*L,7*M))
-    wall.setAttribute('d',side([7.5,12],[7.5,-12]))
-    floor.setAttribute('d',side([7.5,12],[-7.5,12]))
+    const beat=t*41*PI*5.2
+    const bank=.3*c
+    const flex=(.4+.46*sin(beat))*(.58+.42*cos(beat*.23))
+    left.setAttribute('transform',axis(1,0,.15*sin(flex),cos(flex+bank),0,0))
+    right.setAttribute('transform',axis(1,0,.15*sin(flex),-cos(flex-bank),0,0))
   }
 
   const cycle=runner(dt=>{

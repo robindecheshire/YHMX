@@ -90,7 +90,7 @@ export function initTerminal(){
   const dialog=$('#terminal'),world=$('.terminal-world'),dial=$('.dial')
   const targets=$$('.orbit [data-place]'),ink=$('.dial-chart'),peak=$('.dial-peak')
   const label=$('.dial-label'),course=$('.dial-course span'),arm=$('.bearing'),axis=$('.dial-axis')
-  const names=[tr('项目档案'),tr('灵感手记'),tr('影像记录'),tr('个人档案'),tr('信息终端'),tr('首页')]
+  const names=[tr('器材图鉴'),tr('活动历程'),tr('作品展览'),tr('档案证'),tr('旅行纪念票'),tr('首页')]
   const titles=['PROJECTS','IDEAS','GALLERY','PROFILE','LOG','HOME']
   const position=new Spring(-52,3.79,.726,.033),lag=new Spring(-53,3.14,.655,.037)
   const gear=encoder(world),light=$('.dial-light',dialog)

@@ -36,10 +36,7 @@
 #app .rail[data-opened=false] .rail-items a:is([aria-current],:hover,:focus-visible):before{opacity:1;scale:1}
 #app .rail[data-opened=false] .rail-items a:is(:hover,:focus-visible) i{rotate:-8deg}
 #app .rail[data-opened=false] .rail-items a i{transition:rotate .26s var(--ease)}
-#app[data-page=home] .rail[data-opened=false] .rail-items :is([data-link=home],[data-link=log]){display:none}
-:root:lang(zh) #app[data-page=home] .rail[data-opened=false] .rail-items a b:after{content:'档案'}
-:root:lang(zh) #app[data-page=home] .rail[data-opened=false] .rail-items [data-link=ideas] b:after{content:'手记'}
-:root:lang(zh) #app[data-page=home] .rail[data-opened=false] .rail-items [data-link=gallery] b:after{content:'记录'}
+#app[data-page=home] .rail[data-opened=false] .rail-items [data-link=home]{display:none}
 #app:is([data-page=log],[data-page=ideas]) .cleaner{display:none}
 @media(min-width:761px) and (min-height:471px){
   #app[data-page=gallery] .rail[data-opened=false] .compass{background:#13191ce8;--cut:#13191c;padding-inline:4px 10px}
