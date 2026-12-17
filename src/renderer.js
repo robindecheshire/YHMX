@@ -3,9 +3,7 @@ import {worklight} from './worklight.js'
 import { frame } from './models/frame.js'
 import { tape } from './models/tape.js'
 import {cueDuration} from './models/reel-path.js'
-import { node } from './models/node.js'
-import {rover} from './models/rover.js'
-import {orrery} from './models/orrery.js'
+import {monitor,reelDeck,stereo} from './archive-models.js'
 import {sweepDuration} from './models/scope.js'
 import { particleShader, prepareMaterials, sampleSurface } from './surface.js'
 import {Spring,nearestAngle,limit,mix,smooth} from './kinetics.js'
@@ -17,9 +15,9 @@ import {demoTurn,demoPhase} from './ephemeris.js'
 const formats=[
   {build:frame,extent:6.13,unfolded:8.14,x:.308,y:.43,z:-.03,open:[.433,.82]},
   {build:tape,extent:5.95,unfolded:7.86,x:.22,y:-.48,z:-.135,open:[.474,-.763]},
-  {build:node,extent:6.19,unfolded:8.22,x:.17,y:.51,z:-.18,open:[.272,.822]},
-  {build:rover,extent:6.24,unfolded:8.44,x:.37,y:.593,z:-.037,open:[.448,.621]},
-  {build:orrery,extent:5.61,unfolded:7.86,x:.402,y:-.34,z:-.052,open:[.513,-.625]}
+  {build:monitor,extent:4.5,unfolded:6.3,x:.17,y:.51,z:-.18,open:[.272,.822]},
+  {build:reelDeck,extent:4.9,unfolded:6.9,x:.37,y:.593,z:-.037,open:[.448,.621]},
+  {build:stereo,extent:3.8,unfolded:5.8,x:.402,y:-.34,z:-.052,open:[.513,-.625]}
 ]
 const tau=2*Math.PI
 function analyse(model,id){

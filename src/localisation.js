@@ -98,9 +98,9 @@ if(current!=='zh'){
       if(value&&Object.prototype.hasOwnProperty.call(messages,value))element.setAttribute(name,tr(value))
     }
   }
-  document.querySelector('.id-badge')?.setAttribute('aria-label',config.name+' · '+tr('个人档案')+tr('，点击翻面'))
+  document.querySelector('.id-badge')?.setAttribute('aria-label',config.name+' · '+tr('档案证')+tr('，点击翻面'))
 }
-document.title=config.name+' · '+tr('个人终端')
+document.title=config.name+' · '+tr('声音档案')
 document.querySelector('meta[property="og:title"]').content=document.title
 document.querySelector('meta[name="description"]').content=config.name+' · '+tr(config.description)
 document.querySelector('meta[property="og:description"]').content=tr(config.description)

@@ -5,13 +5,13 @@ import {limit,mix} from './kinetics.js'
 import {harbor,harborPads} from './architecture/viaduct.js'
 
 export const stations=[
-  {name:tr('雪线观测站'),short:tr('雪线'),code:'01',en:'OBSERVATORY',x:-.528,z:-.09,level:.28},
-  {name:tr('海岸环线'),short:tr('海岸'),code:'02',en:'COASTLINE',x:0,z:.145,level:.065},
-  {name:tr('赤沙阵列'),short:tr('赤沙'),code:'03',en:'ARRAY',x:.528,z:-.134,level:.277}
+  {name:tr('静音录音室'),short:tr('录音室'),code:'01',en:'STUDIO',x:-.528,z:-.09,level:.28},
+  {name:tr('海侧采样站'),short:tr('海侧'),code:'02',en:'COAST',x:0,z:.145,level:.065},
+  {name:tr('星光舞台'),short:tr('舞台'),code:'03',en:'STAGE',x:.528,z:-.134,level:.277}
 ]
 export const lift=.379,ocean=stations[1].level
 export const strait={deck:.259,end:.13,piers:[-.091,-.039,.029,.089],scale:.01412,line:stations[1].z,gate:.069}
-// 取完整海岸的四座临海塔。在长卷上压缩引桥，保留海门标高和塔间比例。
+// 取完整海侧的四座临海塔。在长卷上压缩引桥，保留海门标高和塔间比例。
 export const shoal=harborPads.slice(0,4).map(p=>({
   x:strait.gate+p.x*strait.scale,z:strait.line+p.z*strait.scale,k:p.k*strait.scale,
   y:strait.deck+(p.y-harbor.deck)*strait.scale/lift
@@ -72,7 +72,7 @@ export const inspection=[
   ...dishes.slice(2).map(p=>[[stair(p)[0],north],stair(p)])
 ]
 // 里程停止点取自站台，不与站名或微缩楼房的中心混用。
-// 海岸停留在跨海的观测画幅，线路两端停在升降井、检修道旁的直线段。
+// 海侧停留在跨海的观测画幅，线路两端停在升降井、检修道旁的直线段。
 const shaft=lookout.x+1.791*lookout.k
 const landing=inspection[0][0][0]
 export const platforms=[

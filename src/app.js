@@ -21,7 +21,7 @@ import {destination,leaveOverlay} from './bookmark.js'
 // 普通翻页只经过作品。随记需要显式打开，避免浏览影像时误翻出私人文字。
 const exhibits=['home','projects','ideas','gallery']
 const pages=[...exhibits,'log']
-const names=[tr('首页'),tr('项目档案'),tr('灵感手记'),tr('影像记录'),tr('信息终端')]
+const names=[tr('首页'),tr('器材图鉴'),tr('波谱工房'),tr('采样图集'),tr('档案索引')]
 fillIcons()
 wayfinding()
 syncSettings()
@@ -142,7 +142,7 @@ function selectPage(id,immediate=false,source){
   const serial=++transitionId,dir=pages.indexOf(id)<pages.indexOf(prev)?-1:1
   chapters.stop()
   document.body.dataset.page=id
-  document.title=names[pages.indexOf(id)]+' · '+site.name+tr(' 个人终端')
+  document.title=names[pages.indexOf(id)]+' · '+site.name+tr(' 声音档案')
   for(const s of $$('.screen')){
     s.inert=s!==target;s.hidden=s!==existing&&s!==target;s.classList.toggle('current',s===target)
   }

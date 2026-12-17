@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <script>document.documentElement.dataset.localizing="";setTimeout(()=>document.documentElement.removeAttribute("data-localizing"),3500)</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f3">
+  <meta name="theme-color" content="#eee9df">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="page-type" content="software">
   <meta name="author" content="{{name}}">
-  <title>{{name}} · 个人终端</title>
+  <title>{{name}} · 声音档案</title>
   <meta name="description" content="{{name}} {{tagline}}。{{description}}">
-  <meta property="og:title" content="{{name}} · FIELD TERMINAL">
+  <meta property="og:title" content="{{name}} · LISTENING ARCHIVE">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:description" content="Interactive exhibition · 互动展厅 · 体験型の展示室">
-  <meta property="og:image" content="https://endfield.loc.cc/media/models/site-01.webp">
-  <meta property="og:url" content="https://endfield.loc.cc/">
+  <meta property="og:description" content="Unofficial listening archive · 非官方音像档案 · 非公式の音の資料室">
+  <meta property="og:image" content="https://tsubame.eu.cc/media/models/site-01.webp">
+  <meta property="og:url" content="https://tsubame.eu.cc/">
   <link rel="icon" type="image/svg+xml" href="./media/icons/mark.svg">
   <link rel="preload" as="image" href="./media/models/site-01.webp" fetchpriority="high">
   <link rel="stylesheet" href="./dist/paper.css">
@@ -42,15 +43,16 @@
   <link rel="stylesheet" href="./src/log.css">
   <link rel="stylesheet" href="./src/flight-deck.css">
   <link rel="stylesheet" href="./src/localisation.css">
+  <link rel="stylesheet" href="./src/tsubame-archive.css">
   <script id="public-records" type="application/json">[]</script>
   <script defer src="./dist/app.js"></script>
 </head>
 <body id="app" data-page="home">
   <header class="nav">
     <a href="#main" class="skip skip-link">跳到主要内容</a>
-    <button class="mark" data-open="profile" aria-label="个人档案" title="个人档案">
+    <button class="mark" data-open="profile" aria-label="档案证" title="档案证">
       <img src="./media/icons/mark.svg" width="52" height="52" alt="">
-      <span><b>个人档案</b><small>{{name}} <i data-icon="expand"></i></small></span>
+      <span><b>档案证</b><small>{{name}} <i data-icon="expand"></i></small></span>
     </button>
     <nav class="rail" aria-label="主导航" data-opened="false">
       <div class="nav-shade" aria-hidden="true"></div>
@@ -66,10 +68,10 @@
         </button>
         <div class="rail-items" id="sections">
           <a draggable="false" href="#home" aria-label="首页" data-link="home" aria-current="page"><i data-icon="home"></i><b>首页</b><small aria-hidden="true">HOME</small></a>
-          <a draggable="false" href="#projects" aria-label="项目档案" data-link="projects"><i data-icon="projects"></i><b>项目</b><small aria-hidden="true">PROJECTS</small></a>
-          <a draggable="false" href="#ideas" aria-label="灵感手记" data-link="ideas"><i data-icon="ideas"></i><b>灵感</b><small aria-hidden="true">IDEAS</small></a>
-          <a draggable="false" href="#gallery" aria-label="影像记录" data-link="gallery"><i data-icon="gallery"></i><b>影像</b><small aria-hidden="true">GALLERY</small></a>
-          <a draggable="false" href="#log" aria-label="信息终端" data-link="log"><i data-icon="log"></i><b>终端</b><small aria-hidden="true">LOG</small></a>
+          <a draggable="false" href="#projects" aria-label="器材图鉴" data-link="projects"><i data-icon="projects"></i><b>器材</b><small aria-hidden="true">INSTRUMENTS</small></a>
+          <a draggable="false" href="#ideas" aria-label="波谱工房" data-link="ideas"><i data-icon="ideas"></i><b>灵感</b><small aria-hidden="true">IDEAS</small></a>
+          <a draggable="false" href="#gallery" aria-label="采样图集" data-link="gallery"><i data-icon="gallery"></i><b>图集</b><small aria-hidden="true">FIELD PLATES</small></a>
+          <a draggable="false" href="#log" aria-label="档案索引" data-link="log"><i data-icon="log"></i><b>终端</b><small aria-hidden="true">LOG</small></a>
         </div>
       </div>
     </nav>
@@ -122,7 +124,7 @@
           </div>
           <div class="site-drawing">
             <div class="diorama" role="group" tabindex="0" aria-label="立体建筑总图。拖动观察，按 W A S D 旋转，双击或按 Home 回正">
-              <img class="site-still" width="2976" height="1488" draggable="false" alt="雪线观测站白模" src="./media/models/site-01.webp" fetchpriority="high">
+              <img class="site-still" width="2976" height="1488" draggable="false" alt="静音录音室白模" src="./media/models/site-01.webp" fetchpriority="high">
             </div>
             <div class="proof-shutter" aria-hidden="true"><span></span></div>
           </div>
@@ -140,10 +142,12 @@
               <button class="sat-view" aria-label="航测俯视" aria-keyshortcuts="O" aria-pressed="false" title="切换航测俯视 (O)"><i data-icon="overflight"></i><b>俯视</b></button>
             </div>
           </div>
-          <div class="home-info">
+          <aside class="archive-liner" aria-hidden="true"><small>LISTENING PLATES · TS–26</small><svg viewBox="0 0 210 42" fill="none"><path stroke="#a27154" stroke-width=".4" d="M0 21h210M0 10h210M0 32h210M18 0v42m30-42v42m30-42v42m30-42v42m30-42v42m30-42v42m30-42v42"/><path stroke="#354c54" stroke-width="1.3" d="M0 21q12 0 16 -5t8 9 8-4 11-7 12 6 10 5 12-12 12 7 8 4 9-16 12 9 10 9 11-9 14-9 10 12 11 1 19-1 16 0"/></svg><small>ROOM · COAST · ECHO</small></aside>
+          <div class="home-info"><div class="archive-mast"><svg viewBox="0 0 28 20" fill="none" aria-hidden="true"><path d="M0 10h4l3-5 4 11 4-16 4 19 4-9h5" stroke="currentColor" stroke-width="1.2"/></svg><span class="archive-tag">虚构展厅</span></div>
             <h1 id="home-h" class="lettered" aria-label="{{name}} {{tagline}}">{{heroArt}}<span class="sr">{{name}} {{tagline}}</span></h1>
             <p class="byline"><i class="signal"></i><b>{{tagline}}</b><span aria-hidden="true"></span><span lang="en">{{subtitle}}</span></p>
-            <a class="btn launch" href="#log" aria-keyshortcuts="J" aria-label="信息终端"><i data-icon="log"></i><strong><span class="launch-label">信息终端</span><span class="launch-short" lang="en" aria-hidden="true">LOG</span></strong><kbd aria-hidden="true">J</kbd><i data-icon="fast"></i></a>
+            <p class="archive-sub">把日常听成一张地图。</p><div class="archive-station"><span>当前采样站</span><b data-location-id></b><span data-location-name="full"></span></div>
+            <a class="btn launch" href="#log" aria-keyshortcuts="J" aria-label="档案索引"><i data-icon="log"></i><strong><span class="launch-label">档案索引</span><span class="launch-short" lang="en" aria-hidden="true">INDEX</span></strong><kbd aria-hidden="true">J</kbd><i data-icon="fast"></i></a>
           </div>
           <div class="slice-rule" hidden>
             <label for="stratum-gap"><i data-icon="layers"></i>层间距 <output for="stratum-gap">68%</output></label>
@@ -155,7 +159,7 @@
               <i data-icon="contour"></i><b>全线地形</b><i data-icon="expand"></i>
             </button>
             <div class="scene-picker">
-              <div class="site-ruler" tabindex="0" role="slider" aria-label="拖动切换站点" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="雪线观测站">
+              <div class="site-ruler" tabindex="0" role="slider" aria-label="拖动切换站点" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="静音录音室">
                 <div aria-hidden="true"><i></i><i></i><i></i><span></span></div>
               </div>
               <div class="stop-names" role="group" aria-label="沿线站点"></div>
@@ -188,7 +192,7 @@
 
       <section id="projects" class="screen exhibit" aria-labelledby="projects-h" hidden inert>
         <div class="wrap">
-          <h2 class="section-head" id="projects-h"><i aria-hidden="true"></i>项目档案</h2>
+          <h2 class="section-head" id="projects-h"><i aria-hidden="true"></i>器材图鉴</h2>
           <div class="spec-paper" aria-hidden="true"><div></div></div>
           <div class="model-stage">
             <div class="bench" aria-hidden="true">
@@ -199,7 +203,7 @@
             <div class="axis" aria-hidden="true"><div class="tick-ring"></div></div>
             <div id="model-view" role="group" tabindex="0" aria-label="三维模型。拖动或按 W、A、S、D 旋转。滚轮、双指或加减键缩放。按住 Shift 拖动平移。双击复位。">
               <div class="model-print" aria-hidden="true" hidden></div>
-              <img id="model-still" width="1280" height="1280" alt="光学记录仪预览" hidden>
+              <img id="model-still" width="1280" height="1280" alt="光影相机预览" hidden>
             </div>
             <div class="assembly-index" role="group" aria-label="零件检视" hidden>
               <svg class="assembly-lines" aria-hidden="true"></svg>
@@ -246,7 +250,7 @@
 
       <section id="ideas" class="screen notebook" aria-labelledby="ideas-h" hidden inert>
         <div class="wrap">
-          <h2 class="section-head" id="ideas-h"><i aria-hidden="true"></i>灵感手记</h2>
+          <h2 class="section-head" id="ideas-h"><i aria-hidden="true"></i>波谱工房</h2>
           <div class="print-bed" aria-hidden="true" data-tilt>
             <div class="press-film"></div>
             <div class="print-shadow"></div><div class="print-roller"></div>
@@ -298,7 +302,7 @@
         <div class="wrap">
           <div id="viewfinder"><div class="film" data-tilt></div><div class="af-lock" hidden></div><div class="grid-lines" hidden></div></div>
           <div class="gallery-hud">
-            <h2 class="section-head" id="gallery-h"><i aria-hidden="true"></i>影像记录</h2>
+            <h2 class="section-head" id="gallery-h"><i aria-hidden="true"></i>采样图集</h2>
             <div class="contact-ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
             <div class="light-track" hidden>
               <div class="compare-grip" tabindex="0" role="slider" aria-label="剪影占比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" title="左右拖动，双击切换全幅"><i data-icon="prev"></i><i data-icon="next"></i></div>
@@ -315,7 +319,7 @@
               <button data-film="press" aria-pressed="false" title="全幅剪影"><i data-icon="contour"></i>剪影</button>
             </div>
             <div class="view-tools">
-              <button class="icon-button" data-action="artwork" aria-pressed="false" aria-label="查看海岸原画" title="查看 2.1 原画 (B)" hidden><i data-icon="artfilm"></i><b>原画</b></button>
+              <button class="icon-button" data-action="artwork" aria-pressed="false" aria-label="查看海侧原画" title="查看 2.1 原画 (B)" hidden><i data-icon="artfilm"></i><b>原画</b></button>
               <button class="stack-key" data-open="negatives" aria-label="拆分底片" title="拆分底片 (V)" disabled><i data-icon="layers"></i><b>拆片</b></button>
               <button class="icon-button" data-action="grid" aria-label="构图网格" aria-pressed="false" title="构图网格 (G)"><i data-icon="grid"></i><b>网格</b></button>
               <button class="icon-button" data-action="resetZoom" aria-label="重置取景" title="重置取景 (R)"><i data-icon="reset"></i><b>复位</b></button>
@@ -329,11 +333,11 @@
       </section>
       <section id="log" class="screen logbook" aria-labelledby="log-h" hidden inert>
         <div class="wrap">
-          <h2 class="section-head" id="log-h"><i aria-hidden="true"></i>信息终端</h2>
+          <h2 class="section-head" id="log-h"><i aria-hidden="true"></i>档案索引</h2>
           <div class="log-station">
             <canvas class="log-topology" aria-hidden="true"></canvas>
             <div class="log-datum" aria-hidden="true"><i></i></div>
-            <span class="log-letter" aria-hidden="true">LOG</span>
+            <span class="log-letter" aria-hidden="true">INDEX</span>
             <button type="button" class="log-device" aria-label="记录仪试打，不写入随记" title="试打纸带，不写入随记" disabled>
               <span class="log-lens" aria-hidden="true"></span>
               <span class="log-proof" aria-hidden="true"><i data-icon="log"></i>试打</span>
@@ -381,9 +385,9 @@
     <header class="section-header">
       <div><h2 id="transect-h">剖面制图</h2><span><b>A — A′</b></span></div>
       <div class="section-sites" role="group" aria-label="选择取样地点">
-        <button><small>01</small>雪线观测站</button>
-        <button><small>02</small>海岸环线</button>
-        <button><small>03</small>赤沙阵列</button>
+        <button><small>01</small>静音录音室</button>
+        <button><small>02</small>海侧采样站</button>
+        <button><small>03</small>星光舞台</button>
       </div>
       <button class="close" aria-label="关闭剖面制图" data-close autofocus><i data-icon="cross"></i></button>
     </header>
@@ -403,7 +407,7 @@
         <button data-view="plan"><i data-icon="contour"></i>俯视</button>
       </div>
       <div class="section-help"><i data-icon="orbit"></i>拖动山体旋转　·　拖动黄面移线</div>
-      <button id="imprint" title="将剖线印入灵感手记的山脊海报"><i data-icon="ideas"></i>印成海报<i data-icon="fast"></i></button>
+      <button id="imprint" title="将剖线印入波谱工房的山脊海报"><i data-icon="ideas"></i>印成海报<i data-icon="fast"></i></button>
     </div>
   </dialog>
 
@@ -443,19 +447,19 @@
           <div class="dial-label"><strong>首页</strong><small aria-hidden="true">HOME</small></div>
         </div>
         <div class="orbit left-orbit">
-          <a href="#projects" data-place="0"><i data-icon="projects"></i><b>项目档案</b></a>
-          <a href="#ideas" data-place="1"><i data-icon="ideas"></i><b>灵感手记</b></a>
-          <a href="#gallery" data-place="2"><i data-icon="gallery"></i><b>影像记录</b></a>
+          <a href="#projects" data-place="0"><i data-icon="projects"></i><b>器材图鉴</b></a>
+          <a href="#ideas" data-place="1"><i data-icon="ideas"></i><b>波谱工房</b></a>
+          <a href="#gallery" data-place="2"><i data-icon="gallery"></i><b>采样图集</b></a>
         </div>
         <div class="orbit right-orbit">
-          <button data-open="profile" data-place="3"><i data-icon="user"></i><b>个人档案</b></button>
-          <a href="#log" data-place="4"><i data-icon="log"></i><b>信息终端</b></a>
+          <button data-open="profile" data-place="3"><i data-icon="user"></i><b>档案证</b></button>
+          <a href="#log" data-place="4"><i data-icon="log"></i><b>档案索引</b></a>
           <a href="#home" data-place="5"><i data-icon="home"></i><b>返回首页</b></a>
         </div>
       </div>
     </div>
     <div id="dial-instruction"><i data-icon="orbit"></i><span>拖动转盘切换</span><i></i><span>点按中心进入</span></div>
-    <div class="terminal-foot"><span class="terminal-sig"><img src="./media/icons/wordmark.svg" width="496" height="100" alt="{{name}}">FIELD TERMINAL</span><div class="keys"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选择</span><span><kbd>Enter</kbd> 确认</span><span><kbd>Esc</kbd> 返回</span></div></div>
+    <div class="terminal-foot"><span class="terminal-sig"><img src="./media/icons/wordmark.svg" width="496" height="100" alt="{{name}}">LISTENING ARCHIVE</span><div class="keys"><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 选择</span><span><kbd>Enter</kbd> 确认</span><span><kbd>Esc</kbd> 返回</span></div></div>
   </dialog>
   <dialog class="profile" id="profile" aria-labelledby="profile-h">
     <div class="pass-stage" aria-hidden="true">
@@ -465,14 +469,14 @@
       <div class="pass-target"><svg viewBox="0 0 800 800"></svg></div>
     </div>
     <header class="pass-header">
-      <h2 class="section-head" id="profile-h"><i aria-hidden="true"></i>个人档案</h2>
-      <button class="close" data-close aria-label="关闭个人档案" autofocus><i data-icon="cross"></i></button>
+      <h2 class="section-head" id="profile-h"><i aria-hidden="true"></i>档案证</h2>
+      <button class="close" data-close aria-label="关闭档案证" autofocus><i data-icon="cross"></i></button>
     </header>
     <canvas class="woven" aria-hidden="true"></canvas>
     <div class="pass-centre">
       <div class="carrier">
         <div class="pass-clip" aria-hidden="true"></div>
-        <button type="button" class="id-badge" aria-label="{{name}} 个人档案，点击翻面" aria-pressed="false" aria-describedby="pass-info">
+        <button type="button" class="id-badge" aria-label="{{name}} 档案证，点击翻面" aria-pressed="false" aria-describedby="pass-info">
           <span class="sleeve">
             <span class="pass-edge"></span>
             <span class="pass-face pass-front" aria-hidden="true">
@@ -480,7 +484,7 @@
               <span class="pass-sheet">
                 <span class="pass-label">
                   <img width="44" height="44" src="./media/icons/mark.svg" alt="" draggable="false">
-                  <span>PERSONAL<br>ARCHIVE</span><b>{{short}} / <span class="pass-id">01</span></b>
+                  <span>LISTENING<br>ARCHIVE</span><b>{{short}} / <span class="pass-id">01</span></b>
                 </span>
                 <span class="pass-picture">
                   <canvas class="pass-contours"></canvas>
@@ -499,7 +503,7 @@
             <span class="pass-face pass-back" aria-hidden="true">
               <span class="pass-eye"></span>
               <span class="pass-sheet">
-                <span class="pass-series"><b>FIELD NOTES</b><i></i><small>{{name}}</small></span>
+                <span class="pass-series"><b>LISTENING NOTES</b><i></i><small>{{name}}</small></span>
                 <span class="pass-world"><canvas class="pass-globe" width="740" height="740"></canvas></span>
                 <span class="pass-local"><b></b><small></small></span>
                 <span class="pass-rule"></span>
@@ -521,9 +525,10 @@
       <span class="pass-serial"><b>01</b><i></i>03</span>
       <span class="pass-grip"><i data-icon="orbit"></i>按住拖动</span>
       <nav class="profile-links" aria-label="浏览作品">
-        <a href="#projects">项目档案<i data-icon="arrow"></i></a>
-        <a href="#ideas">灵感手记<i data-icon="arrow"></i></a>
-        <a href="#gallery">影像记录<i data-icon="arrow"></i></a>
+        <a href="#projects">器材图鉴<i data-icon="arrow"></i></a>
+        <a href="#ideas">波谱工房<i data-icon="arrow"></i></a>
+        <a href="#gallery">采样图集<i data-icon="arrow"></i></a>
+        <a href="https://yuzukitsubame.com/works" target="_blank" rel="noopener noreferrer">作品目录<i data-icon="expand"></i></a>
       </nav>
     </div>
   </dialog>
@@ -619,12 +624,12 @@
         <span class="show-help"><kbd>?</kbd> 开关指南</span>
       </div>
       <aside class="credits" aria-label="出处与许可">
-        <div class="owner-line" lang="en">ROBIN / UNOFFICIAL PERSONAL SITE</div>
+        <div class="owner-line" lang="en">TSUBAME LISTENING ARCHIVE / INDEPENDENT FAN PROJECT</div>
         <div><span>源项目</span> <a href="https://github.com/Yhmx6" target="_blank" rel="noopener noreferrer">© 2026 YHMX <i data-icon="expand" aria-hidden="true"></i></a> · <a href="https://github.com/Yhmx6/YHMX" target="_blank" rel="noopener noreferrer">Field Terminal <i data-icon="expand" aria-hidden="true"></i></a></div>
-        <div><span>代码</span> <a href="https://github.com/Yhmx6/YHMX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> · <span>视觉素材及文案</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></div>
-        <p>非商业改编：字标、翻译与排版。</p>
-        <p>沿线虚构地景含 AI 辅助图像。</p>
-      </aside>
+        <div><span>代码</span> <a href="https://github.com/Yhmx6/YHMX/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> · <span>上游美术与文案</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></div>
+        <p>非商业改编：重作识别、器材与采样图版。</p>
+        <p>站点和器材为虚构示意，与本人或事务所无隶属关系。</p>
+      <a class="archive-source" href="https://yuzukitsubame.com/works" target="_blank" rel="noopener noreferrer">作品目录</a></aside>
       <button class="action" data-close>完成<i data-icon="check"></i></button>
     </div>
   </dialog>

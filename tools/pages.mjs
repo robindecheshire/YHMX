@@ -22,7 +22,7 @@ export function versionPage(html,files){
 // public profile in the initial title and metadata without changing the editable source.
 export function englishMetadata(html,siteName,description){
   const escape=value=>value.replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\x27":"&#39;"}[c]))
-  const title=escape(siteName+" \u00b7 Field Terminal"),summary=escape(description)
+  const title=escape(siteName+" \u00b7 Listening Archive"),summary=escape(description)
   return html.replace(/<title>[^<]*<\/title>/,()=>"<title>"+title+"</title>")
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g,(_,start,end)=>start+summary+end)
     .replace(/(<meta property="og:title" content=")[^"]*(">)/,(_,start,end)=>start+title+end)

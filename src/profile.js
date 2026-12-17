@@ -95,7 +95,7 @@ export function initProfile(site){
     id=index
     if(!first)arrive(id)
     dialog.dataset.edition=number(id+1)
-    const code=['SNOWLINE','COASTLINE','RED SAND'][id]
+    const code=['STUDIO','COAST','ECHO'][id]
     const title=terrains[id]
     model.src=siteImage(id)
     $('img',texture).src=siteImage(id,true)

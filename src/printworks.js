@@ -18,9 +18,9 @@ export const studies=[
   {en:'SIGNAL',zh:tr('信号采集'),note:tr('把一个周期折成圆环。调节振幅，看线圈随波形起伏。'),paper:'#ffeb00',ink:'#111214',swatch:'#111214',series:'WAVEFORM',control:tr('振幅'),start:44,format:v=>Math.round(v)+'%',draw:signal},
   {en:'RIDGE',zh:tr('山脊剖面'),note:tr('从远到近排开九十四道山脊。日轮下沉时，山影沿着纸边移动。'),paper:'#181a1d',ink:'#f3f1e9',swatch:'#ff5337',series:'ELEVATION',control:tr('日高'),start:69,format:v=>Math.round(v*.9)+'°',draw:ridge},
   {en:'IRIS',zh:tr('光圈叶片'),note:tr('九片叶片各自绕固定支点转动。光圈越小，留在孔内的风景越少。'),paper:'#eaeef0',ink:'#1444d9',swatch:'#1444d9',series:'APERTURE',control:tr('光圈'),start:25,format:v=>'ƒ/'+stops(v/100).toFixed(1),draw:iris},
-  {en:'LUNA',zh:tr('月相推演'),note:tr('拖动相位，看日照边界划过月面。再把角度带到月球臂上。'),paper:'#10202b',ink:'#d9eeed',swatch:'#ffc337',series:'LUNATION',control:tr('相位'),start:36,format:v=>Math.round(v*3.6)+'°',draw:lunation,bind:phasePlate},
-  {en:'TRAIL',zh:tr('月面车辙'),note:tr('内轮比外轮走得短。调节转角，对照两道车辙和前轮朝向。'),paper:'#f4f2e6',ink:'#15181d',swatch:'#ff542a',series:'TRACTION',control:tr('转角'),start:78,format:v=>Math.round((v-50)*.48)+'°',draw:traction,bind:treadPlate},
-  {en:'PASS',zh:tr('卫星过境'),note:tr('把站点的高程变成球面网点。沿弧线移动卫星，看太阳翼迎光的一面。'),paper:'#174fc4',ink:'#eef1e9',swatch:'#efff40',series:'OVERPASS',control:tr('过境'),start:67,format:v=>Math.round(v)+'%',draw:overpass,bind:sweepPass},
+  {en:'DECAY',zh:tr('残响衰减'),note:tr('让余响一圈圈退进纸面。'),paper:'#293949',ink:'#f1dfbc',swatch:'#e3876c',series:'DECAY / TS',control:tr('振幅'),start:36,format:v=>Math.round(v)+'%',draw:archiveTrace,bind:archiveBind},
+  {en:'STEREO',zh:tr('左右声道'),note:tr('两条波形用同一时间刻度。'),paper:'#e9ddc4',ink:'#263e48',swatch:'#bc7859',series:'STEREO / TS',control:tr('振幅'),start:78,format:v=>Math.round(v)+'%',draw:archiveTrace,bind:archiveBind},
+  {en:'ROOM',zh:tr('室内采样'),note:tr('用一组静音刻度观察模拟底噪。'),paper:'#627870',ink:'#fff0cb',swatch:'#ecb783',series:'ROOM TONE / TS',control:tr('振幅'),start:67,format:v=>Math.round(v)+'%',draw:archiveTrace,bind:archiveBind},
   {en:'DAWN',zh:tr('晨昏分界'),note:tr('同一座山印两次。将冷色山脊倒过来，在晨光和夜色之间移动分界线。'),paper:'#f8f0da',ink:'#151b2b',swatch:'#fc4d27',series:'TWILIGHT',control:tr('分界'),start:47,format:v=>Math.round(v)+'%',draw:twilight,bind:daybreak}
 ]
 import {stations} from './region.js'
@@ -53,7 +53,7 @@ function atlas(site){
   const marks='<g data-atlas-site="'+site+'">'+plate.svg+'</g>'
   const label=line('M24 569H476',2)+
     line(cross(31,253,7)+cross(469,253,7)+cross(31,509,7)+cross(469,509,7),2.25)+
-    text(25,557,'T–'+number(site+1)+'  /  '+['SNOWLINE','COAST','RED SAND'][site],11,680)+
+    text(25,557,'T–'+number(site+1)+'  /  '+['STUDIO','COAST','ECHO'][site],11,680)+
     text(475,557,steps+' LEVELS',10,650,'text-anchor="end"')+
     text(24,617,tr('地形拓印'),36,900,'class="print-zh"')+
     text(475,594,'0'+(site+1)+'  /  '+terrains[site],14,670,'text-anchor="end" class="print-zh"')+
@@ -155,3 +155,19 @@ export function press(root,n){
     if(output.textContent!==label)output.textContent=label
   }
 }
+
+function archiveTrace(site=0){
+  const gain=.54;
+  let marks='';
+  for(let k=0;k<28;k++){
+    let d='';
+    for(let x=40;x<=460;x+=4){
+      const y=150+k*13+Math.sin(x*.022+k*.21+site)*32*gain+Math.sin(x*.064+k*.08)*11*gain;
+      d+=(x===40?'M':'L')+x+' '+y.toFixed(2)+' ';
+    }
+    marks+='<path d="'+d+'" opacity="'+(.27+k*.018).toFixed(2)+'"/>';
+  }
+  return ['<circle cx="250" cy="342" r="187" fill="none" stroke="currentColor" stroke-dasharray="2 7"/>','<g data-archive-waves="" fill="none" stroke="currentColor" stroke-width="1.5">'+marks+'</g>',text(25,615,'TS / '+number(site+1)+'     SYNTHETIC SIGNAL',12,650)+text(475,615,'',20,700,'data-reading="" text-anchor="end"')];
+}
+
+function archiveBind(root){const lines=root.querySelector('[data-archive-waves]');return n=>{const amount=.54+.63*n;lines?.setAttribute('transform','translate(0 '+(342*(1-amount))+') scale(1 '+amount+')')}}

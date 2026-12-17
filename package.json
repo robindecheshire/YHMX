@@ -27,8 +27,8 @@
     "sharp": "0.35.6"
   },
   "license": "MIT",
-  "description": "An interactive portfolio along a railway, with three WebGL landscapes, eight kinetic prints and a local journal.",
-  "homepage": "https://endfield.loc.cc/",
+  "description": "An independent fictional listening archive inspired by Yuzuki Tsubame.",
+  "homepage": "https://tsubame.eu.cc/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/robindecheshire/YHMX.git"

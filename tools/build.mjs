@@ -3,6 +3,8 @@ import {build} from 'esbuild'
 import './paper.mjs'
 import {copyFile,mkdir,writeFile} from 'node:fs/promises'
 import {packageFrame} from './pack.mjs'
+import {buildArchiveArt} from './archive-art.mjs'
+await buildArchiveArt()
 await mkdir('dist',{recursive:true})
 await prepare()
 const common={bundle:true,minify:true,target:['es2021'],format:'iife',legalComments:'inline'}

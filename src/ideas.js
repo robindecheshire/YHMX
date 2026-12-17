@@ -150,7 +150,6 @@ export function initIdeas(site){
     $('.compact-note').textContent=current?study.note:tr('从{site}的高程中取三十一层等高线。倾斜纸面，看{feature}从山脊后方升起。',{site:terrains[prior],feature:[tr('穹顶'),tr('白塔'),tr('天线')][prior]})
     if(current===1)$('.compact-note').textContent=tr('{site}的合成音 {pitch}。把一个周期折成环，打开音效后调节振幅可试听。',{site:terrains[prior],pitch:notes[prior]})
     if(current===2)$('.compact-note').textContent=tr('把{site}的地形从远到近切成九十四道剖面。调节日高，看光线越过山脊。',{site:terrains[prior]})
-    if(current===6)$('.compact-note').textContent=tr('用{site}的高程排出网点。把首页那颗卫星沿弧线推向地平线，直到它转到背面。',{site:terrains[prior]})
     if(current===7)$('.compact-note').textContent=tr('把{site}的山脊用冷暖两色各印一次。移动分界线，看它们在纸上交错。',{site:terrains[prior]})
     if(current===3)$('.compact-note').textContent=tr('九片叶片收拢，{site}渐渐隐去。手动调节的光圈值会同步到三维相机。',{site:terrains[prior]})
     // 新印样可直接打开配套器材。选站与切换展品仍走原有导航。
@@ -159,7 +158,7 @@ export function initIdeas(site){
       a.href='#projects'
       a.className='study-link'
       a.dataset.item=String(current===4?4:3)
-      a.textContent=current===4?tr('看地月仪'):tr('看巡视车')
+      a.textContent=current===4?tr('立体声话筒'):tr('开盘录音机')
       a.innerHTML+=icon('expand')
       const note=$('.compact-note'),copy=document.createElement('span')
       copy.textContent=note.textContent

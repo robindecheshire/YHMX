@@ -14,7 +14,7 @@ function line(value,field,limit){
 }
 export function validate(site){
   fields(site,'根对象',['name','tagline','subtitle','bio','interests','description','projects','gallery','preferences'])
-  check(typeof site.name==='string'&&/^[A-Z]{3,5}$/.test(site.name),'name','3–5 个大写英文字母')
+  check(typeof site.name==='string'&&/^[A-Z]{3,7}$/.test(site.name),'name','3–7 个大写英文字母')
   for(const [key,n] of Object.entries({tagline:7,subtitle:30,bio:19,description:108}))line(site[key],key,n)
   check(Array.isArray(site.interests)&&site.interests.length===3,'interests','3 个短标签')
   site.interests.forEach((s,i)=>line(s,'interests['+i+']',[12,5,4][i]))

@@ -20,6 +20,7 @@ const models=['frame','tape','node','rover','orbit'].map(key=>{
 })
 // 每站保留第一件默认展品。巡视车在赤沙试车，地月仪收藏于雪线站。
 const locations=[0,1,2,2,0]
+const exhibitNames=['CAMERA','TAPE','MONITOR','DECK','STEREO']
 export function initExhibit(){
   let active=here(),studio,loading=false,failed=false,auto=!p.reduce,preferAuto=true
   const view=$('#model-view'),still=$('#model-still'),dots=$('#model-dots'),tag=$('.drag-note span')
@@ -107,7 +108,7 @@ export function initExhibit(){
   }
   function show(enter=false){
     const [name,title]=models[active]
-    $('#model-title').textContent=name
+    $('#model-title').textContent=exhibitNames[active]
     directions.update(active,title,failed)
     describe()
     if(failed||(loading&&!still.hidden)){

@@ -1,588 +1,2614 @@
 {
-  "跳到主要内容": ["Skip to content", "本文へ移動"],
-  "个人档案": ["Profile", "プロフィール"],
-  "主导航": ["Main navigation", "メインナビ"],
-  "栏目导航，点按打开转盘，拖动快速选择": ["Navigation: tap for the dial or drag to choose", "ナビ：タップでダイヤルを開き、ドラッグで選択"],
-  "栏目转盘 (T) · 拖动快速选择 (N)": ["Navigation dial (T) · Quick select (N)", "ナビダイヤル (T) · クイック選択 (N)"],
-  "导航": ["Menu", "ナビ"],
-  "首页": ["Home", "ホーム"],
-  "项目档案": ["Projects", "作品集"],
-  "项目": ["Projects", "作品"],
-  "灵感手记": ["Notes", "制作ノート"],
-  "灵感": ["Ideas", "着想"],
-  "影像记录": ["Gallery", "ギャラリー"],
-  "影像": ["Gallery", "写真"],
-  "信息终端": ["Field log", "記録端末"],
-  "终端": ["Log", "ログ"],
-  "界面工具": ["Display controls", "表示ツール"],
-  "隐藏界面": ["Hide controls", "操作パネルを隠す"],
-  "隐藏界面 (X)": ["Hide controls (X)", "操作パネルを隠す (X)"],
-  "终端设置": ["Settings", "端末設定"],
-  "终端设置与操作指南 (?)": ["Settings and controls (?)", "設定と操作ガイド (?)"],
-  "立体建筑总图。拖动观察，按 W A S D 旋转，双击或按 Home 回正": ["3D site. Drag or use W A S D to rotate. Double-click or press Home to reset.", "立体模型。ドラッグまたは W A S D で回転。ダブルクリックか Home で元に戻ります。"],
-  "雪线观测站白模": ["Snowline station model", "雪線観測所の白模型"],
-  "地形旋转角度": ["Terrain rotation", "地形の回転角"],
-  "全线站点": ["All stations", "全駅"],
-  "全线地形": ["Map", "全域地図"],
-  "剖面制图 (V)": ["Cross section (V)", "断面図 (V)"],
-  "剖面制图": ["Section", "断面図"],
-  "航测俯视": ["Overhead view", "真上から見る"],
-  "切换航测俯视 (O)": ["Switch to overhead (O)", "真上から見る (O)"],
-  "俯视": ["Top", "俯瞰"],
-  "层间距": ["Layer gap", "層間隔"],
-  "剖层间距": ["Distance between layers", "地層の間隔"],
-  "横拖旋转 · 竖拖分层": ["Drag across to rotate · Drag up or down for spacing", "横にドラッグで回転・縦にドラッグで間隔調整"],
-  "全线地形 (G)": ["Route map (G)", "全域地図 (G)"],
-  "拖动切换站点": ["Drag to switch stations", "ドラッグで駅を切り替え"],
-  "雪线观测站": ["Snowline", "雪線観測所"],
-  "沿线站点": ["Stations", "沿線の駅"],
-  "模型工具": ["Model", "模型操作"],
-  "地形回正": ["Reset terrain", "地形をリセット"],
-  "回正": ["Reset", "戻す"],
-  "模型视图": ["Model views", "模型の表示"],
-  "白模视图": ["Clay model view", "白模型を表示"],
-  "白模": ["Clay", "白模型"],
-  "线稿视图": ["Line drawing", "線画表示"],
-  "线稿视图 (L)": ["Line drawing (L)", "線画表示 (L)"],
-  "线稿": ["Lines", "線画"],
-  "放大查看建筑 (+)": ["Zoom in on the building (+)", "建物を拡大 (+)"],
-  "近观": ["Zoom", "拡大"],
-  "拆分地层": ["Separate terrain layers", "地層を分ける"],
-  "拆分地层 (C)": ["Separate terrain layers (C)", "地層を分ける (C)"],
-  "分层": ["Layers", "分層"],
-  "拖动旋转": ["Drag to rotate", "ドラッグで回転"],
-  "建筑回正": ["Reset building", "建物をリセット"],
-  "沿线底片": ["Route negatives", "沿線のネガ"],
-  "三维模型。拖动或按 W、A、S、D 旋转。滚轮、双指或加减键缩放。按住 Shift 拖动平移。双击复位。": ["Drag or use W A S D to rotate. Zoom with the wheel, pinch or +/−. Shift-drag to pan. Double-click to reset.", "ドラッグまたは W A S D で回転。ホイール、ピンチ、＋/− で拡大縮小。Shift を押しながらドラッグで移動。ダブルクリックでリセット。"],
-  "光学记录仪预览": ["Camera preview", "カメラのプレビュー"],
-  "零件检视": ["Inspect parts", "部品を見る"],
-  "拆解行程": ["Spacing", "展開幅"],
-  "零件拆解行程": ["Part spacing", "部品の間隔"],
-  "恢复演示值": ["Restore demo value", "初期値に戻す"],
-  "还原比例 (0)": ["Reset zoom (0)", "倍率を戻す (0)"],
-  "还原显示比例": ["Reset zoom", "倍率を戻す"],
-  "演示模型": ["Model", "展示模型"],
-  "在全线地形上查看": ["Show on the map", "全域地図で見る"],
-  "分解零件 (C)": ["Explode model (C)", "部品を分解 (C)"],
-  "分解零件": ["Explode", "分解"],
-  "视角工具": ["Views", "視点操作"],
-  "选择标准视角 (V)": ["Choose a standard view (V)", "標準視点を選択 (V)"],
-  "选择标准视角": ["Choose a standard view", "標準視点を選択"],
-  "六面图": ["Six views", "六面図"],
-  "暂停自转": ["Pause spin", "回転停止"],
-  "点云显示 (L)": ["Point cloud (L)", "点群表示 (L)"],
-  "点云": ["Points", "点群"],
-  "重置视角": ["Reset view", "視点を戻す"],
-  "重置视角 (R)": ["Reset view (R)", "視点を戻す (R)"],
-  "复位": ["Reset", "リセット"],
-  "恢复原图": ["Original", "元の画像"],
-  "恢复原版": ["Restore", "元に戻す"],
-  "查看海报 (X)": ["Open poster (X)", "ポスターを開く (X)"],
-  "查看海报": ["View print", "拡大表示"],
-  "印刷工具": ["Print tools", "印刷設定"],
-  "拆分印版 (C)": ["Split plates (C)", "版を分ける (C)"],
-  "拆分印版": ["Split plates", "分版"],
-  "单独查看印版": ["Isolate a plate", "版を個別に表示"],
-  "底纸 (1)": ["Paper (1)", "用紙 (1)"],
-  "底纸": ["Paper", "用紙"],
-  "图形 (2)": ["Art (2)", "図版 (2)"],
-  "图形": ["Art", "図版"],
-  "字版 (3)": ["Type (3)", "文字版 (3)"],
-  "字版": ["Type", "文字版"],
-  "合版": ["Merge", "合成"],
-  "海报页码": ["Poster number", "ポスター番号"],
-  "选择海报": ["Choose a poster", "ポスターを選択"],
-  "剪影占比": ["Silhouette coverage", "シルエットの割合"],
-  "左右拖动，双击切换全幅": ["Drag sideways. Double-click for full frame.", "左右にドラッグ。ダブルクリックで全面表示。"],
-  "AI 生成的虚构地景": ["AI-generated fictional landscape", "AI で制作した架空の風景"],
-  "虚构地景": ["AI scene", "架空の風景"],
-  "取景工具": ["Camera", "撮影設定"],
-  "底片效果": ["Film effects", "フィルム効果"],
-  "原片 (L)": ["Photo (L)", "写真 (L)"],
-  "原片": ["Photo", "写真"],
-  "多层景深 (L)": ["Layered depth (L)", "多層の奥行き (L)"],
-  "景深": ["Depth", "奥行き"],
-  "拖动对照剪影 (C)": ["Drag to compare silhouettes (C)", "ドラッグで影絵と比較 (C)"],
-  "对照": ["Compare", "比較"],
-  "全幅剪影": ["Full silhouette", "影絵を全面表示"],
-  "剪影": ["Silhouette", "影絵"],
-  "查看海岸原画": ["View the original coastal illustration", "海岸の原画を見る"],
-  "查看 2.1 原画 (B)": ["Show 2.1 artwork (B)", "2.1 原画を表示 (B)"],
-  "原画": ["Art", "原画"],
-  "拆分底片": ["Split negative", "ネガを分解"],
-  "拆分底片 (V)": ["Split negative (V)", "ネガを分解 (V)"],
-  "拆片": ["Layers", "分解"],
-  "构图网格": ["Composition grid", "構図グリッド"],
-  "构图网格 (G)": ["Composition grid (G)", "構図グリッド (G)"],
-  "网格": ["Grid", "格子"],
-  "重置取景": ["Reset framing", "構図を戻す"],
-  "重置取景 (R)": ["Reset framing (R)", "構図を戻す (R)"],
-  "缩小": ["Zoom out", "縮小"],
-  "取景倍率": ["Zoom level", "撮影倍率"],
-  "放大": ["Zoom in", "拡大"],
-  "切换站点": ["Change station", "駅を切り替え"],
-  "拍下取景": ["Take photo", "撮影"],
-  "拍下取景 (S)": ["Take photo (S)", "撮影 (S)"],
-  "记录仪试打，不写入随记": ["Test print. Nothing is saved to the log.", "記録計の試し打ち。ログには保存されません。"],
-  "试打纸带，不写入随记": ["Test the paper tape without saving a note", "テープに試し打ち（ログには保存されません）"],
-  "试打": ["Test", "試し打ち"],
-  "公开随记": ["Public notes", "公開ログ"],
-  "搜索记录": ["Search entries", "ログを検索"],
-  "搜索": ["Search", "検索"],
-  "搜索内容或日期": ["Search by text or date", "本文または日付で検索"],
-  "筛选记录": ["Filter entries", "ログを絞り込む"],
-  "全部": ["All", "すべて"],
-  "想法": ["Ideas", "アイデア"],
-  "吐槽": ["Rants", "ひとこと"],
-  "更早的记录": ["Older entries", "以前の記録"],
-  "恢复界面": ["Show controls", "操作パネルを表示"],
-  "拖动黄面移线，拖动山体旋转，双击回正。按左右键旋转，上下键移动剖线": ["Drag the yellow plane to move the cut and the terrain to rotate. Double-click to reset. Left/right rotate; up/down move the cut.", "黄色の面で切断位置を移動。地形をドラッグして回転。ダブルクリックで初期化。左右キーで回転、上下キーで位置調整。"],
-  "选择取样地点": ["Choose a sampling site", "採取地点を選択"],
-  "海岸环线": ["Coast Loop", "海岸環状線"],
-  "赤沙阵列": ["Red Sands", "赤砂アレイ"],
-  "关闭剖面制图": ["Close cross section", "断面図を閉じる"],
-  "剖线位置": ["Cut position", "切断位置"],
-  "远端": ["Far", "奥"],
-  "近端": ["Near", "手前"],
-  "观察方向": ["Viewing angle", "視点"],
-  "轴测": ["Axon", "軸測"],
-  "平视": ["Level", "水平"],
-  "拖动山体旋转　·　拖动黄面移线": ["Drag terrain to turn · Drag the yellow plane to cut", "山をドラッグで回転・黄色の面で位置調整"],
-  "将剖线印入灵感手记的山脊海报": ["Print the cut on the Ridge poster in Field notes", "制作ノートの稜線ポスターに断面を印刷"],
-  "印成海报": ["Make print", "印刷する"],
-  "标准视图": ["Standard views", "標準視点"],
-  "关闭视角选择": ["Close views", "視点選択を閉じる"],
-  "选择观察方向": ["Select a view", "視点を選択"],
-  "点按图纸切换视角": ["Tap a drawing to change the view", "図面をタップして視点を切り替え"],
-  "栏目导航": ["Navigation", "ナビゲーション"],
-  "浅色导航": ["Light mode", "ライトモード"],
-  "切换到浅色导航": ["Use light navigation", "ライトモードに切り替え"],
-  "关闭栏目导航": ["Close navigation", "ナビを閉じる"],
-  "返回首页": ["Go home", "ホームへ"],
-  "拖动转盘切换": ["Drag to choose", "回して選択"],
-  "点按中心进入": ["Tap the centre to open", "中央をタップで開く"],
-  "选择": ["Select", "選択"],
-  "确认": ["Open", "決定"],
-  "返回": ["Back", "戻る"],
-  "关闭个人档案": ["Close profile", "プロフィールを閉じる"],
-  "上一张证件图样": ["Previous pass", "前の絵柄"],
-  "翻到背面": ["Reverse", "裏面へ"],
-  "下一张证件图样": ["Next pass", "次の絵柄"],
-  "按住拖动": ["Drag pass", "押して移動"],
-  "浏览作品": ["Browse work", "作品を見る"],
-  "空间底片": ["Film layers", "立体ネガ"],
-  "关闭空间底片": ["Close film layers", "立体ネガを閉じる"],
-  "彩色": ["Colour", "カラー"],
-  "拖动旋转图层，滚轮调节间距，按数字一至四查看各层": ["Drag to rotate, scroll to adjust spacing. Press 1–4 to isolate a layer.", "ドラッグで回転、ホイールで間隔調整。1〜4 で各層を表示。"],
-  "单独查看图层": ["Isolate layer", "層を個別に表示"],
-  "远景": ["Backdrop", "遠景"],
-  "标绘": ["Marks", "図記号"],
-  "设施": ["Site", "施設"],
-  "近景": ["Foreground", "近景"],
-  "底片层间距": ["Film spacing", "ネガの間隔"],
-  "合片": ["Merge", "合成"],
-  "即时成像": ["Instant print", "インスタント写真"],
-  "关闭相纸": ["Close print", "写真を閉じる"],
-  "相纸预览": ["Print preview", "プリントのプレビュー"],
-  "正在显影": ["Developing…", "現像中"],
-  "保存画面": ["Save image", "画像を保存"],
-  "保存相纸": ["Save print", "写真を保存"],
-  "关闭设置": ["Close settings", "設定を閉じる"],
-  "操作指南": ["Controls", "操作ガイド"],
-  "选择操作方式": ["Choose input method", "操作方法を選ぶ"],
-  "按键": ["Keys", "キー"],
-  "触控": ["Touch", "タッチ"],
-  "选择指南章节": ["Choose a guide chapter", "ガイドの章を選ぶ"],
-  "通用": ["General", "共通"],
-  "返回设置": ["Settings", "設定に戻る"],
-  "界面音效": ["Sound effects", "操作音"],
-  "减少动态效果": ["Reduce motion", "動きを減らす"],
-  "鼠标视差": ["Mouse parallax", "視差効果"],
-  "切换全屏": ["Toggle fullscreen", "全画面表示を切り替え"],
-  "切换全屏 (F)": ["Toggle fullscreen (F)", "全画面表示を切り替え (F)"],
-  "进入全屏": ["Fullscreen", "全画面表示"],
-  "开关指南": ["Guide", "ガイド"],
-  "完成": ["Done", "完了"],
-  "灵感海报大图": ["Poster detail", "ポスターの拡大表示"],
-  "校样镜 (Z)": ["Loupe (Z)", "ルーペ (Z)"],
-  "校样镜": ["Loupe", "ルーペ"],
-  "保存 2000 × 2800 PNG": ["Save 2000 × 2800 PNG", "2000 × 2800 PNG を保存"],
-  "保存图样": ["Save print", "画像を保存"],
-  "关闭大图": ["Close detail", "拡大表示を閉じる"],
-  "上一幅": ["Previous print", "前の作品"],
-  "下一幅": ["Next print", "次の作品"],
-  "请开启 JavaScript 以使用交互终端。": ["Enable JavaScript to use the terminal.", "ご利用には JavaScript を有効にしてください。"],
-  "个人作品集": ["Portfolio", "作品集"],
-  "写代码，记灵感，用照片留住片刻。": ["Code, ideas and moments on film.", "コードと着想、写真に残すひととき。"],
-  "交互设计": ["Design", "操作設計"],
-  "摄影": ["Photo", "写真"],
-  "沿雪线、海湾与台地，浏览项目、手记、影像和随记。": ["Explore projects, prints, images and notes along a railway through snowy peaks, a bay and a plateau.", "雪山から海辺、高原へ。沿線の作品、制作ノート、写真と記録を巡ります。"],
-  "光学记录仪": ["Camera", "カメラ"],
-  "转动镜头，看反光滑过前片。拆开镜组，能看清藏在镀膜玻璃下的光圈。": ["Turn the lens and watch the reflection glide over the glass. Separate the lenses to reveal the iris.", "レンズを回すと表面を光が滑ります。鏡筒を分解してガラスの奥の絞りを見てみよう。"],
-  "数据磁带": ["Data tape", "データテープ"],
-  "两只卷盘收在半透明外壳里。转到侧面，可以沿着导轮找到磁带走过的路径。": ["Two reels sit inside a translucent case. Turn it sideways to follow the tape around the guides.", "半透明のケースにリールが二つ。横から見ると、ガイドを巡るテープの道筋をたどれます。"],
-  "便携终端": ["Receiver", "携帯端末"],
-  "拾音孔藏在天线和音量旋钮之间。翻到背面，黄色卡扣下是可拆卸的电池。": ["Look between the antenna and volume dial for two microphone ports. A yellow latch secures the battery on the back.", "アンテナと音量つまみの間に二つの集音口。背面の黄色い留め具を外すと電池が取り出せます。"],
-  "月面巡视车": ["Lunar rover", "月面探査車"],
-  "四个金属网轮托起车身。拖动转角尺，让前轮一起转弯，再点「月面车辙」看内外轮走过的弧线。": ["Steer the mesh wheels. Open Tracks to compare the arcs traced by the inner and outer wheels.", "金網の前輪を動かし、「月面の轍」で内輪と外輪が描く弧を比べてみよう。"],
-  "机械地月仪": ["Orrery", "地球・月儀"],
-  "转动月球臂，小齿轮反向转过两倍的角度。点「月相推演」看这个位置的月面有多亮。": ["Turn the lunar arm. The pinion turns twice as far in reverse. Open Phases to see the moonlight at this angle.", "月のアームを動かすと小歯車が逆向きに倍回ります。「月の満ち欠け」で月の明るさを確認できます。"],
-  "晨光越过雪峰，照亮银色圆顶和中继塔。一列两节编组的黄白列车正驶入防雪廊。": ["Morning light catches a silver dome and a relay tower. A yellow-and-white train slips into the snow shed.", "朝日が銀色のドームと中継塔を照らし、黄と白の二両編成が雪よけの覆道に入っていく。"],
-  "晴空下，黄白列车跨过蓝色海湾，沿着弯曲的高架驶向山腰上的白塔。": ["Under a clear sky, a yellow-and-white train crosses a blue bay on a curved viaduct towards a white tower.", "青空の下、黄と白の列車が湾をまたぐ高架橋を走り、山腹に立つ白い塔へ向かう。"],
-  "暮色中，高原上的五座天线朝向同一片天空，主盘旁有机房和两根通信桅杆。": ["Five dishes face the same dusk sky. An equipment room and two masts stand beside the largest dish.", "夕暮れの高原で五基のアンテナが同じ空を向く。主アンテナのそばには機械室と二本の通信柱。"],
-  "前": ["Front", "正面"],
-  "右": ["Right", "右側"],
-  "后": ["Rear", "背面"],
-  "左": ["Left", "左側"],
-  "顶": ["Top", "上面"],
-  "底": ["Base", "底面"],
-  "横滑画面翻到相机正面，看看镜片下的光圈。也能从六面图直接选方向。": ["Swipe to the front to see the iris under the lens. Or choose a side in Six views.", "正面にスワイプしてレンズの絞りを確認。六面図からも選べます。"],
-  "从前面看，镀膜后的九片叶片围出通光孔。左边是握柄和机身挂带。": ["Nine blades form the aperture behind the coated glass. The grip and strap are on the left.", "コーティングガラスの奥には九枚の絞り羽根。左にはグリップとストラップがあります。"],
-  "镜筒朝左伸出。靠近挂耳下方的长方形盖板，标着 I/O。": ["The lens extends to the left. The rectangular cover below the lug is marked I/O.", "左に伸びる鏡筒。ストラップ金具の下には I/O と書かれた長方形のカバー。"],
-  "画框对准雪线的圆顶。六间防雪廊从山脚接到右侧的升降井。": ["The viewfinder frames the dome at Snowline. Six snow sheds lead to the lift on the right.", "ファインダーの中は雪線のドーム。六区画の覆道が右の昇降路へ続きます。"],
-  "挂带穿过左边的金属环，背部略微凸出的是取景窗。": ["The strap passes through the metal ring on the left. The small bump is the viewfinder.", "左の金属環にストラップが通り、背面にはファインダーが少し突き出しています。"],
-  "两只滚花转盘之间是热靴。靠近后沿的两排触点藏在滑槽里。": ["The hot shoe sits between the two dials. Two rows of contacts hide in the rear groove.", "二つのダイヤルの間にホットシュー。後ろの溝には二列の接点が隠れています。"],
-  "从底部看，长方形仓盖与圆形接口分居两侧。镜筒向前突出。": ["A rectangular cover faces a round socket. The lens barrel projects forwards.", "長方形の蓋と丸い端子が両側にあり、鏡筒は前方に突き出します。"],
-  "横滑翻图，看看透明壳里的磁带绕过了哪些导轮。也可以直接打开六面图。": ["Swipe or open Six views to trace the tape through the clear shell.", "スワイプか六面図で、透明なケースの中のテープの道筋をたどれます。"],
-  "A 面朝上，左边带盘更满。两侧导轮让带基平直地贴着下沿经过。": ["Side A: the left reel is fuller. Guides keep the tape straight along the bottom edge.", "A 面では左のリールに多く巻かれ、下端のテープを左右のガイドが支えています。"],
-  "侧面有两条合缝。中间是深色框架，两面各压一块透明盖板。": ["Two seams run along the side. Clear covers sandwich the dark frame.", "側面には二本の継ぎ目。黒いフレームを透明カバーが挟みます。"],
-  "B 面朝上，较满的带盘来到右侧。可以对照轴孔和下沿的导轮。": ["Side B: the fuller reel is on the right. Compare the hubs and lower guides.", "B 面では右のリールが大きくなります。軸穴と下のガイドを比べてみよう。"],
-  "从左边看，侧边的定位块嵌在中框上。盖板外侧略微凸起的是轴圈。": ["The locator sits in the middle frame. The ring projects slightly from the cover.", "位置決め部品は中枠に、軸のリングはカバーの外側に見えます。"],
-  "顶面两端各有一块凸起的卡舌，夹在盖板与中框之间。": ["A tab at either end sits between the cover and frame.", "上面の両端で、カバーと中枠に爪が挟まれています。"],
-  "两边的角码保护导轮。中间留出一段带基，铜簧从背后托住压带垫。": ["Corners protect the guides. In the middle, a brass spring backs the pressure pad.", "両端の金具がガイドを守り、中央の銅ばねがパッドを支えます。"],
-  "横滑翻看终端的六个面，或者打开六面图，在顶视图里找一找两个拾音口。": ["Swipe around the receiver. Open Six views and look for the twin microphones on top.", "スワイプで端末の各面を確認。六面図の上面で二つの集音口を探そう。"],
-  "液晶屏下方是信号锁定键。看右下角的小孔阵列，扬声器藏在里面。": ["The signal lock is below the LCD. Speaker holes sit at the lower right.", "液晶画面の下に信号ロックキー。右下の小さな穴の奥にスピーカーがあります。"],
-  "连接开关在防滑条上方。右侧凸出机身的是电池外壳。": ["The switch is above the grip. The battery housing extends to the right.", "滑り止めの上にスイッチ。右に突き出しているのは電池ケースです。"],
-  "电池上方标着解锁方向。顺着边缘可以看到扣位和两排防滑纹。": ["An arrow shows how to unlock the battery. Look for the latch and two rows of ridges.", "電池の上に解除方向が示され、縁には留め具と二列の滑り止めがあります。"],
-  "锁定开关位于侧面上方，下方的挂绳从金属扣眼穿出。": ["The lock sits high on the side. A strap emerges through the eyelet below.", "側面の上にロック、下には金属の穴を通したストラップが見えます。"],
-  "天线和音量旋钮之间有两枚独立的拾音口，分别接入左右声道。": ["Between the antenna and the volume knob are separate left and right microphone ports.", "アンテナと音量つまみの間に左右独立の集音口があります。"],
-  "金属底托沿着机身的圆角收边。正面是扬声器，背后是可拆卸电池。": ["A metal rim follows the corners. The speaker is at the front and the battery at the rear.", "金属の縁が本体の丸みに沿い、前にスピーカー、後ろに電池があります。"],
-  "四个金属网轮支着仪器舱。点按或横滑浏览六个面，看看双目镜头和太阳翼。": ["Four mesh wheels hold the cabin. Swipe to find the stereo cameras and solar panels.", "四つの金網車輪が本体を支えます。スワイプして二眼カメラと太陽電池パネルを探そう。"],
-  "正面看到两组相机。高处是观测桅杆，前梁的两个小镜头朝向路面。": ["The upper cameras survey the horizon. Two lower lenses point towards the ground.", "上には観測用マストのカメラ。前の梁には路面を捉える二つのレンズ。"],
-  "右侧的前后轮通过连杆接入白色舱板下方，侧壁两处包有隔热层。": ["Two links join the right wheels to the white side panel. Insulation covers two sections.", "右の二輪はリンクで白い側板につながり、側面の二か所に断熱材があります。"],
-  "车尾贴着条码，细桅杆与弯曲的通信盘朝两个方向伸出。": ["A barcode marks the rear. A slim mast and a dish extend in different directions.", "車体後部にバーコード。細いマストと通信アンテナは別々の方向に伸びています。"],
-  "左侧轮毂正对视线。看交错的轮辐和压着网胎的两圈金属轮缘。": ["The left hub shows crossed spokes and two rims holding the mesh tyre.", "左のハブには交差するスポークと金網タイヤを押さえる二重のリムが見えます。"],
-  "两片太阳翼在舱顶展开，电池片按六行七列组合。": ["Two solar panels span the roof, each with six rows of seven cells.", "屋根の二枚の太陽電池パネルには、それぞれ縦六列、横七列のセルが並びます。"],
-  "底梁架在四轮之间，转向节上伸出的两对拉杆连到车架。": ["The lower beam spans all four wheels. Two pairs of steering rods join the chassis.", "四輪の間に底梁が渡り、二対の操舵ロッドが車体につながります。"],
-  "内圈托住地球，月球沿最外侧刻度行走。六面图可以从上方看轮系。": ["The inner ring cradles Earth. The Moon follows the outer scale. Use the top view to see the gears.", "内輪に地球、外周の目盛りに沿って月が動きます。上面からは歯車が見えます。"],
-  "正面能看到地轴的倾角和金色子午圈。下方的小字标识仪器编号。": ["The tilted axis and golden meridian are visible. The instrument number is below.", "地軸の傾きと金色の子午環が見えます。下の小さな文字は機器番号です。"],
-  "右侧露出驱动旋钮、小轮和表圈下的间隙。": ["The right side reveals the drive knob, the pinion and a gap under the bezel.", "右側には駆動つまみ、小歯車、外枠の下の隙間が見えます。"],
-  "背面的金属背圈和支座分别从上、下两端支承地轴。": ["A metal ring and bracket hold the axis at either end.", "背面の金属環と支柱が上下から地軸を支えます。"],
-  "左视图里月球的支柱正好落在长臂上，与短臂的配重相对。": ["The Moon sits on the long arm, opposite the counterweight on the short arm.", "長いアームに載る月の向かい側には短いアームの重りがあります。"],
-  "从顶面看，大齿轮与小齿轮在刻度盘内侧啮合，月球臂指向其中一格。": ["Seen from above, the gears mesh inside the dial and the lunar arm points to a tick.", "上から見ると大小の歯車がかみ合い、月のアームが目盛りを指します。"],
-  "底板上一共四只减振脚，边缘是两圈材质不同的金属边。": ["Four rubber feet cushion the base, edged with two different metal rings.", "底板には四つの防振脚。縁には素材が異なる金属リングが二重に並びます。"],
-  "静态预览": ["Still preview", "静止画"],
-  "视图": [" view", "図"],
-  "。点按或横滑翻图，也可按 A 或 D。": [". Tap, swipe or press A or D.", "。タップ、スワイプ、または A・D キーで切り替え。"],
-  "退出全屏": ["Exit fullscreen", "全画面を終了"],
-  "浏览器没有允许全屏显示": ["Your browser blocked fullscreen mode.", "ブラウザが全画面表示を許可しませんでした。"],
-  " 个人终端": [" Field Terminal", " フィールド端末"],
-  "地形分层静态预览": ["Terrain layers, still preview", "地層のプレビュー"],
-  "地形分层，横拖旋转，竖拖调整层间距": ["Drag sideways to rotate the layers and vertically to adjust their spacing.", "横にドラッグで回転、縦にドラッグで地層の間隔を調整。"],
-  "返回完整建筑": ["Show the whole building", "建物全体に戻る"],
-  "全景": ["Wide", "全景"],
-  "返回全景 (0)": ["Back to wide view (0)", "全景に戻る (0)"],
-  "拖动平移": ["Drag to pan", "ドラッグで移動"],
-  "竖拖分层": ["Drag for gaps", "縦にドラッグで分層"],
-  "地形切片，横向拖动旋转，竖向拖动改变层间距。按 A、D 旋转，W、S 调节间距，Home 回正": ["Drag sideways or press A/D to turn. Drag vertically or press W/S to change spacing. Home resets.", "横にドラッグまたは A・D で回転。縦にドラッグまたは W・S で間隔調整。Home でリセット。"],
-  "建筑静态预览": ["Static site preview", "建物の静止画"],
-  "立体建筑总图，按 W A S D 转向": ["3D site. W A S D to turn", "立体模型。W A S D で回転"],
-  "。双指或加减键变焦，按住 Shift 滚轮缩放。放大后拖动平移，按 0 返回全景。": [". Pinch or use +/− to zoom, or Shift-scroll. Drag to pan. Press 0 to zoom out.", "。ピンチ、＋/−、または Shift とホイールで拡大縮小。ドラッグで移動。0 で全景へ。"],
-  "近观，拖动平移，按零返回全景": ["Close-up. Drag to pan, 0 to zoom out.", "拡大中。ドラッグで移動、0 で全景に戻ります。"],
-  "返回全景": ["Return to wide view", "全景に戻る"],
-  "退出": ["Exit ", "終了："],
-  "检视": ["Inspect ", "部品："],
-  "前轮转角": ["Steering", "操舵角"],
-  "月面车辙": ["Tracks", "月面の轍"],
-  "月球臂方位": ["Moon arm", "月の傾き"],
-  "月相推演": ["Phases", "月相"],
-  "已展开": ["Expanded", "展開済み"],
-  "把当前角度带到「": ["Use this angle on the “", "この角度を「"],
-  "」海报": ["” poster", "」に反映"],
-  "斜视": ["Tilt", "斜視"],
-  "返回斜视 (O)": ["Return to oblique view (O)", "斜め視点に戻る (O)"],
-  "地形斜视": ["Oblique view", "斜め視点"],
-  " 度": [" degrees", " 度"],
-  "进入站点": ["Open", "駅へ"],
-  "进入": ["Open ", "移動："],
-  "全线地形，拖动旋转，点击站标选择，再次点击进入": ["Route map. Drag to rotate. Tap a station to select, then tap again to enter.", "全域地図。ドラッグで回転。駅をタップで選択し、もう一度タップで移動。"],
-  "建筑视图": [" model", "の模型"],
-  "收起导航": ["Collapse menu", "ナビを閉じる"],
-  "握柄": ["Grip", "グリップ"],
-  "从内向外是固定板、带纹橡胶、黄条和锁片。缩短行程，看螺钉怎样穿过锁片。": ["Plate, rubber, yellow trim and latch. Reduce the gap to see the screws pass through the latch.", "固定板、ゴム、黄色の帯、留め板の順です。間隔を縮めてねじの通り道を見てみよう。"],
-  "顶盖": ["Top", "上蓋"],
-  "分开底板、接点排、外壳与机顶热靴。两枚旋钮的滚花环和顶片各有一层。": ["Separate the plate, contacts, case and hot shoe. Both dials split into a textured ring and cap.", "底板、接点、外装、ホットシューを分解。二つのつまみもリングと天板に分かれます。"],
-  "前镜组": ["Lens", "レンズ"],
-  "沿光轴看三片镀膜玻璃、九片光圈叶片和前压圈。光圈值与「光圈叶片」海报联动。": ["Look through three lenses at the nine blades and retaining ring. Aperture links to the Iris print.", "三枚のレンズの先に九枚の絞り羽根と押さえ環。絞り値は「絞り羽根」と連動します。"],
-  "卷盘": ["Reels", "リール"],
-  "两盘的卷径不同。沿轴拉出轮芯、止推圈和支承片，就能看见轴孔内壁。": ["The reels have different diameters. Pull the hubs and washers apart to see inside the bore.", "巻き径が異なる二つのリール。軸に沿ってハブと座金を外すと軸穴が見えます。"],
-  "前壳": ["Shell", "前面カバー"],
-  "透明面板与防刮圈分离。继续拉开，可以看见读数窗、上标贴与四颗角螺钉。": ["Pull off the clear cover and guard rings to reveal the window, label and four corner screws.", "透明なカバーと保護リングを外すと窓、ラベル、四隅のねじが見えます。"],
-  "导轮": ["Guide", "ガイド"],
-  "从侧面看滚筒、轴心、垫圈和黄色轴帽。合拢时，磁带沿着导轮贴住下沿压带垫。": ["A yellow cap holds each roller. When assembled, the guides feed the tape past the pressure pad.", "黄色のキャップがローラーを固定。組み立てるとテープがガイドに沿ってパッドを通ります。"],
-  "调节旋钮": ["Dial", "つまみ"],
-  "滚花筒、压环、刻度指针沿同一根轴升起。另一侧天线和端盖之间留有绝缘圈。": ["The barrel, ring and pointer lift along one axis. An insulator separates the antenna and cap.", "筒と押さえ環、指針は一つの軸に沿って上昇。反対側にはアンテナの絶縁環があります。"],
-  "显示屏": ["Screen", "表示部"],
-  "拉开保护玻璃和液晶板，看后面的驱动板与接点。屏幕读数与「信号采集」联动。": ["Lift the glass and LCD to see the board and contacts. The reading follows the Signal print.", "ガラスと液晶の奥に回路基板と接点があります。表示は「信号採取」と連動します。"],
-  "电源模块": ["Power", "電源"],
-  "分离背盖和导轨。电池内侧的七块触点与机背的弹片一一对齐。": ["Slide off the cover and rails. Seven battery contacts line up with springs on the back.", "カバーとレールを外すと電池の七つの接点と背面のばねが対応します。"],
-  "前轮": ["Wheel", "前輪"],
-  "交叉轮辐连着网胎和轴套。展开前轮，沿轴找出止推环、轮毂和黄色轴帽。": ["Crossed spokes connect the mesh tyre to the axle. Follow the shaft to the hub and yellow cap.", "交差するスポークが金網タイヤと軸をつなぎます。軸に沿ってハブと黄色のキャップを探そう。"],
-  "桅杆": ["Mast", "マスト"],
-  "仪器桅杆从导套伸出，双目镜座分开。两枚镜片和压圈都沿光轴向前。": ["The mast rises from its sleeve. The twin lenses and retaining rings slide forwards.", "マストが筒から伸び、左右のレンズと押さえ環が前へ滑ります。"],
-  "太阳翼": ["Panel", "太陽電池"],
-  "两片翼绕中央铰点展开。每片有四十二块电池，底架、反光背板和压条各走一层。": ["Each hinged wing holds 42 cells. Separate the base, reflective back and rails.", "中央から開くパネルには各 42 枚のセル。架台、反射板、押さえが分離します。"],
-  "传动轮系": ["Drive", "歯車列"],
-  "四十齿主轮与二十齿小轮逆向旋转。拆下轴帽和压圈，看看轮与轴套怎样定位。": ["The 40-tooth gear and its 20-tooth pinion turn in opposite directions. Remove the cap to see the axle.", "歯数 40 と 20 の歯車は逆方向に回転。キャップを外して軸の位置を確認できます。"],
-  "地轴": ["Axis", "地軸"],
-  "两端的轴帽沿地轴分开，黄铜子午圈留在底座上。球面画的是简化的陆海轮廓。": ["The caps slide apart along the axis. The brass meridian stays on the base beneath the globe.", "地軸に沿って両端のキャップが分離。真鍮の子午環は地球儀の台に残ります。"],
-  "月球臂": ["Arm", "月の腕"],
-  "长臂托着月球，短臂下是配重。沿支柱分开球座、月球和顶针，合拢后与「月相推演」联动。": ["The long arm carries the Moon; the short arm holds a weight. Once joined, the arm follows Phases.", "長い腕が月を、短い腕が重りを支えます。組み立てると「月相」と連動します。"],
-  "雪线": ["Snow", "雪線"],
-  "海岸": ["Coast", "海岸"],
-  "赤沙": ["Sands", "赤砂"],
-  "相机背屏，最近在": ["Rear screen. Last frame at ", "カメラ背面。直近の撮影地："],
-  "的取景": ["", "で撮影"],
-  "相机正面": ["Camera front", "カメラ正面"],
-  "点按或横滑翻图": ["Tap or swipe", "タップかスワイプ"],
-  "正在准备三维视图": ["Loading 3D", "3D を準備中"],
-  "再次点按标签返回": ["Tap again to return", "再タップで戻る"],
-  "点按标签查看零件": ["Tap a label", "ラベルで部品表示"],
-  "，在新标签页打开项目": [", opens in a new tab", "、新しいタブで開く"],
-  "的合成信号，振幅 ": [" signal, level ", "の合成信号、振幅 "],
-  "%。到手记的「信号采集」可以重新取样。": ["%. Resample it with the Signal print.", "%。「信号採取」で再びサンプリングできます。"],
-  "检视 · ": ["Part · ", "部品 · "],
-  "返回部件总览": ["Back to all parts", "全体に戻る"],
-  "合拢零件": ["Assemble", "組立"],
-  "合拢": ["Assemble", "組み立て"],
-  "分解": ["Explode", "分解"],
-  "零件 (C)": [" parts (C)", " (C)"],
-  "开启自转": ["Spin", "自動回転"],
-  "的静态预览": [" preview", "のプレビュー"],
-  "模型静态预览": ["Model preview", "模型プレビュー"],
-  "模型分解。可点按图签或按数字 1、2、3 选择零件。": ["Model exploded. Tap a label or press 1, 2 or 3 to inspect a part.", "分解しました。ラベルまたは 1、2、3 で部品を確認。"],
-  "模型合拢": ["Model assembled", "組立完了"],
-  "未生成图片": ["Image unavailable", "画像がありません"],
-  "，取景倍率 ": [", zoom ", "、撮影倍率 "],
-  "此窗口无法导出图片，请用离线单页或本地预览打开。": ["Unable to export here. Try the offline page or local preview.", "この画面では保存できません。オフライン版またはローカルプレビューをご利用ください。"],
-  "剪影 ": ["Silhouette ", "影絵 "],
-  "%，彩色 ": ["%, colour ", "%、カラー "],
-  "海岸原画": ["Coast art", "海岸の原画"],
-  "原画景深": ["Art depth", "原画の奥行き"],
-  "多层景深": ["Depth layers", "多層の奥行き"],
-  "原画对照": ["Art comparison", "原画比較"],
-  "原片对照": ["Photo comparison", "写真比較"],
-  "2.1 海岸环线原画": ["2.1 Coast Loop illustration", "2.1 海岸環状線の原画"],
-  "剪影对照，左右拖动分界线，双击切换全幅": ["Drag the divider to compare. Double-click for full frame.", "境界を左右に動かして比較。ダブルクリックで全面表示。"],
-  "四层景深": ["Four depth layers", "四層の奥行き"],
-  "转回正面": ["Front", "正面へ"],
-  "查看背屏": ["Screen", "背面へ"],
-  "，最近取景 ": [", latest shot: ", "、直近の写真："],
-  "暂停演变": ["Pause animation", "アニメーションを停止"],
-  "播放演变": ["Play animation", "アニメーションを再生"],
-  "穹顶": ["dome", "ドーム"],
-  "白塔": ["white tower", "白い塔"],
-  "天线": ["antennas", "アンテナ"],
-  "看地月仪": ["Orrery", "地球・月儀へ"],
-  "看巡视车": ["Rover", "探査車へ"],
-  "已恢复山脊原版": ["Original Ridge print restored", "稜線を元に戻しました"],
-  "纸带记录仪": ["Paper tape recorder", "紙テープ記録計"],
-  "正在试打，不会写入随记": ["Test printing. No note will be saved.", "試し打ち中。ログには保存されません。"],
-  "正在读取随记…": ["Loading…", "読み込み中…"],
-  "没有找到匹配的随记。": ["No matching notes.", "一致する記録はありません。"],
-  "还没有随记。写下第一条想法或吐槽吧。": ["No notes yet.", "まだ記録はありません。"],
-  "还没有公开的随记。": ["No public notes yet.", "公開された記録はまだありません。"],
-  "已显示 ": ["Showing ", "表示中："],
-  " 条": [" notes", " 件"],
-  "我的随记": ["My notes", "自分の記録"],
-  "公开记录读取失败。": ["Unable to load public notes.", "公開ログを読み込めません。"],
-  "三倍校样镜。可拖动或按 W、A、S、D 调整。": ["3× loupe. Drag or use W A S D.", "3 倍ルーペ。ドラッグか W A S D で移動。"],
-  "已生成 2000 × 2800 PNG": ["2000 × 2800 PNG ready", "2000 × 2800 PNG を作成"],
-  "生成图片失败，请重试": ["Export failed. Try again.", "作成できません。再度お試しください。"],
-  "查看沿线底片": ["View negatives", "沿線のネガを見る"],
-  "前往": ["Go to ", "移動："],
-  "，查看沿线底片": [", show negatives", "、沿線のネガを見る"],
-  "沿线换站，再点站名看底片": ["Change station; tap its name for photos", "駅を移動、駅名でネガを表示"],
-  "切换白模与线稿": ["Toggle clay and line views", "白模型と線画を切り替え"],
-  "拆开地层，上下拖动调间距": ["Split layers; drag up or down for spacing", "分層し、上下に動かして間隔を調整"],
-  "开全线图，再切换俯视": ["Open the map; switch to top view", "全域地図と俯瞰表示"],
-  "截取剖面，印成海报": ["Cut a section and make a print", "断面を切り出して印刷"],
-  "放大、缩小或回到全景": ["Zoom in, out or reset", "拡大、縮小、全景に戻る"],
-  "切换展品，拖动旋转": ["Change model; drag to rotate", "模型を選択、ドラッグで回転"],
-  "缩放，按住 Shift 拖动平移": ["Zoom; Shift-drag to pan", "拡大縮小、Shift とドラッグで移動"],
-  "分解展品，按 1 至 3 查看零件": ["Explode model; 1–3 inspect parts", "模型を分解、1〜3 で部品を確認"],
-  "点云显示与重置视角": ["Toggle points or reset view", "点群表示、視点リセット"],
-  "展开六面图，点选观察方向": ["Open Six views and pick a side", "六面図で方向を選択"],
-  "滑尺": ["Slider", "スライダー"],
-  "调转角、方位或拆解行程": ["Adjust steering, angle or spacing", "操舵角、方位、間隔を調整"],
-  "翻看八张海报，也可横拖": ["Browse eight posters or swipe across", "八枚を切り替え、横スワイプも可"],
-  "空格": ["Space", "空白"],
-  "暂停或继续动图": ["Pause or resume the animation", "一時停止・再生"],
-  "上滑拆版，下滑合版": ["Split or merge plates; up or down also works", "上下スワイプで分版・合成"],
-  "查看底纸、图形或字版": ["Isolate paper, artwork or type", "用紙・図版・文字版の個別表示"],
-  "打开大图，可保存图样": ["Enlarge and save the poster", "拡大してポスターを保存"],
-  "大图里开关校样镜，也可长按": ["Toggle loupe or press and hold", "ルーペ切り替え、長押しも可"],
-  "换场景，滚轮切页，双击放大": ["Change scene; double-click to zoom", "風景を変更、ダブルクリックで拡大"],
-  "景深开关，海岸可换原画": ["Depth; original art at Coast Loop", "奥行き、海岸では原画に切り替え"],
-  "拖动分界线对照剪影": ["Drag the divider to compare", "境界をドラッグして影絵と比較"],
-  "拆开底片，按 1 至 4 看单层": ["Split film; 1–4 select a layer", "分解後、1〜4 で層を選択"],
-  "构图网格与重置取景": ["Toggle grid or reset framing", "グリッド・構図をリセット"],
-  "拍下画面，另存相纸": ["Capture and save a print", "撮影して写真を保存"],
-  "打开信息终端": ["Open the field log", "記録端末を開く"],
-  "站名": ["Station", "駅名"],
-  "定位到记录所在的站点": ["Locate the station for an entry", "記録した駅へ移動"],
-  "按日期或正文查找": ["Find notes by text or date", "日付や本文で検索"],
-  "筛选": ["Filter", "絞り込み"],
-  "查看想法或吐槽": ["Filter ideas or rants", "アイデア・ひとことを選択"],
-  "滚动": ["Scroll", "スクロール"],
-  "沿时间线阅读": ["Read the timeline", "時系列で読む"],
-  "退出搜索框或返回首页": ["Exit search or go home", "検索を終了、またはホームへ"],
-  "呼出转盘，右上角切换明暗": ["Open dial; top right switches theme", "ダイヤルを開き、右上で明暗切替"],
-  "展开导览，选中后回车": ["Open menu; press Enter to choose", "ナビを開き、Enter で決定"],
-  "在首页和作品间切换": ["Move between sections", "ホームと作品を切り替え"],
-  "开启或关闭界面音效": ["Toggle sound effects", "操作音を切り替え"],
-  "退出当前视图或返回首页": ["Close the view or go home", "現在の画面を閉じるかホームへ"],
-  "拖动": ["Drag", "ドラッグ"],
-  "单指转动，双指缩放，双击回正": ["Turn, pinch to zoom, double-tap to reset", "一本指で回転、二本指で拡大、二度タップで戻す"],
-  "拖动标尺": ["Ruler", "目盛り"],
-  "沿线切换站点": ["Move between stations", "沿線の駅を切り替え"],
-  "点站名": ["Station", "駅名"],
-  "点当前站展开底片": ["Tap current station for negatives", "現在の駅名でネガを見る"],
-  "切俯视或点站名定位": ["Top view or tap a station", "俯瞰表示、駅名で場所を選択"],
-  "选分层，竖拖调整间距": ["Split layers and drag for spacing", "分層後に縦に動かして間隔調整"],
-  "拖动剖切线，印成海报": ["Move the cut and make a print", "切断線を動かして印刷"],
-  "缩略图": ["Thumb", "サムネイル"],
-  "点选要看的模型": ["Choose a model", "模型を選択"],
-  "转模型或调节滑尺": ["Turn model or adjust slider", "模型を回転、スライダーを調整"],
-  "双指": ["Pinch", "二本指"],
-  "缩放或平移画面": ["Zoom or pan the view", "拡大縮小・移動"],
-  "点编号，拖尺调间距": ["Pick a part and adjust the gap", "部品を選び、目盛りで間隔調整"],
-  "切换点云或查看六面图": ["Show points or six views", "点群表示と六面図"],
-  "双击": ["Double-tap", "二度タップ"],
-  "回到初始视角": ["Restore the original view", "最初の視点に戻る"],
-  "左右滑": ["Swipe", "横スワイプ"],
-  "翻看八张海报": ["Browse eight prints", "八枚のポスターを切り替え"],
-  "上滑": ["Swipe up", "上へ"],
-  "分开三层印版": ["Separate the three plates", "三枚の版を分ける"],
-  "下滑": ["Swipe down", "下へ"],
-  "合成整张海报": ["Combine all plates", "すべての版を合成"],
-  "调月相或前轮转角": ["Adjust moon phase or steering", "月相や前輪の角度を調整"],
-  "轻点": ["Tap", "タップ"],
-  "打开大图，可保存海报": ["Enlarge and save the print", "拡大してポスターを保存"],
-  "长按大图": ["Hold", "長押し"],
-  "移动校样镜查看细节": ["Move the loupe to inspect details", "ルーペで細部を確認"],
-  "切换拍摄地点": ["Change location", "撮影場所を変更"],
-  "捏合缩小，张开放大": ["Pinch to zoom in or out", "ピンチで拡大縮小"],
-  "单指拖动": ["Drag", "一本指"],
-  "放大后移动取景范围": ["Pan after zooming in", "拡大した画面を動かす"],
-  "对照剪影，海岸可换原画": ["Compare or see the coastal illustration", "影絵と比較、海岸では原画に切替"],
-  "逐层查看景物": ["Inspect each layer", "層ごとに確認"],
-  "快门": ["Shutter", "シャッター"],
-  "查看随记所在的站点": ["See where a note was made", "記録した駅を見る"],
-  "输入日期或正文片段": ["Enter a date or phrase", "日付や本文の一部を入力"],
-  "切换想法或吐槽": ["Choose ideas or rants", "アイデア・ひとことを選択"],
-  "上下滑": ["Swipe", "上下操作"],
-  "阅读公开随记": ["Read public notes", "公開ログを読む"],
-  "切换其他栏目": ["Go to another section", "他の項目へ"],
-  "设置": ["Settings", "設定"],
-  "调整音效和动效": ["Change sound and motion", "音と動きを調整"],
-  "点导航": ["Menu", "ナビ"],
-  "开转盘，可切换明暗": ["Open dial; change theme", "ダイヤルと明暗の切り替え"],
-  "拖动转盘": ["Dial", "ダイヤル"],
-  "选栏目，点中心进入": ["Select a section; tap centre to enter", "選択後に中央をタップで開く"],
-  "长按导航": ["Hold menu", "ナビ長押し"],
-  "滑向栏目，松手进入": ["Slide to a section and release", "項目まで動かして離す"],
-  "点证件翻面": ["Tap the pass to flip it", "カードをタップして裏返す"],
-  "点站名回到全线图": ["Return to the route map", "全域地図に戻る"],
-  "当前为静态图": ["Static preview mode", "静止画モード"],
-  "切换线稿或地层剖图": ["Switch to lines or layers", "線画と地層を切り替え"],
-  "展开地形剖层图": ["Show terrain layers", "地層を表示"],
-  "点展品": ["Model", "模型"],
-  "切换静态预览": ["Change still preview", "プレビューを切り替え"],
-  "逐个方向查看图纸": ["Browse drawings by direction", "方向別の図面を表示"],
-  "向前或向后翻图": ["Previous or next image", "前後の画像へ"],
-  "展开六个视角": ["Open all six views", "六面図を開く"],
-  "点图纸": ["Drawing", "図面"],
-  "查看该方向的线稿": ["Show the selected line drawing", "選んだ方向の線画を表示"],
-  "回到展品预览": ["Return to the model", "模型に戻る"],
-  "切换展品，静态图模式": ["Change model in still mode", "静止画の模型を切り替え"],
-  "展开六面图": ["Open Six views", "六面図を開く"],
-  "在六面图中选择方向": ["Choose a side in Six views", "六面図で方向を選択"],
-  "聚焦画面后翻图，也可横滑": ["Focus image to cycle, or swipe", "画像を選択して移動、スワイプも可"],
-  "离开当前视图": ["Close this view", "この画面を閉じる"],
-  "单独查看": ["Isolate ", "個別表示："],
-  "全部四层": ["All four layers", "全四層"],
-  "选择方向查看线稿": ["Choose a side for its drawing", "方向を選んで線画を表示"],
-  "卫星过境": ["Transit", "衛星通過"],
-  "单独显示": [" only", "のみ表示"],
-  "合拢印版": ["Merge plates", "版を合成"],
-  "已拆版。选择底纸、图形或字版可单独查看。": ["Plates separated. Choose paper, art or type to view it alone.", "分版しました。用紙・図版・文字版のどれかを単独で表示できます。"],
-  "地形拓印": ["Relief", "地形拓本"],
-  "平看是等高线。把纸面倾斜，山谷会从一叠细线中升起来。": ["Tilt the contours and see a valley rise out of fine lines.", "紙を傾けると、細い等高線の束から谷が浮かびます。"],
-  "倾角": ["Tilt", "傾き"],
-  "信号采集": ["Signal", "信号採取"],
-  "把一个周期折成圆环。调节振幅，看线圈随波形起伏。": ["Bend a cycle into a ring. Adjust its amplitude to see the coil move.", "波形を一周分の輪にし、振幅を変えてコイルの動きを観察します。"],
-  "振幅": ["Level", "振幅"],
-  "山脊剖面": ["Ridge", "稜線断面"],
-  "从远到近排开九十四道山脊。日轮下沉时，山影沿着纸边移动。": ["As the sun sets, shadows travel across 94 ridges.", "並ぶ 94 本の稜線。日が沈むと山影が紙を渡ります。"],
-  "日高": ["Sun", "太陽高度"],
-  "光圈叶片": ["Iris", "絞り羽根"],
-  "九片叶片各自绕固定支点转动。光圈越小，留在孔内的风景越少。": ["Nine blades pivot around fixed points. Close them to narrow the view.", "九枚の羽根が支点を中心に回り、絞ると風景が小さくなります。"],
-  "光圈": ["Aperture", "絞り"],
-  "拖动相位，看日照边界划过月面。再把角度带到月球臂上。": ["Move the shadow across the Moon. Try the same angle on the orrery.", "月面の明暗の境界を動かして、地球・月儀にも同じ角度を反映できます。"],
-  "相位": ["Phase", "月相"],
-  "内轮比外轮走得短。调节转角，对照两道车辙和前轮朝向。": ["Steer the wheels and compare the tracks. The inner wheel travels less.", "車輪を動かして轍を比較。内輪の方が短い距離を進みます。"],
-  "转角": ["Steer", "操舵角"],
-  "把站点的高程变成球面网点。沿弧线移动卫星，看太阳翼迎光的一面。": ["Trace the satellite over a globe of elevation dots. Look for the sunlit panels.", "標高を点で表した球面に沿って衛星を動かし、パネルの明るい側を観察。"],
-  "过境": ["Pass", "通過"],
-  "晨昏分界": ["Dawn", "明暗境界"],
-  "同一座山印两次。将冷色山脊倒过来，在晨光和夜色之间移动分界线。": ["Print the mountain twice. Invert the cool ridges and shift the edge of dawn.", "山を二度印刷し、寒色の稜線を逆さにして朝と夜の境界を動かします。"],
-  "分界": ["Horizon", "境界"],
-  "，证件图样 ": [", pass design ", "、絵柄 "],
-  "背面": ["back", "裏面"],
-  "正面": ["front", "表面"],
-  "，点击翻面": [", tap to flip", "、タップで裏返す"],
-  "翻到正面": ["Front", "表面へ"],
-  "背面，等高线球体。": ["Back: contour globe. ", "裏面、等高線の球体。"],
-  "正面，建筑白模。": ["Front: clay model. ", "表面、白模型。"],
-  "界面音效不可用": ["Sound unavailable", "操作音を利用できません"],
-  "三维程序无法加载": ["Unable to load 3D view", "3D 表示を読み込めません"],
-  "返回摄影稿 (B)": ["Back to photo (B)", "写真に戻る (B)"],
-  "返回海岸摄影稿": ["Show coastal photo", "海岸の写真に戻る"],
-  "海岸原画。": ["Coast illustration. ", "海岸の原画。"],
-  "海岸环线，2.1 原画": ["Coast Loop, 2.1 artwork", "海岸環状線、2.1 原画"],
-  "海岸环线，摄影稿": ["Coast Loop, photo", "海岸環状線、写真"],
-  "切换到深色导航": ["Use dark navigation", "ダークモードに切り替え"],
-  "深色导航": ["Dark mode", "ダークモード"],
-  "，当前站点 ": [", station: ", "、現在の駅："],
-  "第 ": ["Row ", "第 "],
-  " 行": ["", " 行"],
-  "剖面已印入山脊海报": ["Section printed on the Ridge poster", "稜線ポスターに断面を印刷しました"],
-  "从{site}的高程中取三十一层等高线。倾斜纸面，看{feature}从山脊后方升起。": ["Tilt the 31 contours of {site} to see the {feature} rise above the ridge.", "{site}の等高線は31本。紙を傾けると、稜線の奥から{feature}が浮かびます。"],
-  "{site}的合成音 {pitch}。把一个周期折成环，打开音效后调节振幅可试听。": ["{site} · {pitch}. Turn on sound and adjust the level to hear this loop.", "{site}の合成音 {pitch}。音をオンにして振幅を変え、輪になった波形を聴いてみよう。"],
-  "把{site}的地形从远到近切成九十四道剖面。调节日高，看光线越过山脊。": ["94 slices of {site}. Move the sun and watch the light cross the ridges.", "{site}を奥から手前へ94の断面に。太陽の高さを変えると光が山を越えます。"],
-  "用{site}的高程排出网点。把首页那颗卫星沿弧线推向地平线，直到它转到背面。": ["Dots mark the heights of {site}. Move the satellite over the horizon until it disappears.", "{site}の標高を点で表現。衛星を地平線の向こうまで動かしてみよう。"],
-  "把{site}的山脊用冷暖两色各印一次。移动分界线，看它们在纸上交错。": ["Warm and cool prints of {site}. Move the horizon to weave the two ridges together.", "{site}の山並みを暖色と寒色で印刷。境界を動かすと二つの稜線が交差します。"],
-  "九片叶片收拢，{site}渐渐隐去。手动调节的光圈值会同步到三维相机。": ["Nine blades close over {site}. Your aperture setting carries over to the camera.", "九枚の羽根が閉じると{site}が消えていきます。手動の絞り値はカメラに反映されます。"],
-  "{site}的第 {row} 条剖线印成亮黄。调节日高，观察后方的九十三道山脊。": ["{site} · Section {row} in yellow. Move the sun to light the 93 ridges behind it.", "{site}の第 {row} 断面を黄色で印刷。太陽を動かして背後の93本の稜線を観察。"],
-  "语言": ["Language", "言語"],
-  "跟随浏览器": ["Automatic", "ブラウザに合わせる"],
-  "出处与许可": ["Credits & licences", "クレジットとライセンス"],
-  "源项目": ["Source:", "原作："],
-  "非商业改编：字标、翻译与排版。": ["Non-commercial adaptation: lettering, translations and layout.", "非営利の改変：ロゴ・翻訳・組版。"],
-  "视觉素材及文案": ["Art and text", "画像と文章"],
-  "代码": ["Code", "コード"],
-  "许可说明": ["Notices", "詳細"],
-  "个人终端": ["Field Terminal", "フィールド端末"],
-  "按住证件拖动，点击翻面，用方向键切换图样。": ["Drag the pass, tap to flip, or use the arrow keys to change designs.", "ドラッグで移動、タップで裏返し、方向キーで絵柄を変更。"],
-  "最近取景": ["Latest shot", "最近の撮影"],
-  "在地图上查看": ["View on map: ", "地図で見る："],
-  "海报": [" poster", "のポスター"],
-  "互动展厅": ["Exhibition", "展示室"],
-  "沿着轨道，探索山海之间的装置与光影。": ["Models and light along the line.", "沿線に広がる模型と光の風景。"],
-  "沿线图景": ["Scenes", "沿線の風景"],
-  "沿线虚构地景含 AI 辅助图像。": ["Fictional landscapes include AI-assisted images.", "架空の風景には AI 支援による画像を含みます。"],
-  "，": [", ", "、"],
-  "。": [". ", "。"],
-  "回车": ["Enter", "Enter"]
+  "跳到主要内容": [
+    "Skip to content",
+    "本文へ移動"
+  ],
+  "个人档案": [
+    "Archive Pass",
+    "資料室パス"
+  ],
+  "主导航": [
+    "Main navigation",
+    "メインナビ"
+  ],
+  "栏目导航，点按打开转盘，拖动快速选择": [
+    "Navigation: tap for the dial or drag to choose",
+    "ナビ：タップでダイヤルを開き、ドラッグで選択"
+  ],
+  "栏目转盘 (T) · 拖动快速选择 (N)": [
+    "Navigation dial (T) · Quick select (N)",
+    "ナビダイヤル (T) · クイック選択 (N)"
+  ],
+  "导航": [
+    "Menu",
+    "ナビ"
+  ],
+  "首页": [
+    "Home",
+    "ホーム"
+  ],
+  "项目档案": [
+    "Instruments",
+    "機材図鑑"
+  ],
+  "项目": [
+    "Projects",
+    "作品"
+  ],
+  "灵感手记": [
+    "Listening Lab",
+    "音の工房"
+  ],
+  "灵感": [
+    "Ideas",
+    "着想"
+  ],
+  "影像记录": [
+    "Field Plates",
+    "採録図譜"
+  ],
+  "影像": [
+    "Gallery",
+    "写真"
+  ],
+  "信息终端": [
+    "Archive Index",
+    "資料目録"
+  ],
+  "终端": [
+    "Log",
+    "ログ"
+  ],
+  "界面工具": [
+    "Display controls",
+    "表示ツール"
+  ],
+  "隐藏界面": [
+    "Hide controls",
+    "操作パネルを隠す"
+  ],
+  "隐藏界面 (X)": [
+    "Hide controls (X)",
+    "操作パネルを隠す (X)"
+  ],
+  "终端设置": [
+    "Settings",
+    "端末設定"
+  ],
+  "终端设置与操作指南 (?)": [
+    "Settings and controls (?)",
+    "設定と操作ガイド (?)"
+  ],
+  "立体建筑总图。拖动观察，按 W A S D 旋转，双击或按 Home 回正": [
+    "3D site. Drag or use W A S D to rotate. Double-click or press Home to reset.",
+    "立体模型。ドラッグまたは W A S D で回転。ダブルクリックか Home で元に戻ります。"
+  ],
+  "雪线观测站白模": [
+    "Snowline station model",
+    "雪線観測所の白模型"
+  ],
+  "地形旋转角度": [
+    "Terrain rotation",
+    "地形の回転角"
+  ],
+  "全线站点": [
+    "All stations",
+    "全駅"
+  ],
+  "全线地形": [
+    "Map",
+    "全域地図"
+  ],
+  "剖面制图 (V)": [
+    "Cross section (V)",
+    "断面図 (V)"
+  ],
+  "剖面制图": [
+    "Section",
+    "断面図"
+  ],
+  "航测俯视": [
+    "Overhead view",
+    "真上から見る"
+  ],
+  "切换航测俯视 (O)": [
+    "Switch to overhead (O)",
+    "真上から見る (O)"
+  ],
+  "俯视": [
+    "Top",
+    "俯瞰"
+  ],
+  "层间距": [
+    "Layer gap",
+    "層間隔"
+  ],
+  "剖层间距": [
+    "Distance between layers",
+    "地層の間隔"
+  ],
+  "横拖旋转 · 竖拖分层": [
+    "Drag across to rotate · Drag up or down for spacing",
+    "横にドラッグで回転・縦にドラッグで間隔調整"
+  ],
+  "全线地形 (G)": [
+    "Route map (G)",
+    "全域地図 (G)"
+  ],
+  "拖动切换站点": [
+    "Drag to switch stations",
+    "ドラッグで駅を切り替え"
+  ],
+  "雪线观测站": [
+    "Quiet Studio",
+    "静音スタジオ"
+  ],
+  "沿线站点": [
+    "Stations",
+    "沿線の駅"
+  ],
+  "模型工具": [
+    "Model",
+    "模型操作"
+  ],
+  "地形回正": [
+    "Reset terrain",
+    "地形をリセット"
+  ],
+  "回正": [
+    "Reset",
+    "戻す"
+  ],
+  "模型视图": [
+    "Model views",
+    "模型の表示"
+  ],
+  "白模视图": [
+    "Clay model view",
+    "白模型を表示"
+  ],
+  "白模": [
+    "Clay",
+    "白模型"
+  ],
+  "线稿视图": [
+    "Line drawing",
+    "線画表示"
+  ],
+  "线稿视图 (L)": [
+    "Line drawing (L)",
+    "線画表示 (L)"
+  ],
+  "线稿": [
+    "Lines",
+    "線画"
+  ],
+  "放大查看建筑 (+)": [
+    "Zoom in on the building (+)",
+    "建物を拡大 (+)"
+  ],
+  "近观": [
+    "Zoom",
+    "拡大"
+  ],
+  "拆分地层": [
+    "Separate terrain layers",
+    "地層を分ける"
+  ],
+  "拆分地层 (C)": [
+    "Separate terrain layers (C)",
+    "地層を分ける (C)"
+  ],
+  "分层": [
+    "Layers",
+    "分層"
+  ],
+  "拖动旋转": [
+    "Drag to rotate",
+    "ドラッグで回転"
+  ],
+  "建筑回正": [
+    "Reset building",
+    "建物をリセット"
+  ],
+  "沿线底片": [
+    "Route negatives",
+    "沿線のネガ"
+  ],
+  "三维模型。拖动或按 W、A、S、D 旋转。滚轮、双指或加减键缩放。按住 Shift 拖动平移。双击复位。": [
+    "Drag or use W A S D to rotate. Zoom with the wheel, pinch or +/−. Shift-drag to pan. Double-click to reset.",
+    "ドラッグまたは W A S D で回転。ホイール、ピンチ、＋/− で拡大縮小。Shift を押しながらドラッグで移動。ダブルクリックでリセット。"
+  ],
+  "光学记录仪预览": [
+    "Camera preview",
+    "カメラのプレビュー"
+  ],
+  "零件检视": [
+    "Inspect parts",
+    "部品を見る"
+  ],
+  "拆解行程": [
+    "Spacing",
+    "展開幅"
+  ],
+  "零件拆解行程": [
+    "Part spacing",
+    "部品の間隔"
+  ],
+  "恢复演示值": [
+    "Restore demo value",
+    "初期値に戻す"
+  ],
+  "还原比例 (0)": [
+    "Reset zoom (0)",
+    "倍率を戻す (0)"
+  ],
+  "还原显示比例": [
+    "Reset zoom",
+    "倍率を戻す"
+  ],
+  "演示模型": [
+    "Model",
+    "展示模型"
+  ],
+  "在全线地形上查看": [
+    "Show on the map",
+    "全域地図で見る"
+  ],
+  "分解零件 (C)": [
+    "Explode model (C)",
+    "部品を分解 (C)"
+  ],
+  "分解零件": [
+    "Explode",
+    "分解"
+  ],
+  "视角工具": [
+    "Views",
+    "視点操作"
+  ],
+  "选择标准视角 (V)": [
+    "Choose a standard view (V)",
+    "標準視点を選択 (V)"
+  ],
+  "选择标准视角": [
+    "Choose a standard view",
+    "標準視点を選択"
+  ],
+  "六面图": [
+    "Six views",
+    "六面図"
+  ],
+  "暂停自转": [
+    "Pause spin",
+    "回転停止"
+  ],
+  "点云显示 (L)": [
+    "Point cloud (L)",
+    "点群表示 (L)"
+  ],
+  "点云": [
+    "Points",
+    "点群"
+  ],
+  "重置视角": [
+    "Reset view",
+    "視点を戻す"
+  ],
+  "重置视角 (R)": [
+    "Reset view (R)",
+    "視点を戻す (R)"
+  ],
+  "复位": [
+    "Reset",
+    "リセット"
+  ],
+  "恢复原图": [
+    "Original",
+    "元の画像"
+  ],
+  "恢复原版": [
+    "Restore",
+    "元に戻す"
+  ],
+  "查看海报 (X)": [
+    "Open poster (X)",
+    "ポスターを開く (X)"
+  ],
+  "查看海报": [
+    "View print",
+    "拡大表示"
+  ],
+  "印刷工具": [
+    "Print tools",
+    "印刷設定"
+  ],
+  "拆分印版 (C)": [
+    "Split plates (C)",
+    "版を分ける (C)"
+  ],
+  "拆分印版": [
+    "Split plates",
+    "分版"
+  ],
+  "单独查看印版": [
+    "Isolate a plate",
+    "版を個別に表示"
+  ],
+  "底纸 (1)": [
+    "Paper (1)",
+    "用紙 (1)"
+  ],
+  "底纸": [
+    "Paper",
+    "用紙"
+  ],
+  "图形 (2)": [
+    "Art (2)",
+    "図版 (2)"
+  ],
+  "图形": [
+    "Art",
+    "図版"
+  ],
+  "字版 (3)": [
+    "Type (3)",
+    "文字版 (3)"
+  ],
+  "字版": [
+    "Type",
+    "文字版"
+  ],
+  "合版": [
+    "Merge",
+    "合成"
+  ],
+  "海报页码": [
+    "Poster number",
+    "ポスター番号"
+  ],
+  "选择海报": [
+    "Choose a poster",
+    "ポスターを選択"
+  ],
+  "剪影占比": [
+    "Silhouette coverage",
+    "シルエットの割合"
+  ],
+  "左右拖动，双击切换全幅": [
+    "Drag sideways. Double-click for full frame.",
+    "左右にドラッグ。ダブルクリックで全面表示。"
+  ],
+  "AI 生成的虚构地景": [
+    "AI-generated fictional landscape",
+    "AI で制作した架空の風景"
+  ],
+  "虚构地景": [
+    "AI scene",
+    "架空の風景"
+  ],
+  "取景工具": [
+    "Camera",
+    "撮影設定"
+  ],
+  "底片效果": [
+    "Film effects",
+    "フィルム効果"
+  ],
+  "原片 (L)": [
+    "Photo (L)",
+    "写真 (L)"
+  ],
+  "原片": [
+    "Photo",
+    "写真"
+  ],
+  "多层景深 (L)": [
+    "Layered depth (L)",
+    "多層の奥行き (L)"
+  ],
+  "景深": [
+    "Depth",
+    "奥行き"
+  ],
+  "拖动对照剪影 (C)": [
+    "Drag to compare silhouettes (C)",
+    "ドラッグで影絵と比較 (C)"
+  ],
+  "对照": [
+    "Compare",
+    "比較"
+  ],
+  "全幅剪影": [
+    "Full silhouette",
+    "影絵を全面表示"
+  ],
+  "剪影": [
+    "Silhouette",
+    "影絵"
+  ],
+  "查看海岸原画": [
+    "View the original coastal illustration",
+    "海岸の原画を見る"
+  ],
+  "查看 2.1 原画 (B)": [
+    "Show 2.1 artwork (B)",
+    "2.1 原画を表示 (B)"
+  ],
+  "原画": [
+    "Art",
+    "原画"
+  ],
+  "拆分底片": [
+    "Split negative",
+    "ネガを分解"
+  ],
+  "拆分底片 (V)": [
+    "Split negative (V)",
+    "ネガを分解 (V)"
+  ],
+  "拆片": [
+    "Layers",
+    "分解"
+  ],
+  "构图网格": [
+    "Composition grid",
+    "構図グリッド"
+  ],
+  "构图网格 (G)": [
+    "Composition grid (G)",
+    "構図グリッド (G)"
+  ],
+  "网格": [
+    "Grid",
+    "格子"
+  ],
+  "重置取景": [
+    "Reset framing",
+    "構図を戻す"
+  ],
+  "重置取景 (R)": [
+    "Reset framing (R)",
+    "構図を戻す (R)"
+  ],
+  "缩小": [
+    "Zoom out",
+    "縮小"
+  ],
+  "取景倍率": [
+    "Zoom level",
+    "撮影倍率"
+  ],
+  "放大": [
+    "Zoom in",
+    "拡大"
+  ],
+  "切换站点": [
+    "Change station",
+    "駅を切り替え"
+  ],
+  "拍下取景": [
+    "Take photo",
+    "撮影"
+  ],
+  "拍下取景 (S)": [
+    "Take photo (S)",
+    "撮影 (S)"
+  ],
+  "记录仪试打，不写入随记": [
+    "Test print. Nothing is saved to the log.",
+    "記録計の試し打ち。ログには保存されません。"
+  ],
+  "试打纸带，不写入随记": [
+    "Test the paper tape without saving a note",
+    "テープに試し打ち（ログには保存されません）"
+  ],
+  "试打": [
+    "Test",
+    "試し打ち"
+  ],
+  "公开随记": [
+    "Public notes",
+    "公開ログ"
+  ],
+  "搜索记录": [
+    "Search entries",
+    "ログを検索"
+  ],
+  "搜索": [
+    "Search",
+    "検索"
+  ],
+  "搜索内容或日期": [
+    "Search by text or date",
+    "本文または日付で検索"
+  ],
+  "筛选记录": [
+    "Filter entries",
+    "ログを絞り込む"
+  ],
+  "全部": [
+    "All",
+    "すべて"
+  ],
+  "想法": [
+    "Ideas",
+    "アイデア"
+  ],
+  "吐槽": [
+    "Rants",
+    "ひとこと"
+  ],
+  "更早的记录": [
+    "Older entries",
+    "以前の記録"
+  ],
+  "恢复界面": [
+    "Show controls",
+    "操作パネルを表示"
+  ],
+  "拖动黄面移线，拖动山体旋转，双击回正。按左右键旋转，上下键移动剖线": [
+    "Drag the yellow plane to move the cut and the terrain to rotate. Double-click to reset. Left/right rotate; up/down move the cut.",
+    "黄色の面で切断位置を移動。地形をドラッグして回転。ダブルクリックで初期化。左右キーで回転、上下キーで位置調整。"
+  ],
+  "选择取样地点": [
+    "Choose a sampling site",
+    "採取地点を選択"
+  ],
+  "海岸环线": [
+    "Coast Session",
+    "海辺の採録所"
+  ],
+  "赤沙阵列": [
+    "Starlight Stage",
+    "星明かりの舞台"
+  ],
+  "关闭剖面制图": [
+    "Close cross section",
+    "断面図を閉じる"
+  ],
+  "剖线位置": [
+    "Cut position",
+    "切断位置"
+  ],
+  "远端": [
+    "Far",
+    "奥"
+  ],
+  "近端": [
+    "Near",
+    "手前"
+  ],
+  "观察方向": [
+    "Viewing angle",
+    "視点"
+  ],
+  "轴测": [
+    "Axon",
+    "軸測"
+  ],
+  "平视": [
+    "Level",
+    "水平"
+  ],
+  "拖动山体旋转　·　拖动黄面移线": [
+    "Drag terrain to turn · Drag the yellow plane to cut",
+    "山をドラッグで回転・黄色の面で位置調整"
+  ],
+  "将剖线印入灵感手记的山脊海报": [
+    "Print the cut on the Ridge poster in Field notes",
+    "制作ノートの稜線ポスターに断面を印刷"
+  ],
+  "印成海报": [
+    "Make print",
+    "印刷する"
+  ],
+  "标准视图": [
+    "Standard views",
+    "標準視点"
+  ],
+  "关闭视角选择": [
+    "Close views",
+    "視点選択を閉じる"
+  ],
+  "选择观察方向": [
+    "Select a view",
+    "視点を選択"
+  ],
+  "点按图纸切换视角": [
+    "Tap a drawing to change the view",
+    "図面をタップして視点を切り替え"
+  ],
+  "栏目导航": [
+    "Navigation",
+    "ナビゲーション"
+  ],
+  "浅色导航": [
+    "Light mode",
+    "ライトモード"
+  ],
+  "切换到浅色导航": [
+    "Use light navigation",
+    "ライトモードに切り替え"
+  ],
+  "关闭栏目导航": [
+    "Close navigation",
+    "ナビを閉じる"
+  ],
+  "返回首页": [
+    "Go home",
+    "ホームへ"
+  ],
+  "拖动转盘切换": [
+    "Drag to choose",
+    "回して選択"
+  ],
+  "点按中心进入": [
+    "Tap the centre to open",
+    "中央をタップで開く"
+  ],
+  "选择": [
+    "Select",
+    "選択"
+  ],
+  "确认": [
+    "Open",
+    "決定"
+  ],
+  "返回": [
+    "Back",
+    "戻る"
+  ],
+  "关闭个人档案": [
+    "Close archive pass",
+    "資料室パスを閉じる"
+  ],
+  "上一张证件图样": [
+    "Previous pass",
+    "前の絵柄"
+  ],
+  "翻到背面": [
+    "Reverse",
+    "裏面へ"
+  ],
+  "下一张证件图样": [
+    "Next pass",
+    "次の絵柄"
+  ],
+  "按住拖动": [
+    "Drag pass",
+    "押して移動"
+  ],
+  "浏览作品": [
+    "Browse work",
+    "作品を見る"
+  ],
+  "空间底片": [
+    "Film layers",
+    "立体ネガ"
+  ],
+  "关闭空间底片": [
+    "Close film layers",
+    "立体ネガを閉じる"
+  ],
+  "彩色": [
+    "Colour",
+    "カラー"
+  ],
+  "拖动旋转图层，滚轮调节间距，按数字一至四查看各层": [
+    "Drag to rotate, scroll to adjust spacing. Press 1–4 to isolate a layer.",
+    "ドラッグで回転、ホイールで間隔調整。1〜4 で各層を表示。"
+  ],
+  "单独查看图层": [
+    "Isolate layer",
+    "層を個別に表示"
+  ],
+  "远景": [
+    "Backdrop",
+    "遠景"
+  ],
+  "标绘": [
+    "Marks",
+    "図記号"
+  ],
+  "设施": [
+    "Site",
+    "施設"
+  ],
+  "近景": [
+    "Foreground",
+    "近景"
+  ],
+  "底片层间距": [
+    "Film spacing",
+    "ネガの間隔"
+  ],
+  "合片": [
+    "Merge",
+    "合成"
+  ],
+  "即时成像": [
+    "Instant print",
+    "インスタント写真"
+  ],
+  "关闭相纸": [
+    "Close print",
+    "写真を閉じる"
+  ],
+  "相纸预览": [
+    "Print preview",
+    "プリントのプレビュー"
+  ],
+  "正在显影": [
+    "Developing…",
+    "現像中"
+  ],
+  "保存画面": [
+    "Save image",
+    "画像を保存"
+  ],
+  "保存相纸": [
+    "Save print",
+    "写真を保存"
+  ],
+  "关闭设置": [
+    "Close settings",
+    "設定を閉じる"
+  ],
+  "操作指南": [
+    "Controls",
+    "操作ガイド"
+  ],
+  "选择操作方式": [
+    "Choose input method",
+    "操作方法を選ぶ"
+  ],
+  "按键": [
+    "Keys",
+    "キー"
+  ],
+  "触控": [
+    "Touch",
+    "タッチ"
+  ],
+  "选择指南章节": [
+    "Choose a guide chapter",
+    "ガイドの章を選ぶ"
+  ],
+  "通用": [
+    "General",
+    "共通"
+  ],
+  "返回设置": [
+    "Settings",
+    "設定に戻る"
+  ],
+  "界面音效": [
+    "Sound effects",
+    "操作音"
+  ],
+  "减少动态效果": [
+    "Reduce motion",
+    "動きを減らす"
+  ],
+  "鼠标视差": [
+    "Mouse parallax",
+    "視差効果"
+  ],
+  "切换全屏": [
+    "Toggle fullscreen",
+    "全画面表示を切り替え"
+  ],
+  "切换全屏 (F)": [
+    "Toggle fullscreen (F)",
+    "全画面表示を切り替え (F)"
+  ],
+  "进入全屏": [
+    "Fullscreen",
+    "全画面表示"
+  ],
+  "开关指南": [
+    "Guide",
+    "ガイド"
+  ],
+  "完成": [
+    "Done",
+    "完了"
+  ],
+  "灵感海报大图": [
+    "Poster detail",
+    "ポスターの拡大表示"
+  ],
+  "校样镜 (Z)": [
+    "Loupe (Z)",
+    "ルーペ (Z)"
+  ],
+  "校样镜": [
+    "Loupe",
+    "ルーペ"
+  ],
+  "保存 2000 × 2800 PNG": [
+    "Save 2000 × 2800 PNG",
+    "2000 × 2800 PNG を保存"
+  ],
+  "保存图样": [
+    "Save print",
+    "画像を保存"
+  ],
+  "关闭大图": [
+    "Close detail",
+    "拡大表示を閉じる"
+  ],
+  "上一幅": [
+    "Previous print",
+    "前の作品"
+  ],
+  "下一幅": [
+    "Next print",
+    "次の作品"
+  ],
+  "请开启 JavaScript 以使用交互终端。": [
+    "Enable JavaScript to use the terminal.",
+    "ご利用には JavaScript を有効にしてください。"
+  ],
+  "个人作品集": [
+    "Portfolio",
+    "作品集"
+  ],
+  "写代码，记灵感，用照片留住片刻。": [
+    "Code, ideas and moments on film.",
+    "コードと着想、写真に残すひととき。"
+  ],
+  "交互设计": [
+    "Design",
+    "操作設計"
+  ],
+  "摄影": [
+    "Photo",
+    "写真"
+  ],
+  "沿雪线、海湾与台地，浏览项目、手记、影像和随记。": [
+    "Explore projects, prints, images and notes along a railway through snowy peaks, a bay and a plateau.",
+    "雪山から海辺、高原へ。沿線の作品、制作ノート、写真と記録を巡ります。"
+  ],
+  "光学记录仪": [
+    "Archive Camera",
+    "記録カメラ"
+  ],
+  "转动镜头，看反光滑过前片。拆开镜组，能看清藏在镀膜玻璃下的光圈。": [
+    "Turn the lens and watch the reflection glide over the glass. Separate the lenses to reveal the iris.",
+    "レンズを回すと表面を光が滑ります。鏡筒を分解してガラスの奥の絞りを見てみよう。"
+  ],
+  "数据磁带": [
+    "Audio Cassette",
+    "録音カセット"
+  ],
+  "两只卷盘收在半透明外壳里。转到侧面，可以沿着导轮找到磁带走过的路径。": [
+    "Two reels sit inside a translucent case. Turn it sideways to follow the tape around the guides.",
+    "半透明のケースにリールが二つ。横から見ると、ガイドを巡るテープの道筋をたどれます。"
+  ],
+  "便携终端": [
+    "Signal Monitor",
+    "信号モニター"
+  ],
+  "拾音孔藏在天线和音量旋钮之间。翻到背面，黄色卡扣下是可拆卸的电池。": [
+    "Look between the antenna and volume dial for two microphone ports. A yellow latch secures the battery on the back.",
+    "アンテナと音量つまみの間に二つの集音口。背面の黄色い留め具を外すと電池が取り出せます。"
+  ],
+  "月面巡视车": [
+    "Open-Reel Deck",
+    "オープンリールデッキ"
+  ],
+  "四个金属网轮托起车身。拖动转角尺，让前轮一起转弯，再点「月面车辙」看内外轮走过的弧线。": [
+    "Steer the mesh wheels. Open Tracks to compare the arcs traced by the inner and outer wheels.",
+    "金網の前輪を動かし、「月面の轍」で内輪と外輪が描く弧を比べてみよう。"
+  ],
+  "机械地月仪": [
+    "Stereo Microphone",
+    "ステレオマイク"
+  ],
+  "转动月球臂，小齿轮反向转过两倍的角度。点「月相推演」看这个位置的月面有多亮。": [
+    "Turn the lunar arm. The pinion turns twice as far in reverse. Open Phases to see the moonlight at this angle.",
+    "月のアームを動かすと小歯車が逆向きに倍回ります。「月の満ち欠け」で月の明るさを確認できます。"
+  ],
+  "晨光越过雪峰，照亮银色圆顶和中继塔。一列两节编组的黄白列车正驶入防雪廊。": [
+    "Morning light catches a silver dome and a relay tower. A yellow-and-white train slips into the snow shed.",
+    "朝日が銀色のドームと中継塔を照らし、黄と白の二両編成が雪よけの覆道に入っていく。"
+  ],
+  "晴空下，黄白列车跨过蓝色海湾，沿着弯曲的高架驶向山腰上的白塔。": [
+    "Under a clear sky, a yellow-and-white train crosses a blue bay on a curved viaduct towards a white tower.",
+    "青空の下、黄と白の列車が湾をまたぐ高架橋を走り、山腹に立つ白い塔へ向かう。"
+  ],
+  "暮色中，高原上的五座天线朝向同一片天空，主盘旁有机房和两根通信桅杆。": [
+    "Five dishes face the same dusk sky. An equipment room and two masts stand beside the largest dish.",
+    "夕暮れの高原で五基のアンテナが同じ空を向く。主アンテナのそばには機械室と二本の通信柱。"
+  ],
+  "前": [
+    "Front",
+    "正面"
+  ],
+  "右": [
+    "Right",
+    "右側"
+  ],
+  "后": [
+    "Rear",
+    "背面"
+  ],
+  "左": [
+    "Left",
+    "左側"
+  ],
+  "顶": [
+    "Top",
+    "上面"
+  ],
+  "底": [
+    "Base",
+    "底面"
+  ],
+  "横滑画面翻到相机正面，看看镜片下的光圈。也能从六面图直接选方向。": [
+    "Swipe to the front to see the iris under the lens. Or choose a side in Six views.",
+    "正面にスワイプしてレンズの絞りを確認。六面図からも選べます。"
+  ],
+  "从前面看，镀膜后的九片叶片围出通光孔。左边是握柄和机身挂带。": [
+    "Nine blades form the aperture behind the coated glass. The grip and strap are on the left.",
+    "コーティングガラスの奥には九枚の絞り羽根。左にはグリップとストラップがあります。"
+  ],
+  "镜筒朝左伸出。靠近挂耳下方的长方形盖板，标着 I/O。": [
+    "The lens extends to the left. The rectangular cover below the lug is marked I/O.",
+    "左に伸びる鏡筒。ストラップ金具の下には I/O と書かれた長方形のカバー。"
+  ],
+  "画框对准雪线的圆顶。六间防雪廊从山脚接到右侧的升降井。": [
+    "The viewfinder frames the dome at Snowline. Six snow sheds lead to the lift on the right.",
+    "ファインダーの中は雪線のドーム。六区画の覆道が右の昇降路へ続きます。"
+  ],
+  "挂带穿过左边的金属环，背部略微凸出的是取景窗。": [
+    "The strap passes through the metal ring on the left. The small bump is the viewfinder.",
+    "左の金属環にストラップが通り、背面にはファインダーが少し突き出しています。"
+  ],
+  "两只滚花转盘之间是热靴。靠近后沿的两排触点藏在滑槽里。": [
+    "The hot shoe sits between the two dials. Two rows of contacts hide in the rear groove.",
+    "二つのダイヤルの間にホットシュー。後ろの溝には二列の接点が隠れています。"
+  ],
+  "从底部看，长方形仓盖与圆形接口分居两侧。镜筒向前突出。": [
+    "A rectangular cover faces a round socket. The lens barrel projects forwards.",
+    "長方形の蓋と丸い端子が両側にあり、鏡筒は前方に突き出します。"
+  ],
+  "横滑翻图，看看透明壳里的磁带绕过了哪些导轮。也可以直接打开六面图。": [
+    "Swipe or open Six views to trace the tape through the clear shell.",
+    "スワイプか六面図で、透明なケースの中のテープの道筋をたどれます。"
+  ],
+  "A 面朝上，左边带盘更满。两侧导轮让带基平直地贴着下沿经过。": [
+    "Side A: the left reel is fuller. Guides keep the tape straight along the bottom edge.",
+    "A 面では左のリールに多く巻かれ、下端のテープを左右のガイドが支えています。"
+  ],
+  "侧面有两条合缝。中间是深色框架，两面各压一块透明盖板。": [
+    "Two seams run along the side. Clear covers sandwich the dark frame.",
+    "側面には二本の継ぎ目。黒いフレームを透明カバーが挟みます。"
+  ],
+  "B 面朝上，较满的带盘来到右侧。可以对照轴孔和下沿的导轮。": [
+    "Side B: the fuller reel is on the right. Compare the hubs and lower guides.",
+    "B 面では右のリールが大きくなります。軸穴と下のガイドを比べてみよう。"
+  ],
+  "从左边看，侧边的定位块嵌在中框上。盖板外侧略微凸起的是轴圈。": [
+    "The locator sits in the middle frame. The ring projects slightly from the cover.",
+    "位置決め部品は中枠に、軸のリングはカバーの外側に見えます。"
+  ],
+  "顶面两端各有一块凸起的卡舌，夹在盖板与中框之间。": [
+    "A tab at either end sits between the cover and frame.",
+    "上面の両端で、カバーと中枠に爪が挟まれています。"
+  ],
+  "两边的角码保护导轮。中间留出一段带基，铜簧从背后托住压带垫。": [
+    "Corners protect the guides. In the middle, a brass spring backs the pressure pad.",
+    "両端の金具がガイドを守り、中央の銅ばねがパッドを支えます。"
+  ],
+  "横滑翻看终端的六个面，或者打开六面图，在顶视图里找一找两个拾音口。": [
+    "Swipe around the receiver. Open Six views and look for the twin microphones on top.",
+    "スワイプで端末の各面を確認。六面図の上面で二つの集音口を探そう。"
+  ],
+  "液晶屏下方是信号锁定键。看右下角的小孔阵列，扬声器藏在里面。": [
+    "The signal lock is below the LCD. Speaker holes sit at the lower right.",
+    "液晶画面の下に信号ロックキー。右下の小さな穴の奥にスピーカーがあります。"
+  ],
+  "连接开关在防滑条上方。右侧凸出机身的是电池外壳。": [
+    "The switch is above the grip. The battery housing extends to the right.",
+    "滑り止めの上にスイッチ。右に突き出しているのは電池ケースです。"
+  ],
+  "电池上方标着解锁方向。顺着边缘可以看到扣位和两排防滑纹。": [
+    "An arrow shows how to unlock the battery. Look for the latch and two rows of ridges.",
+    "電池の上に解除方向が示され、縁には留め具と二列の滑り止めがあります。"
+  ],
+  "锁定开关位于侧面上方，下方的挂绳从金属扣眼穿出。": [
+    "The lock sits high on the side. A strap emerges through the eyelet below.",
+    "側面の上にロック、下には金属の穴を通したストラップが見えます。"
+  ],
+  "天线和音量旋钮之间有两枚独立的拾音口，分别接入左右声道。": [
+    "Between the antenna and the volume knob are separate left and right microphone ports.",
+    "アンテナと音量つまみの間に左右独立の集音口があります。"
+  ],
+  "金属底托沿着机身的圆角收边。正面是扬声器，背后是可拆卸电池。": [
+    "A metal rim follows the corners. The speaker is at the front and the battery at the rear.",
+    "金属の縁が本体の丸みに沿い、前にスピーカー、後ろに電池があります。"
+  ],
+  "四个金属网轮支着仪器舱。点按或横滑浏览六个面，看看双目镜头和太阳翼。": [
+    "Four mesh wheels hold the cabin. Swipe to find the stereo cameras and solar panels.",
+    "四つの金網車輪が本体を支えます。スワイプして二眼カメラと太陽電池パネルを探そう。"
+  ],
+  "正面看到两组相机。高处是观测桅杆，前梁的两个小镜头朝向路面。": [
+    "The upper cameras survey the horizon. Two lower lenses point towards the ground.",
+    "上には観測用マストのカメラ。前の梁には路面を捉える二つのレンズ。"
+  ],
+  "右侧的前后轮通过连杆接入白色舱板下方，侧壁两处包有隔热层。": [
+    "Two links join the right wheels to the white side panel. Insulation covers two sections.",
+    "右の二輪はリンクで白い側板につながり、側面の二か所に断熱材があります。"
+  ],
+  "车尾贴着条码，细桅杆与弯曲的通信盘朝两个方向伸出。": [
+    "A barcode marks the rear. A slim mast and a dish extend in different directions.",
+    "車体後部にバーコード。細いマストと通信アンテナは別々の方向に伸びています。"
+  ],
+  "左侧轮毂正对视线。看交错的轮辐和压着网胎的两圈金属轮缘。": [
+    "The left hub shows crossed spokes and two rims holding the mesh tyre.",
+    "左のハブには交差するスポークと金網タイヤを押さえる二重のリムが見えます。"
+  ],
+  "两片太阳翼在舱顶展开，电池片按六行七列组合。": [
+    "Two solar panels span the roof, each with six rows of seven cells.",
+    "屋根の二枚の太陽電池パネルには、それぞれ縦六列、横七列のセルが並びます。"
+  ],
+  "底梁架在四轮之间，转向节上伸出的两对拉杆连到车架。": [
+    "The lower beam spans all four wheels. Two pairs of steering rods join the chassis.",
+    "四輪の間に底梁が渡り、二対の操舵ロッドが車体につながります。"
+  ],
+  "内圈托住地球，月球沿最外侧刻度行走。六面图可以从上方看轮系。": [
+    "The inner ring cradles Earth. The Moon follows the outer scale. Use the top view to see the gears.",
+    "内輪に地球、外周の目盛りに沿って月が動きます。上面からは歯車が見えます。"
+  ],
+  "正面能看到地轴的倾角和金色子午圈。下方的小字标识仪器编号。": [
+    "The tilted axis and golden meridian are visible. The instrument number is below.",
+    "地軸の傾きと金色の子午環が見えます。下の小さな文字は機器番号です。"
+  ],
+  "右侧露出驱动旋钮、小轮和表圈下的间隙。": [
+    "The right side reveals the drive knob, the pinion and a gap under the bezel.",
+    "右側には駆動つまみ、小歯車、外枠の下の隙間が見えます。"
+  ],
+  "背面的金属背圈和支座分别从上、下两端支承地轴。": [
+    "A metal ring and bracket hold the axis at either end.",
+    "背面の金属環と支柱が上下から地軸を支えます。"
+  ],
+  "左视图里月球的支柱正好落在长臂上，与短臂的配重相对。": [
+    "The Moon sits on the long arm, opposite the counterweight on the short arm.",
+    "長いアームに載る月の向かい側には短いアームの重りがあります。"
+  ],
+  "从顶面看，大齿轮与小齿轮在刻度盘内侧啮合，月球臂指向其中一格。": [
+    "Seen from above, the gears mesh inside the dial and the lunar arm points to a tick.",
+    "上から見ると大小の歯車がかみ合い、月のアームが目盛りを指します。"
+  ],
+  "底板上一共四只减振脚，边缘是两圈材质不同的金属边。": [
+    "Four rubber feet cushion the base, edged with two different metal rings.",
+    "底板には四つの防振脚。縁には素材が異なる金属リングが二重に並びます。"
+  ],
+  "静态预览": [
+    "Still preview",
+    "静止画"
+  ],
+  "视图": [
+    " view",
+    "図"
+  ],
+  "。点按或横滑翻图，也可按 A 或 D。": [
+    ". Tap, swipe or press A or D.",
+    "。タップ、スワイプ、または A・D キーで切り替え。"
+  ],
+  "退出全屏": [
+    "Exit fullscreen",
+    "全画面を終了"
+  ],
+  "浏览器没有允许全屏显示": [
+    "Your browser blocked fullscreen mode.",
+    "ブラウザが全画面表示を許可しませんでした。"
+  ],
+  " 个人终端": [
+    " Field Terminal",
+    " フィールド端末"
+  ],
+  "地形分层静态预览": [
+    "Terrain layers, still preview",
+    "地層のプレビュー"
+  ],
+  "地形分层，横拖旋转，竖拖调整层间距": [
+    "Drag sideways to rotate the layers and vertically to adjust their spacing.",
+    "横にドラッグで回転、縦にドラッグで地層の間隔を調整。"
+  ],
+  "返回完整建筑": [
+    "Show the whole building",
+    "建物全体に戻る"
+  ],
+  "全景": [
+    "Wide",
+    "全景"
+  ],
+  "返回全景 (0)": [
+    "Back to wide view (0)",
+    "全景に戻る (0)"
+  ],
+  "拖动平移": [
+    "Drag to pan",
+    "ドラッグで移動"
+  ],
+  "竖拖分层": [
+    "Drag for gaps",
+    "縦にドラッグで分層"
+  ],
+  "地形切片，横向拖动旋转，竖向拖动改变层间距。按 A、D 旋转，W、S 调节间距，Home 回正": [
+    "Drag sideways or press A/D to turn. Drag vertically or press W/S to change spacing. Home resets.",
+    "横にドラッグまたは A・D で回転。縦にドラッグまたは W・S で間隔調整。Home でリセット。"
+  ],
+  "建筑静态预览": [
+    "Static site preview",
+    "建物の静止画"
+  ],
+  "立体建筑总图，按 W A S D 转向": [
+    "3D site. W A S D to turn",
+    "立体模型。W A S D で回転"
+  ],
+  "。双指或加减键变焦，按住 Shift 滚轮缩放。放大后拖动平移，按 0 返回全景。": [
+    ". Pinch or use +/− to zoom, or Shift-scroll. Drag to pan. Press 0 to zoom out.",
+    "。ピンチ、＋/−、または Shift とホイールで拡大縮小。ドラッグで移動。0 で全景へ。"
+  ],
+  "近观，拖动平移，按零返回全景": [
+    "Close-up. Drag to pan, 0 to zoom out.",
+    "拡大中。ドラッグで移動、0 で全景に戻ります。"
+  ],
+  "返回全景": [
+    "Return to wide view",
+    "全景に戻る"
+  ],
+  "退出": [
+    "Exit ",
+    "終了："
+  ],
+  "检视": [
+    "Inspect ",
+    "部品："
+  ],
+  "前轮转角": [
+    "Steering",
+    "操舵角"
+  ],
+  "月面车辙": [
+    "Tracks",
+    "月面の轍"
+  ],
+  "月球臂方位": [
+    "Moon arm",
+    "月の傾き"
+  ],
+  "月相推演": [
+    "Phases",
+    "月相"
+  ],
+  "已展开": [
+    "Expanded",
+    "展開済み"
+  ],
+  "把当前角度带到「": [
+    "Use this angle on the “",
+    "この角度を「"
+  ],
+  "」海报": [
+    "” poster",
+    "」に反映"
+  ],
+  "斜视": [
+    "Tilt",
+    "斜視"
+  ],
+  "返回斜视 (O)": [
+    "Return to oblique view (O)",
+    "斜め視点に戻る (O)"
+  ],
+  "地形斜视": [
+    "Oblique view",
+    "斜め視点"
+  ],
+  " 度": [
+    " degrees",
+    " 度"
+  ],
+  "进入站点": [
+    "Open",
+    "駅へ"
+  ],
+  "进入": [
+    "Open ",
+    "移動："
+  ],
+  "全线地形，拖动旋转，点击站标选择，再次点击进入": [
+    "Route map. Drag to rotate. Tap a station to select, then tap again to enter.",
+    "全域地図。ドラッグで回転。駅をタップで選択し、もう一度タップで移動。"
+  ],
+  "建筑视图": [
+    " model",
+    "の模型"
+  ],
+  "收起导航": [
+    "Collapse menu",
+    "ナビを閉じる"
+  ],
+  "握柄": [
+    "Grip",
+    "グリップ"
+  ],
+  "从内向外是固定板、带纹橡胶、黄条和锁片。缩短行程，看螺钉怎样穿过锁片。": [
+    "Plate, rubber, yellow trim and latch. Reduce the gap to see the screws pass through the latch.",
+    "固定板、ゴム、黄色の帯、留め板の順です。間隔を縮めてねじの通り道を見てみよう。"
+  ],
+  "顶盖": [
+    "Top",
+    "上蓋"
+  ],
+  "分开底板、接点排、外壳与机顶热靴。两枚旋钮的滚花环和顶片各有一层。": [
+    "Separate the plate, contacts, case and hot shoe. Both dials split into a textured ring and cap.",
+    "底板、接点、外装、ホットシューを分解。二つのつまみもリングと天板に分かれます。"
+  ],
+  "前镜组": [
+    "Lens",
+    "レンズ"
+  ],
+  "沿光轴看三片镀膜玻璃、九片光圈叶片和前压圈。光圈值与「光圈叶片」海报联动。": [
+    "Look through three lenses at the nine blades and retaining ring. Aperture links to the Iris print.",
+    "三枚のレンズの先に九枚の絞り羽根と押さえ環。絞り値は「絞り羽根」と連動します。"
+  ],
+  "卷盘": [
+    "Reels",
+    "リール"
+  ],
+  "两盘的卷径不同。沿轴拉出轮芯、止推圈和支承片，就能看见轴孔内壁。": [
+    "The reels have different diameters. Pull the hubs and washers apart to see inside the bore.",
+    "巻き径が異なる二つのリール。軸に沿ってハブと座金を外すと軸穴が見えます。"
+  ],
+  "前壳": [
+    "Shell",
+    "前面カバー"
+  ],
+  "透明面板与防刮圈分离。继续拉开，可以看见读数窗、上标贴与四颗角螺钉。": [
+    "Pull off the clear cover and guard rings to reveal the window, label and four corner screws.",
+    "透明なカバーと保護リングを外すと窓、ラベル、四隅のねじが見えます。"
+  ],
+  "导轮": [
+    "Guide",
+    "ガイド"
+  ],
+  "从侧面看滚筒、轴心、垫圈和黄色轴帽。合拢时，磁带沿着导轮贴住下沿压带垫。": [
+    "A yellow cap holds each roller. When assembled, the guides feed the tape past the pressure pad.",
+    "黄色のキャップがローラーを固定。組み立てるとテープがガイドに沿ってパッドを通ります。"
+  ],
+  "调节旋钮": [
+    "Dial",
+    "つまみ"
+  ],
+  "滚花筒、压环、刻度指针沿同一根轴升起。另一侧天线和端盖之间留有绝缘圈。": [
+    "The barrel, ring and pointer lift along one axis. An insulator separates the antenna and cap.",
+    "筒と押さえ環、指針は一つの軸に沿って上昇。反対側にはアンテナの絶縁環があります。"
+  ],
+  "显示屏": [
+    "Display",
+    "表示部"
+  ],
+  "拉开保护玻璃和液晶板，看后面的驱动板与接点。屏幕读数与「信号采集」联动。": [
+    "Lift the glass and LCD to see the board and contacts. The reading follows the Signal print.",
+    "ガラスと液晶の奥に回路基板と接点があります。表示は「信号採取」と連動します。"
+  ],
+  "电源模块": [
+    "Power",
+    "電源"
+  ],
+  "分离背盖和导轨。电池内侧的七块触点与机背的弹片一一对齐。": [
+    "Slide off the cover and rails. Seven battery contacts line up with springs on the back.",
+    "カバーとレールを外すと電池の七つの接点と背面のばねが対応します。"
+  ],
+  "前轮": [
+    "Wheel",
+    "前輪"
+  ],
+  "交叉轮辐连着网胎和轴套。展开前轮，沿轴找出止推环、轮毂和黄色轴帽。": [
+    "Crossed spokes connect the mesh tyre to the axle. Follow the shaft to the hub and yellow cap.",
+    "交差するスポークが金網タイヤと軸をつなぎます。軸に沿ってハブと黄色のキャップを探そう。"
+  ],
+  "桅杆": [
+    "Mast",
+    "マスト"
+  ],
+  "仪器桅杆从导套伸出，双目镜座分开。两枚镜片和压圈都沿光轴向前。": [
+    "The mast rises from its sleeve. The twin lenses and retaining rings slide forwards.",
+    "マストが筒から伸び、左右のレンズと押さえ環が前へ滑ります。"
+  ],
+  "太阳翼": [
+    "Panel",
+    "太陽電池"
+  ],
+  "两片翼绕中央铰点展开。每片有四十二块电池，底架、反光背板和压条各走一层。": [
+    "Each hinged wing holds 42 cells. Separate the base, reflective back and rails.",
+    "中央から開くパネルには各 42 枚のセル。架台、反射板、押さえが分離します。"
+  ],
+  "传动轮系": [
+    "Drive",
+    "歯車列"
+  ],
+  "四十齿主轮与二十齿小轮逆向旋转。拆下轴帽和压圈，看看轮与轴套怎样定位。": [
+    "The 40-tooth gear and its 20-tooth pinion turn in opposite directions. Remove the cap to see the axle.",
+    "歯数 40 と 20 の歯車は逆方向に回転。キャップを外して軸の位置を確認できます。"
+  ],
+  "地轴": [
+    "Axis",
+    "地軸"
+  ],
+  "两端的轴帽沿地轴分开，黄铜子午圈留在底座上。球面画的是简化的陆海轮廓。": [
+    "The caps slide apart along the axis. The brass meridian stays on the base beneath the globe.",
+    "地軸に沿って両端のキャップが分離。真鍮の子午環は地球儀の台に残ります。"
+  ],
+  "月球臂": [
+    "Arm",
+    "月の腕"
+  ],
+  "长臂托着月球，短臂下是配重。沿支柱分开球座、月球和顶针，合拢后与「月相推演」联动。": [
+    "The long arm carries the Moon; the short arm holds a weight. Once joined, the arm follows Phases.",
+    "長い腕が月を、短い腕が重りを支えます。組み立てると「月相」と連動します。"
+  ],
+  "雪线": [
+    "Studio",
+    "スタジオ"
+  ],
+  "海岸": [
+    "Coast",
+    "海辺"
+  ],
+  "赤沙": [
+    "Starlight Stage",
+    "星明かりの舞台"
+  ],
+  "相机背屏，最近在": [
+    "Rear screen. Last frame at ",
+    "カメラ背面。直近の撮影地："
+  ],
+  "的取景": [
+    "",
+    "で撮影"
+  ],
+  "相机正面": [
+    "Camera front",
+    "カメラ正面"
+  ],
+  "点按或横滑翻图": [
+    "Tap or swipe",
+    "タップかスワイプ"
+  ],
+  "正在准备三维视图": [
+    "Loading 3D",
+    "3D を準備中"
+  ],
+  "再次点按标签返回": [
+    "Tap again to return",
+    "再タップで戻る"
+  ],
+  "点按标签查看零件": [
+    "Tap a label",
+    "ラベルで部品表示"
+  ],
+  "，在新标签页打开项目": [
+    ", opens in a new tab",
+    "、新しいタブで開く"
+  ],
+  "的合成信号，振幅 ": [
+    " signal, level ",
+    "の合成信号、振幅 "
+  ],
+  "%。到手记的「信号采集」可以重新取样。": [
+    "%. Resample it with the Signal print.",
+    "%。「信号採取」で再びサンプリングできます。"
+  ],
+  "检视 · ": [
+    "Part · ",
+    "部品 · "
+  ],
+  "返回部件总览": [
+    "Back to all parts",
+    "全体に戻る"
+  ],
+  "合拢零件": [
+    "Assemble",
+    "組立"
+  ],
+  "合拢": [
+    "Assemble",
+    "組み立て"
+  ],
+  "分解": [
+    "Explode",
+    "分解"
+  ],
+  "零件 (C)": [
+    " parts (C)",
+    " (C)"
+  ],
+  "开启自转": [
+    "Spin",
+    "自動回転"
+  ],
+  "的静态预览": [
+    " preview",
+    "のプレビュー"
+  ],
+  "模型静态预览": [
+    "Model preview",
+    "模型プレビュー"
+  ],
+  "模型分解。可点按图签或按数字 1、2、3 选择零件。": [
+    "Model exploded. Tap a label or press 1, 2 or 3 to inspect a part.",
+    "分解しました。ラベルまたは 1、2、3 で部品を確認。"
+  ],
+  "模型合拢": [
+    "Model assembled",
+    "組立完了"
+  ],
+  "未生成图片": [
+    "Image unavailable",
+    "画像がありません"
+  ],
+  "，取景倍率 ": [
+    ", zoom ",
+    "、撮影倍率 "
+  ],
+  "此窗口无法导出图片，请用离线单页或本地预览打开。": [
+    "Unable to export here. Try the offline page or local preview.",
+    "この画面では保存できません。オフライン版またはローカルプレビューをご利用ください。"
+  ],
+  "剪影 ": [
+    "Silhouette ",
+    "影絵 "
+  ],
+  "%，彩色 ": [
+    "%, colour ",
+    "%、カラー "
+  ],
+  "海岸原画": [
+    "Coast art",
+    "海岸の原画"
+  ],
+  "原画景深": [
+    "Art depth",
+    "原画の奥行き"
+  ],
+  "多层景深": [
+    "Depth layers",
+    "多層の奥行き"
+  ],
+  "原画对照": [
+    "Art comparison",
+    "原画比較"
+  ],
+  "原片对照": [
+    "Photo comparison",
+    "写真比較"
+  ],
+  "2.1 海岸环线原画": [
+    "2.1 Coast Loop illustration",
+    "2.1 海岸環状線の原画"
+  ],
+  "剪影对照，左右拖动分界线，双击切换全幅": [
+    "Drag the divider to compare. Double-click for full frame.",
+    "境界を左右に動かして比較。ダブルクリックで全面表示。"
+  ],
+  "四层景深": [
+    "Four depth layers",
+    "四層の奥行き"
+  ],
+  "转回正面": [
+    "Front",
+    "正面へ"
+  ],
+  "查看背屏": [
+    "Screen",
+    "背面へ"
+  ],
+  "，最近取景 ": [
+    ", latest shot: ",
+    "、直近の写真："
+  ],
+  "暂停演变": [
+    "Pause animation",
+    "アニメーションを停止"
+  ],
+  "播放演变": [
+    "Play animation",
+    "アニメーションを再生"
+  ],
+  "穹顶": [
+    "dome",
+    "ドーム"
+  ],
+  "白塔": [
+    "white tower",
+    "白い塔"
+  ],
+  "天线": [
+    "antennas",
+    "アンテナ"
+  ],
+  "看地月仪": [
+    "Orrery",
+    "地球・月儀へ"
+  ],
+  "看巡视车": [
+    "Rover",
+    "探査車へ"
+  ],
+  "已恢复山脊原版": [
+    "Original Ridge print restored",
+    "稜線を元に戻しました"
+  ],
+  "纸带记录仪": [
+    "Paper tape recorder",
+    "紙テープ記録計"
+  ],
+  "正在试打，不会写入随记": [
+    "Test printing. No note will be saved.",
+    "試し打ち中。ログには保存されません。"
+  ],
+  "正在读取随记…": [
+    "Loading…",
+    "読み込み中…"
+  ],
+  "没有找到匹配的随记。": [
+    "No matching notes.",
+    "一致する記録はありません。"
+  ],
+  "还没有随记。写下第一条想法或吐槽吧。": [
+    "No notes yet.",
+    "まだ記録はありません。"
+  ],
+  "还没有公开的随记。": [
+    "No public notes yet.",
+    "公開された記録はまだありません。"
+  ],
+  "已显示 ": [
+    "Showing ",
+    "表示中："
+  ],
+  " 条": [
+    " notes",
+    " 件"
+  ],
+  "我的随记": [
+    "My notes",
+    "自分の記録"
+  ],
+  "公开记录读取失败。": [
+    "Unable to load public notes.",
+    "公開ログを読み込めません。"
+  ],
+  "三倍校样镜。可拖动或按 W、A、S、D 调整。": [
+    "3× loupe. Drag or use W A S D.",
+    "3 倍ルーペ。ドラッグか W A S D で移動。"
+  ],
+  "已生成 2000 × 2800 PNG": [
+    "2000 × 2800 PNG ready",
+    "2000 × 2800 PNG を作成"
+  ],
+  "生成图片失败，请重试": [
+    "Export failed. Try again.",
+    "作成できません。再度お試しください。"
+  ],
+  "查看沿线底片": [
+    "View negatives",
+    "沿線のネガを見る"
+  ],
+  "前往": [
+    "Go to ",
+    "移動："
+  ],
+  "，查看沿线底片": [
+    ", show negatives",
+    "、沿線のネガを見る"
+  ],
+  "沿线换站，再点站名看底片": [
+    "Change station; tap its name for photos",
+    "駅を移動、駅名でネガを表示"
+  ],
+  "切换白模与线稿": [
+    "Toggle clay and line views",
+    "白模型と線画を切り替え"
+  ],
+  "拆开地层，上下拖动调间距": [
+    "Split layers; drag up or down for spacing",
+    "分層し、上下に動かして間隔を調整"
+  ],
+  "开全线图，再切换俯视": [
+    "Open the map; switch to top view",
+    "全域地図と俯瞰表示"
+  ],
+  "截取剖面，印成海报": [
+    "Cut a section and make a print",
+    "断面を切り出して印刷"
+  ],
+  "放大、缩小或回到全景": [
+    "Zoom in, out or reset",
+    "拡大、縮小、全景に戻る"
+  ],
+  "切换展品，拖动旋转": [
+    "Change model; drag to rotate",
+    "模型を選択、ドラッグで回転"
+  ],
+  "缩放，按住 Shift 拖动平移": [
+    "Zoom; Shift-drag to pan",
+    "拡大縮小、Shift とドラッグで移動"
+  ],
+  "分解展品，按 1 至 3 查看零件": [
+    "Explode model; 1–3 inspect parts",
+    "模型を分解、1〜3 で部品を確認"
+  ],
+  "点云显示与重置视角": [
+    "Toggle points or reset view",
+    "点群表示、視点リセット"
+  ],
+  "展开六面图，点选观察方向": [
+    "Open Six views and pick a side",
+    "六面図で方向を選択"
+  ],
+  "滑尺": [
+    "Slider",
+    "スライダー"
+  ],
+  "调转角、方位或拆解行程": [
+    "Adjust steering, angle or spacing",
+    "操舵角、方位、間隔を調整"
+  ],
+  "翻看八张海报，也可横拖": [
+    "Browse eight posters or swipe across",
+    "八枚を切り替え、横スワイプも可"
+  ],
+  "空格": [
+    "Space",
+    "空白"
+  ],
+  "暂停或继续动图": [
+    "Pause or resume the animation",
+    "一時停止・再生"
+  ],
+  "上滑拆版，下滑合版": [
+    "Split or merge plates; up or down also works",
+    "上下スワイプで分版・合成"
+  ],
+  "查看底纸、图形或字版": [
+    "Isolate paper, artwork or type",
+    "用紙・図版・文字版の個別表示"
+  ],
+  "打开大图，可保存图样": [
+    "Enlarge and save the poster",
+    "拡大してポスターを保存"
+  ],
+  "大图里开关校样镜，也可长按": [
+    "Toggle loupe or press and hold",
+    "ルーペ切り替え、長押しも可"
+  ],
+  "换场景，滚轮切页，双击放大": [
+    "Change scene; double-click to zoom",
+    "風景を変更、ダブルクリックで拡大"
+  ],
+  "景深开关，海岸可换原画": [
+    "Depth; original art at Coast Loop",
+    "奥行き、海岸では原画に切り替え"
+  ],
+  "拖动分界线对照剪影": [
+    "Drag the divider to compare",
+    "境界をドラッグして影絵と比較"
+  ],
+  "拆开底片，按 1 至 4 看单层": [
+    "Split film; 1–4 select a layer",
+    "分解後、1〜4 で層を選択"
+  ],
+  "构图网格与重置取景": [
+    "Toggle grid or reset framing",
+    "グリッド・構図をリセット"
+  ],
+  "拍下画面，另存相纸": [
+    "Capture and save a print",
+    "撮影して写真を保存"
+  ],
+  "打开信息终端": [
+    "Open the field log",
+    "記録端末を開く"
+  ],
+  "站名": [
+    "Station",
+    "駅名"
+  ],
+  "定位到记录所在的站点": [
+    "Locate the station for an entry",
+    "記録した駅へ移動"
+  ],
+  "按日期或正文查找": [
+    "Find notes by text or date",
+    "日付や本文で検索"
+  ],
+  "筛选": [
+    "Filter",
+    "絞り込み"
+  ],
+  "查看想法或吐槽": [
+    "Filter ideas or rants",
+    "アイデア・ひとことを選択"
+  ],
+  "滚动": [
+    "Scroll",
+    "スクロール"
+  ],
+  "沿时间线阅读": [
+    "Read the timeline",
+    "時系列で読む"
+  ],
+  "退出搜索框或返回首页": [
+    "Exit search or go home",
+    "検索を終了、またはホームへ"
+  ],
+  "呼出转盘，右上角切换明暗": [
+    "Open dial; top right switches theme",
+    "ダイヤルを開き、右上で明暗切替"
+  ],
+  "展开导览，选中后回车": [
+    "Open menu; press Enter to choose",
+    "ナビを開き、Enter で決定"
+  ],
+  "在首页和作品间切换": [
+    "Move between sections",
+    "ホームと作品を切り替え"
+  ],
+  "开启或关闭界面音效": [
+    "Toggle sound effects",
+    "操作音を切り替え"
+  ],
+  "退出当前视图或返回首页": [
+    "Close the view or go home",
+    "現在の画面を閉じるかホームへ"
+  ],
+  "拖动": [
+    "Drag",
+    "ドラッグ"
+  ],
+  "单指转动，双指缩放，双击回正": [
+    "Turn, pinch to zoom, double-tap to reset",
+    "一本指で回転、二本指で拡大、二度タップで戻す"
+  ],
+  "拖动标尺": [
+    "Ruler",
+    "目盛り"
+  ],
+  "沿线切换站点": [
+    "Move between stations",
+    "沿線の駅を切り替え"
+  ],
+  "点站名": [
+    "Station",
+    "駅名"
+  ],
+  "点当前站展开底片": [
+    "Tap current station for negatives",
+    "現在の駅名でネガを見る"
+  ],
+  "切俯视或点站名定位": [
+    "Top view or tap a station",
+    "俯瞰表示、駅名で場所を選択"
+  ],
+  "选分层，竖拖调整间距": [
+    "Split layers and drag for spacing",
+    "分層後に縦に動かして間隔調整"
+  ],
+  "拖动剖切线，印成海报": [
+    "Move the cut and make a print",
+    "切断線を動かして印刷"
+  ],
+  "缩略图": [
+    "Thumb",
+    "サムネイル"
+  ],
+  "点选要看的模型": [
+    "Choose a model",
+    "模型を選択"
+  ],
+  "转模型或调节滑尺": [
+    "Turn model or adjust slider",
+    "模型を回転、スライダーを調整"
+  ],
+  "双指": [
+    "Pinch",
+    "二本指"
+  ],
+  "缩放或平移画面": [
+    "Zoom or pan the view",
+    "拡大縮小・移動"
+  ],
+  "点编号，拖尺调间距": [
+    "Pick a part and adjust the gap",
+    "部品を選び、目盛りで間隔調整"
+  ],
+  "切换点云或查看六面图": [
+    "Show points or six views",
+    "点群表示と六面図"
+  ],
+  "双击": [
+    "Double-tap",
+    "二度タップ"
+  ],
+  "回到初始视角": [
+    "Restore the original view",
+    "最初の視点に戻る"
+  ],
+  "左右滑": [
+    "Swipe",
+    "横スワイプ"
+  ],
+  "翻看八张海报": [
+    "Browse eight prints",
+    "八枚のポスターを切り替え"
+  ],
+  "上滑": [
+    "Swipe up",
+    "上へ"
+  ],
+  "分开三层印版": [
+    "Separate the three plates",
+    "三枚の版を分ける"
+  ],
+  "下滑": [
+    "Swipe down",
+    "下へ"
+  ],
+  "合成整张海报": [
+    "Combine all plates",
+    "すべての版を合成"
+  ],
+  "调月相或前轮转角": [
+    "Adjust moon phase or steering",
+    "月相や前輪の角度を調整"
+  ],
+  "轻点": [
+    "Tap",
+    "タップ"
+  ],
+  "打开大图，可保存海报": [
+    "Enlarge and save the print",
+    "拡大してポスターを保存"
+  ],
+  "长按大图": [
+    "Hold",
+    "長押し"
+  ],
+  "移动校样镜查看细节": [
+    "Move the loupe to inspect details",
+    "ルーペで細部を確認"
+  ],
+  "切换拍摄地点": [
+    "Change location",
+    "撮影場所を変更"
+  ],
+  "捏合缩小，张开放大": [
+    "Pinch to zoom in or out",
+    "ピンチで拡大縮小"
+  ],
+  "单指拖动": [
+    "Drag",
+    "一本指"
+  ],
+  "放大后移动取景范围": [
+    "Pan after zooming in",
+    "拡大した画面を動かす"
+  ],
+  "对照剪影，海岸可换原画": [
+    "Compare or see the coastal illustration",
+    "影絵と比較、海岸では原画に切替"
+  ],
+  "逐层查看景物": [
+    "Inspect each layer",
+    "層ごとに確認"
+  ],
+  "快门": [
+    "Shutter",
+    "シャッター"
+  ],
+  "查看随记所在的站点": [
+    "See where a note was made",
+    "記録した駅を見る"
+  ],
+  "输入日期或正文片段": [
+    "Enter a date or phrase",
+    "日付や本文の一部を入力"
+  ],
+  "切换想法或吐槽": [
+    "Choose ideas or rants",
+    "アイデア・ひとことを選択"
+  ],
+  "上下滑": [
+    "Swipe",
+    "上下操作"
+  ],
+  "阅读公开随记": [
+    "Read public notes",
+    "公開ログを読む"
+  ],
+  "切换其他栏目": [
+    "Go to another section",
+    "他の項目へ"
+  ],
+  "设置": [
+    "Settings",
+    "設定"
+  ],
+  "调整音效和动效": [
+    "Change sound and motion",
+    "音と動きを調整"
+  ],
+  "点导航": [
+    "Menu",
+    "ナビ"
+  ],
+  "开转盘，可切换明暗": [
+    "Open dial; change theme",
+    "ダイヤルと明暗の切り替え"
+  ],
+  "拖动转盘": [
+    "Dial",
+    "ダイヤル"
+  ],
+  "选栏目，点中心进入": [
+    "Select a section; tap centre to enter",
+    "選択後に中央をタップで開く"
+  ],
+  "长按导航": [
+    "Hold menu",
+    "ナビ長押し"
+  ],
+  "滑向栏目，松手进入": [
+    "Slide to a section and release",
+    "項目まで動かして離す"
+  ],
+  "点证件翻面": [
+    "Tap the pass to flip it",
+    "カードをタップして裏返す"
+  ],
+  "点站名回到全线图": [
+    "Return to the route map",
+    "全域地図に戻る"
+  ],
+  "当前为静态图": [
+    "Static preview mode",
+    "静止画モード"
+  ],
+  "切换线稿或地层剖图": [
+    "Switch to lines or layers",
+    "線画と地層を切り替え"
+  ],
+  "展开地形剖层图": [
+    "Show terrain layers",
+    "地層を表示"
+  ],
+  "点展品": [
+    "Model",
+    "模型"
+  ],
+  "切换静态预览": [
+    "Change still preview",
+    "プレビューを切り替え"
+  ],
+  "逐个方向查看图纸": [
+    "Browse drawings by direction",
+    "方向別の図面を表示"
+  ],
+  "向前或向后翻图": [
+    "Previous or next image",
+    "前後の画像へ"
+  ],
+  "展开六个视角": [
+    "Open all six views",
+    "六面図を開く"
+  ],
+  "点图纸": [
+    "Drawing",
+    "図面"
+  ],
+  "查看该方向的线稿": [
+    "Show the selected line drawing",
+    "選んだ方向の線画を表示"
+  ],
+  "回到展品预览": [
+    "Return to the model",
+    "模型に戻る"
+  ],
+  "切换展品，静态图模式": [
+    "Change model in still mode",
+    "静止画の模型を切り替え"
+  ],
+  "展开六面图": [
+    "Open Six views",
+    "六面図を開く"
+  ],
+  "在六面图中选择方向": [
+    "Choose a side in Six views",
+    "六面図で方向を選択"
+  ],
+  "聚焦画面后翻图，也可横滑": [
+    "Focus image to cycle, or swipe",
+    "画像を選択して移動、スワイプも可"
+  ],
+  "离开当前视图": [
+    "Close this view",
+    "この画面を閉じる"
+  ],
+  "单独查看": [
+    "Isolate ",
+    "個別表示："
+  ],
+  "全部四层": [
+    "All four layers",
+    "全四層"
+  ],
+  "选择方向查看线稿": [
+    "Choose a side for its drawing",
+    "方向を選んで線画を表示"
+  ],
+  "卫星过境": [
+    "Transit",
+    "衛星通過"
+  ],
+  "单独显示": [
+    " only",
+    "のみ表示"
+  ],
+  "合拢印版": [
+    "Merge plates",
+    "版を合成"
+  ],
+  "已拆版。选择底纸、图形或字版可单独查看。": [
+    "Plates separated. Choose paper, art or type to view it alone.",
+    "分版しました。用紙・図版・文字版のどれかを単独で表示できます。"
+  ],
+  "地形拓印": [
+    "Relief",
+    "地形拓本"
+  ],
+  "平看是等高线。把纸面倾斜，山谷会从一叠细线中升起来。": [
+    "Tilt the contours and see a valley rise out of fine lines.",
+    "紙を傾けると、細い等高線の束から谷が浮かびます。"
+  ],
+  "倾角": [
+    "Tilt",
+    "傾き"
+  ],
+  "信号采集": [
+    "Signal",
+    "信号採取"
+  ],
+  "把一个周期折成圆环。调节振幅，看线圈随波形起伏。": [
+    "Bend a cycle into a ring. Adjust its amplitude to see the coil move.",
+    "波形を一周分の輪にし、振幅を変えてコイルの動きを観察します。"
+  ],
+  "振幅": [
+    "Level",
+    "振幅"
+  ],
+  "山脊剖面": [
+    "Ridge",
+    "稜線断面"
+  ],
+  "从远到近排开九十四道山脊。日轮下沉时，山影沿着纸边移动。": [
+    "As the sun sets, shadows travel across 94 ridges.",
+    "並ぶ 94 本の稜線。日が沈むと山影が紙を渡ります。"
+  ],
+  "日高": [
+    "Sun",
+    "太陽高度"
+  ],
+  "光圈叶片": [
+    "Iris",
+    "絞り羽根"
+  ],
+  "九片叶片各自绕固定支点转动。光圈越小，留在孔内的风景越少。": [
+    "Nine blades pivot around fixed points. Close them to narrow the view.",
+    "九枚の羽根が支点を中心に回り、絞ると風景が小さくなります。"
+  ],
+  "光圈": [
+    "Aperture",
+    "絞り"
+  ],
+  "拖动相位，看日照边界划过月面。再把角度带到月球臂上。": [
+    "Move the shadow across the Moon. Try the same angle on the orrery.",
+    "月面の明暗の境界を動かして、地球・月儀にも同じ角度を反映できます。"
+  ],
+  "相位": [
+    "Phase",
+    "月相"
+  ],
+  "内轮比外轮走得短。调节转角，对照两道车辙和前轮朝向。": [
+    "Steer the wheels and compare the tracks. The inner wheel travels less.",
+    "車輪を動かして轍を比較。内輪の方が短い距離を進みます。"
+  ],
+  "转角": [
+    "Steer",
+    "操舵角"
+  ],
+  "把站点的高程变成球面网点。沿弧线移动卫星，看太阳翼迎光的一面。": [
+    "Trace the satellite over a globe of elevation dots. Look for the sunlit panels.",
+    "標高を点で表した球面に沿って衛星を動かし、パネルの明るい側を観察。"
+  ],
+  "过境": [
+    "Pass",
+    "通過"
+  ],
+  "晨昏分界": [
+    "Dawn",
+    "明暗境界"
+  ],
+  "同一座山印两次。将冷色山脊倒过来，在晨光和夜色之间移动分界线。": [
+    "Print the mountain twice. Invert the cool ridges and shift the edge of dawn.",
+    "山を二度印刷し、寒色の稜線を逆さにして朝と夜の境界を動かします。"
+  ],
+  "分界": [
+    "Horizon",
+    "境界"
+  ],
+  "，证件图样 ": [
+    ", pass design ",
+    "、絵柄 "
+  ],
+  "背面": [
+    "back",
+    "裏面"
+  ],
+  "正面": [
+    "front",
+    "表面"
+  ],
+  "，点击翻面": [
+    ", tap to flip",
+    "、タップで裏返す"
+  ],
+  "翻到正面": [
+    "Front",
+    "表面へ"
+  ],
+  "背面，等高线球体。": [
+    "Back: contour globe. ",
+    "裏面、等高線の球体。"
+  ],
+  "正面，建筑白模。": [
+    "Front: clay model. ",
+    "表面、白模型。"
+  ],
+  "界面音效不可用": [
+    "Sound unavailable",
+    "操作音を利用できません"
+  ],
+  "三维程序无法加载": [
+    "Unable to load 3D view",
+    "3D 表示を読み込めません"
+  ],
+  "返回摄影稿 (B)": [
+    "Back to photo (B)",
+    "写真に戻る (B)"
+  ],
+  "返回海岸摄影稿": [
+    "Show coastal photo",
+    "海岸の写真に戻る"
+  ],
+  "海岸原画。": [
+    "Coast illustration. ",
+    "海岸の原画。"
+  ],
+  "海岸环线，2.1 原画": [
+    "Coast Loop, 2.1 artwork",
+    "海岸環状線、2.1 原画"
+  ],
+  "海岸环线，摄影稿": [
+    "Coast Loop, photo",
+    "海岸環状線、写真"
+  ],
+  "切换到深色导航": [
+    "Use dark navigation",
+    "ダークモードに切り替え"
+  ],
+  "深色导航": [
+    "Dark mode",
+    "ダークモード"
+  ],
+  "，当前站点 ": [
+    ", station: ",
+    "、現在の駅："
+  ],
+  "第 ": [
+    "Row ",
+    "第 "
+  ],
+  " 行": [
+    "",
+    " 行"
+  ],
+  "剖面已印入山脊海报": [
+    "Section printed on the Ridge poster",
+    "稜線ポスターに断面を印刷しました"
+  ],
+  "从{site}的高程中取三十一层等高线。倾斜纸面，看{feature}从山脊后方升起。": [
+    "Tilt the 31 contours of {site} to see the {feature} rise above the ridge.",
+    "{site}の等高線は31本。紙を傾けると、稜線の奥から{feature}が浮かびます。"
+  ],
+  "{site}的合成音 {pitch}。把一个周期折成环，打开音效后调节振幅可试听。": [
+    "{site} · {pitch}. Turn on sound and adjust the level to hear this loop.",
+    "{site}の合成音 {pitch}。音をオンにして振幅を変え、輪になった波形を聴いてみよう。"
+  ],
+  "把{site}的地形从远到近切成九十四道剖面。调节日高，看光线越过山脊。": [
+    "94 slices of {site}. Move the sun and watch the light cross the ridges.",
+    "{site}を奥から手前へ94の断面に。太陽の高さを変えると光が山を越えます。"
+  ],
+  "用{site}的高程排出网点。把首页那颗卫星沿弧线推向地平线，直到它转到背面。": [
+    "Dots mark the heights of {site}. Move the satellite over the horizon until it disappears.",
+    "{site}の標高を点で表現。衛星を地平線の向こうまで動かしてみよう。"
+  ],
+  "把{site}的山脊用冷暖两色各印一次。移动分界线，看它们在纸上交错。": [
+    "Warm and cool prints of {site}. Move the horizon to weave the two ridges together.",
+    "{site}の山並みを暖色と寒色で印刷。境界を動かすと二つの稜線が交差します。"
+  ],
+  "九片叶片收拢，{site}渐渐隐去。手动调节的光圈值会同步到三维相机。": [
+    "Nine blades close over {site}. Your aperture setting carries over to the camera.",
+    "九枚の羽根が閉じると{site}が消えていきます。手動の絞り値はカメラに反映されます。"
+  ],
+  "{site}的第 {row} 条剖线印成亮黄。调节日高，观察后方的九十三道山脊。": [
+    "{site} · Section {row} in yellow. Move the sun to light the 93 ridges behind it.",
+    "{site}の第 {row} 断面を黄色で印刷。太陽を動かして背後の93本の稜線を観察。"
+  ],
+  "语言": [
+    "Language",
+    "言語"
+  ],
+  "跟随浏览器": [
+    "Automatic",
+    "ブラウザに合わせる"
+  ],
+  "出处与许可": [
+    "Credits & licences",
+    "クレジットとライセンス"
+  ],
+  "源项目": [
+    "Source:",
+    "原作："
+  ],
+  "非商业改编：字标、翻译与排版。": [
+    "Noncommercial adaptation: new identity, instruments, and field plates.",
+    "非営利の改作：標章・機材・採録図版を新規制作。"
+  ],
+  "视觉素材及文案": [
+    "Upstream artwork and prose",
+    "原作の美術・文章"
+  ],
+  "代码": [
+    "Code",
+    "コード"
+  ],
+  "许可说明": [
+    "Notices",
+    "詳細"
+  ],
+  "个人终端": [
+    "Sound Archive",
+    "音のアーカイブ"
+  ],
+  "按住证件拖动，点击翻面，用方向键切换图样。": [
+    "Drag the pass, tap to flip, or use the arrow keys to change designs.",
+    "ドラッグで移動、タップで裏返し、方向キーで絵柄を変更。"
+  ],
+  "最近取景": [
+    "Latest shot",
+    "最近の撮影"
+  ],
+  "在地图上查看": [
+    "View on map: ",
+    "地図で見る："
+  ],
+  "海报": [
+    " poster",
+    "のポスター"
+  ],
+  "互动展厅": [
+    "Sound archive",
+    "音の資料室"
+  ],
+  "沿着轨道，探索山海之间的装置与光影。": [
+    "Models and light along the line.",
+    "沿線に広がる模型と光の風景。"
+  ],
+  "沿线图景": [
+    "Scenes",
+    "沿線の風景"
+  ],
+  "沿线虚构地景含 AI 辅助图像。": [
+    "The places and instruments are fictional. Not affiliated with the performer or any agency.",
+    "駅と機材は架空のものです。ご本人・所属先とは関係ありません。"
+  ],
+  "，": [
+    ", ",
+    "、"
+  ],
+  "。": [
+    ". ",
+    "。"
+  ],
+  "回车": [
+    "Enter",
+    "Enter"
+  ],
+  "音像档案": [
+    "Sound archive",
+    "音の資料室"
+  ],
+  "声音档案": [
+    "Sound Archive",
+    "音のアーカイブ"
+  ],
+  "器材图鉴": [
+    "Instruments",
+    "機材図鑑"
+  ],
+  "波谱工房": [
+    "Listening Lab",
+    "音の工房"
+  ],
+  "采样图集": [
+    "Field Plates",
+    "採録図譜"
+  ],
+  "档案索引": [
+    "Archive Index",
+    "資料目録"
+  ],
+  "档案证": [
+    "Archive Pass",
+    "資料室パス"
+  ],
+  "关闭档案证": [
+    "Close archive pass",
+    "資料室パスを閉じる"
+  ],
+  "静音录音室": [
+    "Quiet Studio",
+    "静音スタジオ"
+  ],
+  "录音室": [
+    "Studio",
+    "スタジオ"
+  ],
+  "海侧采样站": [
+    "Coast Session",
+    "海辺の採録所"
+  ],
+  "海侧": [
+    "Coast",
+    "海辺"
+  ],
+  "星光舞台": [
+    "Starlight Stage",
+    "星明かりの舞台"
+  ],
+  "舞台": [
+    "Starlight Stage",
+    "星明かりの舞台"
+  ],
+  "上游美术与文案": [
+    "Upstream artwork and prose",
+    "原作の美術・文章"
+  ],
+  "非商业改编：重作识别、器材与采样图版。": [
+    "Noncommercial adaptation: new identity, instruments, and field plates.",
+    "非営利の改作：標章・機材・採録図版を新規制作。"
+  ],
+  "站点和器材为虚构示意，与本人或事务所无隶属关系。": [
+    "The places and instruments are fictional. Not affiliated with the performer or any agency.",
+    "駅と機材は架空のものです。ご本人・所属先とは関係ありません。"
+  ],
+  "光影相机": [
+    "Archive Camera",
+    "記録カメラ"
+  ],
+  "录音磁带": [
+    "Audio Cassette",
+    "録音カセット"
+  ],
+  "信号监视器": [
+    "Signal Monitor",
+    "信号モニター"
+  ],
+  "开盘录音机": [
+    "Open-Reel Deck",
+    "オープンリールデッキ"
+  ],
+  "立体声话筒": [
+    "Stereo Microphone",
+    "ステレオマイク"
+  ],
+  "声音、物件与沿线图谱": [
+    "Sound, objects, and field plates",
+    "音と機材、沿線図譜"
+  ],
+  "非官方声音档案。路线、器材和录音场景均为虚构。": [
+    "An unofficial sound archive. Its route, instruments, and recording scenes are fictional.",
+    "非公式の音の資料室。路線・機材・録音風景は架空です。"
+  ],
+  "把日常听成一张地图。": [
+    "A map drawn from things we hear.",
+    "耳を澄ませて描く、音の地図。"
+  ],
+  "作品目录": [
+    "Works catalogue",
+    "作品目録"
+  ],
+  "虚构展厅": [
+    "FICTIONAL EXHIBIT",
+    "架空の展示室"
+  ],
+  "当前采样站": [
+    "CURRENT STOP",
+    "現在の採録所"
+  ],
+  "调节合成信号的振幅，在屏幕上看两轨波形。": [
+    "A two-track display for synthetic signals.",
+    "合成信号の二つの波形を表示。"
+  ],
+  "卷盘、压带块和铝制机身可分别拆看。": [
+    "Separate the reels, tape head, and case.",
+    "リール、ヘッド、筐体を分けて観察できます。"
+  ],
+  "双拾音头、主体和底部触点可分开检视。": [
+    "Inspect the paired capsules, body, and connector.",
+    "二つのカプセル、本体、端子を観察できます。"
+  ],
+  "圆形轨迹标记弱到强的合成信号。": [
+    "Circular traces map quiet-to-loud synthetic signals.",
+    "環状の軌跡は合成信号の強弱を表します。"
+  ],
+  "平行波像海面一样叠加。建筑和地形只是版画里的想象。": [
+    "Parallel traces fold together like waves. The terrain and structures are imagined.",
+    "波のように重なる線。建物と地形は架空の風景です。"
+  ],
+  "疏密不同的轮廓模拟声音在室内消退。": [
+    "Contours of changing density evoke a sound decaying indoors.",
+    "密度の異なる線で室内の残響を表現。"
+  ],
+  "采样": [
+    "Sampling",
+    "採録"
+  ],
+  "器材": [
+    "Instruments",
+    "機材"
+  ],
+  "录音": [
+    "Recording",
+    "録音"
+  ],
+  "调整相机光圈，观察镜片怎样改变取景。": [
+    "Adjust the iris to see how it frames a scene.",
+    "絞りを変え、画角への見え方を観察。"
+  ],
+  "在透明壳里查看卷盘、磁带路径和导轮。": [
+    "Trace the reels, guides, and tape path through the case.",
+    "透明なケース越しにリールとテープの経路を見る。"
+  ],
+  "外壳": [
+    "Case",
+    "筐体"
+  ],
+  "可分离的面板与框架围住显示模块。": [
+    "The fascia and frame surround the display.",
+    "パネルと枠が表示部を囲みます。"
+  ],
+  "显示器绘制两路合成信号，不播放真人音频。": [
+    "Two synthetic traces; no recorded voice is played.",
+    "二つの合成波形です。実録音声は再生しません。"
+  ],
+  "接口与背板": [
+    "Rear plate",
+    "背板"
+  ],
+  "查看背板沿框架拆开的方向。": [
+    "See how the rear plate comes away from the frame.",
+    "背板がフレームから外れる向きを確認できます。"
+  ],
+  "一对卷盘共同组织开盘磁带的路径。": [
+    "The two reels define the open tape path.",
+    "二つのリールがテープの経路をつくります。"
+  ],
+  "磁头组": [
+    "Tape head",
+    "ヘッド"
+  ],
+  "磁带从导向轮之间经过磁头。": [
+    "Tape travels past the head between the guides.",
+    "テープはガイドの間でヘッドに接します。"
+  ],
+  "操作面板": [
+    "Controls",
+    "操作部"
+  ],
+  "纸带与磁带设备只作为档案的虚构展件。": [
+    "This deck is a fictional archive exhibit.",
+    "このデッキは資料室の架空の展示物です。"
+  ],
+  "防护网": [
+    "Grilles",
+    "グリル"
+  ],
+  "护网保护下方的两个拾音头。": [
+    "The grilles protect the two capsules.",
+    "グリルが二つのカプセルを保護します。"
+  ],
+  "独立拾音头": [
+    "Capsules",
+    "カプセル"
+  ],
+  "左右拾音头各自固定在横架上。": [
+    "The left and right capsules mount independently.",
+    "左右のカプセルは別々に取り付けられています。"
+  ],
+  "底部接口": [
+    "Connector",
+    "端子"
+  ],
+  "接头的三枚金属触点从底部露出。": [
+    "Three metal contacts are visible from underneath.",
+    "下から三つの金属端子が見えます。"
+  ],
+  "器材线稿对应六个方向，是结构示意。": [
+    "Six schematic views of the instrument.",
+    "機材の構造を示す六面図です。"
+  ],
+  "残响衰减": [
+    "Decay",
+    "残響減衰"
+  ],
+  "让余响一圈圈退进纸面。": [
+    "Watch the tail of a sound recede into the page.",
+    "音の余韻が紙面の奥へ退く様子。"
+  ],
+  "左右声道": [
+    "Stereo",
+    "左右チャンネル"
+  ],
+  "两条波形用同一时间刻度。": [
+    "Two channels share a single time scale.",
+    "二つの波形を同じ時間軸で表示。"
+  ],
+  "室内采样": [
+    "Room Tone",
+    "室内採録"
+  ],
+  "用一组静音刻度观察模拟底噪。": [
+    "A quiet scale for simulated room tone.",
+    "静かな目盛りで模擬の環境音を見る。"
+  ],
+  "调节振幅": [
+    "Adjust level",
+    "振幅を調整"
+  ],
+  "打开档案索引": [
+    "Open archive index",
+    "資料目録を開く"
+  ],
+  "光影相机预览": [
+    "Archive Camera preview",
+    "記録カメラのプレビュー"
+  ],
+  "工房": [
+    "Lab",
+    "工房"
+  ],
+  "图集": [
+    "Plates",
+    "図譜"
+  ]
 }

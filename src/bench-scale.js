@@ -3,10 +3,7 @@ import {$} from './runtime.js'
 import {choosePhase,chooseTurn} from './print-settings.js'
 import {demoPhase,demoTurn} from './ephemeris.js'
 
-const commands={
-  3:{key:'turn',label:tr('前轮转角'),title:tr('月面车辙'),study:5,sample:demoTurn,take:chooseTurn,angle:n=>Math.round((n-50)*.48)},
-  4:{key:'phase',label:tr('月球臂方位'),title:tr('月相推演'),study:4,sample:demoPhase,take:choosePhase,angle:n=>Math.round(n*3.6)}
-}
+const commands={}
 
 // 装配与零件共用一把尺。自动演示只推读数，手调后才与手记共用设定。
 export function initBenchScale(state,{apply,leave,focus}){
